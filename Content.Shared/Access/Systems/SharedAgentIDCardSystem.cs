@@ -1,4 +1,3 @@
-using Content.Shared._CD.NanoChat;
 using Content.Shared.Access.Components;
 using Content.Shared.Inventory;
 using Content.Shared.Roles.Jobs;
@@ -17,8 +16,6 @@ public abstract partial class SharedAgentIdCardSystem : EntitySystem
     [Dependency] private SharedIdCardSystem _card = default!;
     [Dependency] private SharedJobSystem _job = default!;
     [Dependency] private SharedJobStatusSystem _jobStatus = default!;
-
-    [Dependency] private SharedNanoChatSystem _nanoChat = default!; // CD
 
     [SubscribeLocalEvent]
     private void OnVoiceMaskNameChanged(Entity<AgentIDCardComponent> ent,
@@ -65,17 +62,6 @@ public abstract partial class SharedAgentIdCardSystem : EntitySystem
         UpdateUi(ent);
     }
 
-    // CD - Add number change handler
-    [SubscribeLocalEvent]
-    private void OnNumberChanged(Entity<AgentIDCardComponent> ent, ref AgentIDCardNumberChangedMessage args)
-    {
-        if (!TryComp<NanoChatCardComponent>(ent, out var comp))
-            return;
-
-        _nanoChat.SetNumber((ent, comp), args.Number);
-        Dirty(ent, comp);
-    }
-
     /// <summary>
     /// Update the agent id UI with new component info.
     /// </summary>
@@ -120,11 +106,4 @@ public sealed class AgentIDCardJobChangedMessage(string job) : BoundUserInterfac
 public sealed class AgentIDCardJobIconChangedMessage(ProtoId<JobIconPrototype> icon) : BoundUserInterfaceMessage
 {
     public ProtoId<JobIconPrototype> JobIconId { get; } = icon;
-}
-
-// CD - Add number change message
-[Serializable, NetSerializable]
-public sealed class AgentIDCardNumberChangedMessage(uint number) : BoundUserInterfaceMessage
-{
-    public uint Number { get; } = number;
 }
