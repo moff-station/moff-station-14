@@ -95,7 +95,9 @@
   - type: ChitterIdentity
   - type: IntrinsicChitterClient
   - type: UseDelay
-
+    delays: # I hate that this is here, but networking hated me more when trying to get it to be defaulted in the C#
+      chitter-client-server-interaction:
+        length: 1.0
   # Moff end
   - type: ShowJobIcons
   - type: ShowCrewIcons
