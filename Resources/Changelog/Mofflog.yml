@@ -8787,6 +8787,13 @@ Entries:
   id: 2023
   time: '2026-10-13T00:58:17.000'
   url: https://github.com/moff-station/moff-station-14/pull/2023
+- author: MissKay1994
+  changes:
+  - message: Lambda has been updated to fix small issues
+    type: tweak
+  id: 2024
+  time: '2026-11-14T22:56:15.000'
+  url: https://github.com/moff-station/moff-station-14/pull/2024
 - author: DrWhoFan13, Mycobiota
   changes:
   - message: Washing machines don't destroy their contents when they're destroyed
@@ -8930,6 +8937,13 @@ Entries:
   id: 2053
   time: '2026-10-20T16:50:57.000'
   url: https://github.com/moff-station/moff-station-14/pull/2053
+- author: DuckManZach
+  changes:
+  - message: Blood brothers can now see icons on people to know who's convertible
+    type: add
+  id: 2055
+  time: '2026-11-27T05:22:53.000'
+  url: https://github.com/moff-station/moff-station-14/pull/2055
 - author: Centronias
   changes:
   - message: Added Ashley Williams's personal item.
@@ -8961,6 +8975,14 @@ Entries:
   id: 2058
   time: '2026-10-22T10:38:10.000'
   url: https://github.com/moff-station/moff-station-14/pull/2058
+- author: Laggy
+  changes:
+  - message: Re-added lexorin, nocturine, hyperzine and mute toxin to the possible
+      botany mutations
+    type: add
+  id: 2063
+  time: '2026-11-15T00:08:00.000'
+  url: https://github.com/moff-station/moff-station-14/pull/2063
 - author: StudMuffin
   changes: []
   id: 2064
@@ -8987,6 +9009,13 @@ Entries:
   id: 2067
   time: '2026-10-27T13:35:04.000'
   url: https://github.com/moff-station/moff-station-14/pull/2067
+- author: Dave
+  changes:
+  - message: Color Jumpsuit sprites work better with species displacements now.
+    type: tweak
+  id: 2068
+  time: '2026-11-11T19:04:40.000'
+  url: https://github.com/moff-station/moff-station-14/pull/2068
 - author: "Mass\xE9na"
   changes:
   - message: wheelchair loadout option under assistive items
@@ -9053,6 +9082,14 @@ Entries:
   id: 2081
   time: '2026-10-29T18:24:10.000'
   url: https://github.com/moff-station/moff-station-14/pull/2081
+- author: DuckManZach
+  changes:
+  - message: Vending machines are now quieter and have a 0.1 second cooldown between
+      noises
+    type: tweak
+  id: 2082
+  time: '2026-11-09T18:14:42.000'
+  url: https://github.com/moff-station/moff-station-14/pull/2082
 - author: gummyema
   changes:
   - message: Added 7 new costumes to the DramaDrobe, sprited by Frodmaer, gummyema,
@@ -9061,6 +9098,13 @@ Entries:
   id: 2083
   time: '2026-10-29T20:25:11.000'
   url: https://github.com/moff-station/moff-station-14/pull/2083
+- author: DuckManZach
+  changes:
+  - message: Emotes now have a split second cooldown to guard against spamming.
+    type: tweak
+  id: 2084
+  time: '2026-11-13T19:23:12.000'
+  url: https://github.com/moff-station/moff-station-14/pull/2084
 - author: Centronias
   changes:
   - message: Fixed an issue where telecomms blade servers did not work.
@@ -9083,6 +9127,15 @@ Entries:
   id: 2089
   time: '2026-10-30T20:23:53.000'
   url: https://github.com/moff-station/moff-station-14/pull/2089
+- author: StudMuffin
+  changes:
+  - message: The robotics console is able to see cyborgs again !
+    type: fix
+  - message: Revamped the robotics console UI
+    type: tweak
+  id: 2090
+  time: '2026-11-20T11:48:29.000'
+  url: https://github.com/moff-station/moff-station-14/pull/2090
 - author: Shedonk, Duckmanzach
   changes:
   - message: Added two new outfits to the dramadrobe!
@@ -9133,6 +9186,13 @@ Entries:
   id: 2097
   time: '2026-11-04T12:28:04.000'
   url: https://github.com/moff-station/moff-station-14/pull/2097
+- author: murphyneko
+  changes:
+  - message: 'New xenoarchaeology trigger: DC 5 check.'
+    type: add
+  id: 2098
+  time: '2026-11-15T00:26:58.000'
+  url: https://github.com/moff-station/moff-station-14/pull/2098
 - author: Wintoli
   changes:
   - message: Brad figures back to og sprites.
@@ -9140,6 +9200,14 @@ Entries:
   id: 2101
   time: '2026-11-04T04:45:23.000'
   url: https://github.com/moff-station/moff-station-14/pull/2101
+- author: Mixelz
+  changes:
+  - message: Additional updates to Igneus Station, including missing Holopads and
+      Order Computers.
+    type: tweak
+  id: 2102
+  time: '2026-11-14T23:14:54.000'
+  url: https://github.com/moff-station/moff-station-14/pull/2102
 - author: Centronias
   changes:
   - message: Picking up items into a preexisting material stack will no longer animate
@@ -9156,5 +9224,167 @@ Entries:
   id: 2104
   time: '2026-11-05T01:11:55.000'
   url: https://github.com/moff-station/moff-station-14/pull/2104
+- author: Centronias
+  changes:
+  - message: The claymore's inhand sprites now correctly reflect which hand the item
+      is being held in.
+    type: fix
+  id: 2105
+  time: '2026-11-11T18:47:25.000'
+  url: https://github.com/moff-station/moff-station-14/pull/2105
+- author: Centronias
+  changes:
+  - message: All toggleable hoods and helmets are now innately immune to staining
+      since they cannot be cleaned.
+    type: fix
+  id: 2107
+  time: '2026-11-09T20:20:10.000'
+  url: https://github.com/moff-station/moff-station-14/pull/2107
+- author: Tao
+  changes:
+  - message: Added FQ - 14's visor
+    type: add
+  id: 2108
+  time: '2026-11-13T18:42:21.000'
+  url: https://github.com/moff-station/moff-station-14/pull/2108
+- author: "Mass\xE9na"
+  changes:
+  - message: mumuuk's personal item (comfy wheelchair)
+    type: add
+  id: 2110
+  time: '2026-11-16T12:54:13.000'
+  url: https://github.com/moff-station/moff-station-14/pull/2110
+- author: murphyneko
+  changes:
+  - message: Dice roll when dumped out of a bag.
+    type: add
+  - message: Bag of dice is now dumpable.
+    type: add
+  id: 2111
+  time: '2026-11-25T14:59:53.000'
+  url: https://github.com/moff-station/moff-station-14/pull/2111
+- author: SillyAmy
+  changes:
+  - message: Added Betty's personal item
+    type: add
+  id: 2112
+  time: '2026-11-13T19:23:12.000'
+  url: https://github.com/moff-station/moff-station-14/pull/2112
+- author: DuckManZach
+  changes:
+  - message: Changed Fred figurine quotes.
+    type: tweak
+  id: 2113
+  time: '2026-11-11T00:23:26.000'
+  url: https://github.com/moff-station/moff-station-14/pull/2113
+- author: Centronias
+  changes:
+  - message: Added Red Jade's Beckoning's personal item.
+    type: add
+  id: 2115
+  time: '2026-11-16T12:28:13.000'
+  url: https://github.com/moff-station/moff-station-14/pull/2115
+- author: StudMuffin
+  changes:
+  - message: Organs can now be grinded to obtain 20 units of uncooked animal proteins
+      !
+    type: add
+  id: 2116
+  time: '2026-11-13T20:15:58.000'
+  url: https://github.com/moff-station/moff-station-14/pull/2116
+- author: SillyAmy
+  changes:
+  - message: Tweaked Betty Payet's personal item slightly.
+    type: tweak
+  id: 2117
+  time: '2026-11-14T23:33:28.000'
+  url: https://github.com/moff-station/moff-station-14/pull/2117
+- author: DuckManZach
+  changes:
+  - message: Fixed the shuttle sometimes being called at 45 minutes
+    type: fix
+  id: 2120
+  time: '2026-11-16T21:08:52.000'
+  url: https://github.com/moff-station/moff-station-14/pull/2120
+- author: Laggy
+  changes:
+  - message: Allow avali to breathe in ammonia without dying
+    type: tweak
+  id: 2121
+  time: '2026-11-16T10:39:02.000'
+  url: https://github.com/moff-station/moff-station-14/pull/2121
+- author: Nyxilath
+  changes:
+  - message: The Zara figurine has been discontinued due to concerns regarding small
+      choking parts and asbestos.
+    type: remove
+  id: 2122
+  time: '2026-11-15T22:27:46.000'
+  url: https://github.com/moff-station/moff-station-14/pull/2122
+- author: Wintoli
+  changes:
+  - message: Anyone can use the necronomicon and Librarians can now purchase it in
+      their uplink.
+    type: tweak
+  - message: Super Surplus and Necronomicon had their shop descriptions fixed.
+    type: fix
+  id: 2123
+  time: '2026-11-25T15:19:15.000'
+  url: https://github.com/moff-station/moff-station-14/pull/2123
+- author: DuckManZach
+  changes:
+  - message: 'New lobby art: The Elkridge Kid'
+    type: add
+  id: 2124
+  time: '2026-11-16T11:05:10.000'
+  url: https://github.com/moff-station/moff-station-14/pull/2124
+- author: Centronias
+  changes:
+  - message: Added Clayton Ironmonger's personal item.
+    type: add
+  id: 2125
+  time: '2026-11-19T14:22:43.000'
+  url: https://github.com/moff-station/moff-station-14/pull/2125
+- author: Centronias
+  changes:
+  - message: Roundstart reagent jugs in the Chemical Dispenser and ChemVend now only
+      contain 200u of reagent (their 240u capacity remains unchanged).
+    type: tweak
+  - message: The Chemical Dispenser and Chem Master can now dispense 25u, 50u, and
+      100u at a time in addition to its current capabilities.
+    type: add
+  id: 2126
+  time: '2026-11-19T18:58:45.000'
+  url: https://github.com/moff-station/moff-station-14/pull/2126
+- author: Mixelz
+  changes:
+  - message: Paracusia & related events now uses more Moffstation exclusive sounds,
+      including Replicator SFX!
+    type: tweak
+  id: 2127
+  time: '2026-11-26T18:33:52.000'
+  url: https://github.com/moff-station/moff-station-14/pull/2127
+- author: StudMuffin
+  changes:
+  - message: Borg can be emagged again after being affected by an handheld law reprogrammer
+    type: fix
+  id: 2129
+  time: '2026-11-25T18:20:05.000'
+  url: https://github.com/moff-station/moff-station-14/pull/2129
+- author: Centronias
+  changes:
+  - message: Lawbound silicons will once again sometimes have their laws mangled by
+      ion storms.
+    type: fix
+  id: 2134
+  time: '2026-11-26T10:59:57.000'
+  url: https://github.com/moff-station/moff-station-14/pull/2134
+- author: Rachel
+  changes:
+  - message: 'New lobby art: One Day'
+    type: add
+  id: 2135
+  time: '2026-11-27T17:59:24.000'
+  url: https://github.com/moff-station/moff-station-14/pull/2135
 Name: Mofflog
 Order: -2
