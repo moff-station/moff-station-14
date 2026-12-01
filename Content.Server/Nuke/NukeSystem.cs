@@ -5,6 +5,7 @@ using Content.Server.Shuttles.Systems;
 using Content.Server.Station.Systems;
 using Content.Shared.AlertLevel;
 using Content.Shared.Audio;
+using Content.Shared.CCVar;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Coordinates.Helpers;
 using Content.Shared.DoAfter;
@@ -17,6 +18,7 @@ using Content.Shared.Popups;
 using Robust.Server.GameObjects;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
+using Robust.Shared.Configuration;
 using Robust.Shared.Containers;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Random;
@@ -46,7 +48,10 @@ public sealed partial class NukeSystem : EntitySystem
     [Dependency] private TurfSystem _turf = default!;
     [Dependency] private IGameTiming _timing = default!;
 
-    [Dependency] private EmergencyShuttleSystem _shuttles =  default!; // Moffstation - emergency nuke launch
+    // Moff start - Emergency nuke launch
+    [Dependency] private EmergencyShuttleSystem _shuttles =  default!;
+    [Dependency] private IConfigurationManager _cfgManager = default!;
+    // Moff end
 
     /// <summary>
     ///     Used to calculate when the nuke song should start playing for maximum kino with the nuke sfx
@@ -342,13 +347,15 @@ public sealed partial class NukeSystem : EntitySystem
             UpdateAppearance(uid, nuke);
         }
 
-        // Moffstation - emergency nuke launch
-        if (nuke.EmergencyLaunchEnabled && nuke.RemainingTime <= nuke.EmergencyLaunchTime && !nuke.LaunchedShuttles)
+        // Moff start - Emergency nuke launch
+        var authoriseTime = TimeSpan.FromSeconds(_cfgManager.GetCVar(CCVars.EmergencyShuttleAuthorizeTime)) + nuke.EmergencyLaunchTime;
+
+        if (nuke.EmergencyLaunchEnabled && TimeSpan.FromSeconds(nuke.RemainingTime) <= authoriseTime && !nuke.LaunchedShuttles)
         {
             _shuttles.EarlyLaunch(false);
             nuke.LaunchedShuttles = true;
         }
-        // Moffstation - end
+        // Moff end
 
         if (nuke.RemainingTime <= 0)
         {
