@@ -885,7 +885,7 @@ public abstract partial class SharedStorageSystem : EntitySystem
 
         // Moff Start - Stow delay
         if (ValidateInput(args, msg.StorageEnt, out var transferPlayer, out var transferStorage)
-            && _stowDelay.TryStartStorageTransferDelay(transferStorage.AsNullable(), transferPlayer, itemUid.Value, (transferStorage, msg.Location)))
+            && _stowDelay.TryStartStorageTransferDelay(sourceStorage.Value.AsNullable(), transferPlayer, itemUid.Value, (transferStorage, msg.Location)))
         {
             _adminLog.Add(
                 LogType.Storage,
