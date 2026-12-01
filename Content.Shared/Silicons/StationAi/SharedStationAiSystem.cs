@@ -64,6 +64,8 @@ public abstract partial class SharedStationAiSystem : EntitySystem
     [Dependency] private StationAiVisionSystem _vision = default!;
     [Dependency] private MobStateSystem _mobState = default!;
 
+    //[Dependency] private SharedPowerReceiverSystem _power = default!; // Moff - AI access always visible
+
     // StationAiHeld is added to anything inside of an AI core.
     // StationAiHolder indicates it can hold an AI positronic brain (e.g. holocard / core).
     // StationAiCore holds functionality related to the core itself.
@@ -211,13 +213,17 @@ public abstract partial class SharedStationAiSystem : EntitySystem
             return;
         }
 
-        // Moffstation - Ai access always visible
-        if (TryComp<StationAiWhitelistComponent>(args.Target, out var whitelist) && whitelist is { Enabled: true, AlwaysAccessible: true })
+        // Moff start - Ai access always visible
+        if (TryComp<StationAiWhitelistComponent>(args.Target, out var whitelist) && whitelist is { Enabled: true })
         {
+            if (whitelist.OverlayBypassRequireAnchored && !Transform(args.Target).Anchored ||
+                whitelist.OverlayBypassRequirePowered && !PowerReceiver.IsPowered(args.Target))
+                return;
+
             args.InRange = true;
             return;
         }
-        // Moffstation - end
+        // Moff  end
 
         // Validate it's in camera range yes this is expensive.
         // Yes it needs optimising

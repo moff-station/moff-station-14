@@ -14,15 +14,15 @@ public sealed partial class StationAiWhitelistComponent : Component
     // Moffstation - AI Access always visible
 
     /// <summary>
-    /// If true this device will always be visible to the AI when enabled (bypass overlay)
+    /// If true this device will be visible/accessible through the AI overlay only if it is anchored
     /// </summary>
     [DataField, AutoNetworkedField]
-    public bool AlwaysVisible = true;
+    public bool OverlayBypassRequireAnchored = true;
 
     /// <summary>
-    /// If true this device can be interacted with by the AI when enabled (bypass overlay)
+    /// If true this device will be visible/accessible through the AI overlay only if it is powered
     /// </summary>
     [DataField, AutoNetworkedField]
-    public bool AlwaysAccessible = true;
+    public bool OverlayBypassRequirePowered = true;
     // Moffstation - end
 }

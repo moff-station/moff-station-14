@@ -3,6 +3,7 @@ using System.Linq; // Carpmosia-edit - AI Navmap
 using Content.Client.Pinpointer.UI; // Carpmosia-edit - AI Navmap
 using Content.Client.Graphics;
 using Content.Shared.CCVar;
+using Content.Shared.Power.EntitySystems;
 using Content.Shared.Silicons.StationAi;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
@@ -31,11 +32,12 @@ public sealed partial class StationAiOverlay : Overlay
     [Dependency] private IPlayerManager _player = default!;
     [Dependency] private IPrototypeManager _proto = default!;
 
-    // Moffstation - Ai Access always visible
+    // Moff start- Ai Access always visible
     [Dependency] private IEyeManager _eye = default!;
     private SpriteSystem _sprite;
     private SharedTransformSystem _xform;
-    // Moffstation - ent
+    private SharedPowerReceiverSystem _power;
+    // Moff end
 
     public override OverlaySpace Space => OverlaySpace.WorldSpace;
 
@@ -58,8 +60,11 @@ public sealed partial class StationAiOverlay : Overlay
         _navMap.TileColor = new(30, 30, 30);
         // Carpmosia-end - AI Navmap
 
-        _sprite = _entManager.System<SpriteSystem>(); // Moffstation - AI Access always visible
-        _xform = _entManager.System<SharedTransformSystem>(); // Moffstation - AI Access always visible
+        // Moff start - Ai access always visible
+        _sprite = _entManager.System<SpriteSystem>();
+        _xform = _entManager.System<SharedTransformSystem>();
+        _power = _entManager.System<SharedPowerReceiverSystem>();
+        // Moff end
     }
 
     private void OnAiStaticChanged(bool toggle)
@@ -257,7 +262,10 @@ public sealed partial class StationAiOverlay : Overlay
         var devices = _entManager.EntityQueryEnumerator<StationAiWhitelistComponent, TransformComponent, SpriteComponent>();
         foreach (var device in devices)
         {
-            if (device.Comp2.GridUid != playerGrid || !device.Comp1.Enabled || ! device.Comp1.AlwaysVisible)
+            if (! device.Comp1.Enabled ||
+                device.Comp2.GridUid != playerGrid ||
+                device.Comp1.OverlayBypassRequireAnchored && !device.Comp2.Anchored ||
+                device.Comp1.OverlayBypassRequirePowered && !_power.IsPowered(device.Owner))
                 continue;
 
             _sprite.RenderSprite((device.Owner, device.Comp3),
