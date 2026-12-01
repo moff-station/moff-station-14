@@ -1,4 +1,4 @@
-﻿using Content.Shared._Moffstation.BladeServer;
+using Content.Shared._Moffstation.BladeServer;
 using Content.Shared.Emag.Systems;
 using Content.Shared.EntityTable;
 using Content.Shared.Popups;
@@ -16,7 +16,7 @@ public sealed partial class ChitterServerSystem : EntitySystem
     [Dependency] private IReplayRecordingManager _replay = default!;
     [Dependency] private IGameTiming _timing = default!;
 
-    [Dependency] private SharedBladeServerSystem _bladeServer = default!;
+    [Dependency] private BladeServerSystem _bladeServer = default!;
     [Dependency] private ChitterIdentitySystem _chitterIdentity = default!;
     [Dependency] private ChitterClientSystem _chitterClient = default!;
     [Dependency] private IComponentFactory _compFact = default!;
