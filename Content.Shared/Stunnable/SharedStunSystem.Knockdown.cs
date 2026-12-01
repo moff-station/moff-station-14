@@ -108,6 +108,9 @@ public abstract partial class SharedStunSystem
     [SubscribeLocalEvent]
     private void OnCrawlerShutdown(Entity<CrawlerComponent> entity, ref ComponentShutdown args)
     {
+        if (args.LifeStage >= EntityLifeStage.Terminating)
+            return;
+
         // Moff start - Hack fix for specific test failure where an EMP'd (eg. knocked down) Avali is getting deleted,
         // but this adds a component below, which causes big problem. Just don't do it :^)
         if (TerminatingOrDeleted(entity))

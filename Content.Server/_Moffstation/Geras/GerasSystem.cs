@@ -393,7 +393,7 @@ public sealed partial class GerasSystem : EntitySystem
         uid.Comp.VisualsLoaded = true;
     }
 
-    private void OnRemoveGeras(EntityUid uid, GerasComponent component, ComponentShutdown args)
+    private void OnRemoveGeras(EntityUid uid, GerasComponent component, ref ComponentShutdown args)
     {
         QueueDel(component.Geras);
         QueueDel(component.StorageMap);
