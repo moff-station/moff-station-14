@@ -44,9 +44,7 @@ public sealed partial class ChitterServerSystem : EntitySystem
 
         server.Comp.CurrentEmagEffect = effect.ID;
         if (effect.ServerColor is { } color)
-        {
-            // _bladeServer.SetStripeColorOverride(server.Owner, color); // TODO CENT Not implemented yet
-        }
+            _bladeServer.SetStripeColorOverride(server.Owner, color);
 
         DirtyField(server.AsNullable(), nameof(ChitterServerComponent.Accounts));
         UpdateRecipients(server, server.Comp.Accounts.Keys);
