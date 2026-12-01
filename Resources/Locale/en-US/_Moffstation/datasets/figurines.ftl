@@ -76,6 +76,14 @@ figurines-benny-7 = You drive a hard bargain.
 figurines-benny-8 = You're not getting special treatment.
 figurines-benny-9 = This may impact share prices.
 
+figurines-betty-1 = Psst, how about those high heels?
+figurines-betty-2 = I sparkle~!
+figurines-betty-3 = Hey, look at my sparkles! They're pretty!
+figurines-betty-4 = Hello hiiii~!
+figurines-betty-5 = My love life is a wreck.
+figurines-betty-6 = My life itself is a wreck.
+figurines-betty-7 = What can I get you!
+
 figurines-boxcar-1 = Ey.
 figurines-boxcar-2 = We's love dat!
 figurines-boxcar-3 = You's got anyone you's wanna shout out?
@@ -129,16 +137,6 @@ figurines-buckshot-3 = Get back to work!
 figurines-buckshot-4 = It’s so cold in here...
 figurines-buckshot-5 = Where are all my engineers?!
 figurines-buckshot-6 = I blame science.
-
-figurines-camilla-1 = Have you seen meine wife?
-figurines-camilla-2 = Kalimotxo please?
-figurines-camilla-3 = She just looks like me, and sounds like me...
-figurines-camilla-4 = Capitaine, my love!
-figurines-camilla-5 = Officers dispatch.
-figurines-camilla-6 = Security Officer, to my office, now.
-figurines-camilla-7 = I don't want to execute them...
-figurines-camilla-8 = No, you cannot lethal the clown.
-figurines-camilla-9 = I am das kaptain's kommandant, and she is ma capitaine.
 
 figurines-cantrel-1 = Salvage, don't die.
 figurines-cantrel-2 = Cargo techs, move freight!
@@ -316,23 +314,11 @@ figurines-flink-7 = HAHAHAHAHA!!
 figurines-flink-8 = the meth is for important science reasons.
 figurines-flink-9 = YOUR NOT EVEN MY REAL DAD, NOW GIVE ME METH!
 
-figurines-fred-1 = Hey fellas!
-figurines-fred-2 = IM GONNA CRASH OUT!!
-figurines-fred-3 = Are they a first-time offender?
-figurines-fred-4 = Holy crap this reminds me of the time I got turned into a marketable figurine.
-
-figurines-fredcentral-1 = The big Moth.
-figurines-fredcentral-2 = IM GONNA CRASH OUT!!
-figurines-fredcentral-3 = That name sucks, Your new name is "The Big Moth", here's five hundred spesos & I'll get your records updated.
-figurines-fredcentral-4 = Holy crap this reminds me of the time I got turned into a marketable figurine.
-figurines-fredcentral-5 = Do you got games on your PDA?
-figurines-fredcentral-6 = I PAY YOUR DAMN PAYCHECKS, WHAT DO YOU MEAN I CAN'T SAY THAT, I'M GONNA CRASH OUT DUDE!
-figurines-fredcentral-7 = Sorry I was watching Squawkbob Trillpants, you said you needed ERT for uhhh-... oh hold on- ad breaks is over now. Good luck!
-figurines-fredcentral-8 = Hey Officer, I NEED your gun- LIKE- NOW! I REALLY wanna shoot the clown!
-figurines-fredcentral-9 = Send the interns to the coal mines, I need some fuel for my fireplace.
-figurines-fredcentral-10 = The Big nukebob is being armed by who?
-figurines-fredcentral-11 = I be grubbing up stuff with straight fingers.
-figurines-fredcentral-12 = what do you mean I can't change it to spacelawbob? what do I pay you guys for?
+figurines-fred-1 = Hey fellas.
+figurines-fred-2 = Sure, write it down and I'll get around to it.
+figurines-fred-3 = Hold on, watch me make this shot.
+figurines-fred-4 = You claim this man killed half the station and detonated a nuclear bomb, but with what evidence?
+figurines-fred-5 = Sometimes it's hard being the smartest guy in the room.
 
 figurines-frostwing-1 = Our thoughts and prayers go out to those affected.
 figurines-frostwing-2 = I'm sorry, they spent the cargo budget on what?!
@@ -863,14 +849,6 @@ figurines-tania-9 = Fuck it, we ball.
 figurines-tania-10 = CE stands for 'Combat Engineer'.
 figurines-tania-11 = Gang shit.
 
-figurines-tar-1 = Wah?
-figurines-tar-2 = Haii!
-figurines-tar-3 = *thump*
-figurines-tar-4 = You are just a hater!!
-figurines-tar-5 = Tar is making an anomaly.
-figurines-tar-6 = Tar is making a weird ball!
-figurines-tar-7 = I would never do crime!
-
 figurines-tomcarter-1 = Please...bring me some coffee.
 figurines-tomcarter-2 = If I collect 40 cigarette butts I can get 5% off on my pack.
 figurines-tomcarter-3 = No, I cannot give you AA.
@@ -910,12 +888,6 @@ figurines-moonlight-4 = Wow, you're beautiful today!
 figurines-moonlight-5 = Stay safe, honeybee! I love you!!
 figurines-moonlight-6 = Coords on, darling. Dont want you to get lost if something happens~!
 figurines-moonlight-7 = No matter what anyone says to you...you're amazing, love!
-
-figurines-zara-1 = I swear, you people have no imaginations.
-figurines-zara-2 = I'm gonna put a portal in the burn chamber.
-figurines-zara-3 = Can't make scientific progress without a few deaths, I thought you guys would know that by now.
-figurines-zara-4 = Okay so from an outside perspective this might look irredeemably evil but think of it from my perspective, it's hella funny.
-figurines-zara-5 = Oh, Liiime~
 
 figurines-zoey-1 = Isn't space pretty?
 figurines-zoey-2 = Citrus bikeshed please!

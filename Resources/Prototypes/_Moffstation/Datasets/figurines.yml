@@ -47,6 +47,12 @@
     count: 9
 
 - type: localizedDataset
+  id: FigurinesBetty
+  values:
+    prefix: figurines-betty-
+    count: 7
+
+- type: localizedDataset
   id: FigurinesBoxcar
   values:
     prefix: figurines-boxcar-
@@ -93,12 +99,6 @@
   values:
     prefix: figurines-cantrel-
     count: 11
-
-- type: localizedDataset
-  id: FigurinesCamilla
-  values:
-    prefix: figurines-camilla-
-    count: 9
 
 - type: localizedDataset
   id: FigurinesCassiel
@@ -229,13 +229,7 @@
   id: FigurinesFred
   values:
     prefix: figurines-fred-
-    count: 4
-
-- type: localizedDataset
-  id: FigurinesFredCentral
-  values:
-    prefix: figurines-fredcentral-
-    count: 12
+    count: 5
 
 - type: localizedDataset
   id: FigurinesFrostwing
@@ -646,12 +640,6 @@
     count: 11
 
 - type: localizedDataset
-  id: FigurinesTar
-  values:
-    prefix: figurines-tar-
-    count: 7
-
-- type: localizedDataset
   id: FigurinesTomCarter
   values:
     prefix: figurines-tomcarter-
@@ -680,12 +668,6 @@
   values:
     prefix: figurines-moonlight-
     count: 7
-
-- type: localizedDataset
-  id: FigurinesZara
-  values:
-    prefix: figurines-zara-
-    count: 5
 
 - type: localizedDataset
   id: FigurinesZoey

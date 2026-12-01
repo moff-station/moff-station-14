@@ -158,6 +158,17 @@
 
 - type: entity
   parent: BaseFigurineMoff
+  id: ToyFigurineBetty
+  name: sparkly bartender figurine
+  description: A figurine depicting a smiling orange slime, some LEDs sparkling inside of it. Her heels seem to be made out of a higher quality plastic than the rest, for some reason.
+  components:
+  - type: Sprite
+    state: betty
+  - type: SpeakOnTrigger
+    pack: FigurinesBetty
+
+- type: entity
+  parent: BaseFigurineMoff
   id: ToyFigurineBoxcar
   name: scrappy reporter figurine
   description: A figurine depicting a man with a fashionable pompadour and reporter outfit holding a microphone. (Camera accessory not included.)
@@ -235,18 +246,6 @@
   - type: SpeakOnTrigger
     pack: FigurinesBuckshot
   - type: LizardAccent
-
-- type: entity
-  parent: BaseFigurineMoff
-  id: ToyFigurineCamilla
-  name: scarred HOS figurine
-  description: A figurine of a human head of security woman covered in scars, wearing the red and black uniform. She's trying her hardest to be friendly but she's very clearly overwhelmed. Collectors tend to pair it with a certain captain figurine.
-  components:
-  - type: Sprite
-    state: camilla
-  - type: SpeakOnTrigger
-    pack: FigurinesCamilla
-  - type: FrenchAccent
 
 - type: entity
   parent: BaseFigurineMoff
@@ -572,7 +571,7 @@
   - type: Sprite
     state: fred-central
   - type: SpeakOnTrigger
-    pack: FigurinesFredCentral
+    pack: FigurinesFred
 
 - type: entity
   parent: BaseFigurineMoff
@@ -1409,17 +1408,6 @@
 
 - type: entity
   parent: BaseFigurineMoff
-  id: ToyFigurineTar
-  name: bug-eyed lizard figurine
-  description: A figurine depicting a small blue lizard with large buggish glasses. Neeeerd nerd nerd nerd.....
-  components:
-  - type: Sprite
-    state: tar
-  - type: SpeakOnTrigger
-    pack: FigurinesTar
-
-- type: entity
-  parent: BaseFigurineMoff
   id: ToyFigurineTomCarter
   name: tired bureaucrat figurine
   description: You're not sure his eyes are even open...
@@ -1483,17 +1471,6 @@
     state: moonlight
   - type: SpeakOnTrigger
     pack: FigurinesMoonlight
-
-- type: entity
-  parent: BaseFigurineMoff
-  id: ToyFigurineZara
-  name: pale research director figurine
-  description: A figurine depicting an eerily pale human with long, messy hair, wearing a research director lab coat and beret. The face has a smug grin plastered on it.
-  components:
-  - type: Sprite
-    state: zara
-  - type: SpeakOnTrigger
-    pack: FigurinesZara
 
 - type: entity
   parent: BaseFigurineMoff
