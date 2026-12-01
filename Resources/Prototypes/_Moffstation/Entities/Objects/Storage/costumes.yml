@@ -226,6 +226,7 @@
   - type: EntityTableContainerFill
     containers:
       storagebase: !type:AllSelector
+        children:
         - id: ClothingUniformJumpskirtMadoka
         - id: ClothingShoesBootsMadoka
         - id: ClothingHandsGlovesMadoka
