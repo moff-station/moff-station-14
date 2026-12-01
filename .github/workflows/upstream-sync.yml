@@ -11,7 +11,7 @@ on:
 
 env:
   UPSTREAM_REPO: space-wizards/space-station-14
-  UPSTREAM_BRANCH: master
+  UPSTREAM_BRANCH: stable
   SYNC_BRANCH: upstream-sync
 
 permissions:
