@@ -26,6 +26,7 @@
         - MachineMask
         layer:
         - MachineLayer
+  - type: TrayTransparent
   - type: Construction
     graph: GasSilo
     node: silobase
@@ -62,7 +63,7 @@
     nodes:
       silo:
         !type:GasSiloNode
-        nodeGroupId: Pipe
+        nodeGroupID: Pipe
         rotationEnabled: false
         volume: 2500
   #- type: AtmosMonitoringConsoleDevice
@@ -82,6 +83,7 @@
         - MachineMask
         layer:
         - MachineLayer
+  - type: TrayTransparent
   - type: Construction
     graph: GasSilo
     node: silo

@@ -4,6 +4,7 @@ using Content.Client.Items.UI;
 using Content.Client.Message;
 using Content.Client.Power.Visualizers;
 using Content.Client.Stylesheets;
+using Content.Shared._Moffstation.Subfloor;
 using Content.Shared.Atmos.Components;
 using Content.Shared.Disposal.Tube;
 using Content.Shared.Input;
@@ -35,6 +36,7 @@ public sealed partial class TRayScannerSystem : SharedTRayScannerSystem
     [Dependency] private EntityQuery<SubFloorHideComponent> _subFloorHideQuery = default!;
 
     [Dependency] private HandsSystem _hands = default!; // Moff
+    //[Dependency] private EntityQueryEnumerator<TrayTransparentComponent>
 
     private const string TRayAnimationKey = "trays";
     private const double AnimationLength = 0.3;
@@ -103,6 +105,23 @@ public sealed partial class TRayScannerSystem : SharedTRayScannerSystem
                 if (comp.IsUnderCover || _trayScanReveal.IsUnderRevealingEntity(uid))
                     EnsureComp<TrayRevealedComponent>(uid);
             }
+
+            // Moff start - t-ray transparent entities
+            foreach (var ent in EntityQueryEnumerator<TrayTransparentComponent, SpriteComponent>())
+            {
+                if (!MatchesMode(ent.Comp1, mode))
+                    continue;
+
+                if (_transform.InRange(ent.Owner, player.Value, range))
+                {
+                    _sprite.SetColor((ent.Owner, ent.Comp2), ent.Comp2.Color.WithAlpha(ent.Comp1.Alpha));
+                }
+                else
+                {
+                    _sprite.SetColor((ent.Owner, ent.Comp2), ent.Comp2.Color.WithAlpha(ent.Comp1.BaseAlpha));
+                }
+            }
+            // Moff end
         }
 
         var revealedQuery = AllEntityQuery<TrayRevealedComponent, SpriteComponent>();
@@ -178,6 +197,16 @@ public sealed partial class TRayScannerSystem : SharedTRayScannerSystem
                         }
                     }
                 }, TRayAnimationKey);
+
+                // Moff start - t-ray transparent entities
+                foreach (var ent in EntityQueryEnumerator<TrayTransparentComponent, SpriteComponent>())
+                {
+                    if (!MatchesMode(ent.Comp1, mode))
+                        continue;
+
+                    _sprite.SetColor((ent.Owner, ent.Comp2), ent.Comp2.Color.WithAlpha(ent.Comp1.BaseAlpha));
+                }
+                // Moff end
             }
         }
     }
@@ -195,6 +224,15 @@ public sealed partial class TRayScannerSystem : SharedTRayScannerSystem
             TrayScannerMode.Wiring => HasComp<CableVisualizerComponent>(uid),
             TrayScannerMode.Piping => HasComp<AtmosPipeLayersComponent>(uid) || HasComp<DisposalTubeComponent>(uid),
             _ => false,
+        };
+    }
+
+    private bool MatchesMode(TrayTransparentComponent comp, TrayScannerMode mode)
+    {
+        return mode switch
+        {
+            TrayScannerMode.All => true,
+            _ => mode == comp.ScannerMode,
         };
     }
 
