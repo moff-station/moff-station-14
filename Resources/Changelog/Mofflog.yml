@@ -9232,6 +9232,18 @@ Entries:
   id: 2105
   time: '2026-11-11T18:47:25.000'
   url: https://github.com/moff-station/moff-station-14/pull/2105
+- author: DrWhoFan13
+  changes:
+  - message: Adds costume bundles
+    type: add
+  - message: DramaDrobe inventory & theatrical performances crate now uses costume
+      bundles when appropriate
+    type: tweak
+  - message: The old costume box system has been discontinued
+    type: remove
+  id: 2106
+  time: '2026-12-02T19:49:10.000'
+  url: https://github.com/moff-station/moff-station-14/pull/2106
 - author: Centronias
   changes:
   - message: All toggleable hoods and helmets are now innately immune to staining
