@@ -22,3 +22,28 @@
   mirror: GasMixer
   conditions:
   - !type:NoUnstackableInTile
+
+# Gas silo
+- type: construction
+  parent: BaseGasDevice
+  id: GasSiloBase
+  graph: GasSilo
+  startNode: start
+  targetNode: silobase
+  category: construction-category-atmospherics
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:NoUnstackableInTile
+
+- type: construction
+  parent: BaseGasDevice
+  id: GasSilo
+  graph: GasSilo
+  startNode: start
+  targetNode: silo
+  category: construction-category-atmospherics
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:NoUnstackableInTile
