@@ -1,0 +1,79 @@
+- type: entity
+  parent: BaseStructure
+  id: GasSiloBase
+  name: gas silo base
+  description : support structure for a gas silo
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _Moffstation/Structures/Piping/Atmospherics/gas_silo.rsi
+    state: base
+    noRot: true
+    offset: 0, 0.5
+  - type: Anchorable
+  - type: InteractionOutline
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.5,-0.5,0.5,0.5"
+        density: 200
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: Tag
+    tags:
+    - Unstackable
+
+- type: entity
+  parent: BaseStructure
+  id: GasSilo
+  name: gas silo
+  description: A voluminous silo designed to contain large amount of gases.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _Moffstation/Structures/Piping/Atmospherics/gas_silo.rsi
+    drawdepth: Mobs
+    offset: 0, 0.5
+    noRot: true
+    layers:
+    - state: base
+      map: [ "base" ]
+    - state: silo
+      map: [ "silo" ]
+  - type: GasSilo
+    siloNode: silo
+  - type: NodeContainer
+    nodes:
+      silo:
+        !type:GasSiloNode
+        nodeGroupId: Pipe
+        rotationEnabled: false
+        volume: 2500
+  #- type: AtmosMonitoringConsoleDevice
+  #  navMapBlip: GasSilo
+  - type: Anchorable
+  - type: InteractionOutline
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.5,-0.5,0.5,0.5"
+        density: 200
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: Tag
+    tags:
+    - Unstackable
