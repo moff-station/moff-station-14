@@ -53,6 +53,32 @@ namespace Content.Server.Nuke
         [DataField("alertTime")]
         public float AlertSoundTime = 10.0f;
 
+        // Moff start - Emergency nuke launch
+        /// <summary>
+        /// If true the emergency shuttle and pods will fly off station when the nuke is about to go off
+        /// </summary>
+        [DataField]
+        public bool EmergencyLaunchEnabled = true;
+
+
+        /// <summary>
+        /// If emergency launch is enabled, The emergency shuttle and pods will leave this amount of time
+        /// before the nuclear device goes off.
+        /// </summary>
+        /// <remark>
+        /// The time the launch is authorised is automatically adapted to take the EmergencyShuttleAuthorizeTime CVar
+        /// into account.
+        /// </remark>
+        [DataField]
+        public TimeSpan EmergencyLaunchTime = TimeSpan.FromSeconds(1);
+
+        /// <summary>
+        /// Indicate if the emergency shuttle and pods were already launched.
+        /// </summary>
+        [DataField]
+        public bool LaunchedShuttles;
+        // Moff end
+
         /// <summary>
         ///     How long a user must wait to disarm the bomb.
         /// </summary>
