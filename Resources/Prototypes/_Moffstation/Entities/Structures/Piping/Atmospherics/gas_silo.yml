@@ -26,16 +26,18 @@
         - MachineMask
         layer:
         - MachineLayer
-  - type: TrayTransparent
   - type: Construction
     graph: GasSilo
     node: silobase
   - type: Tag
     tags:
     - Unstackable
+  - type: GuideHelp
+    guides:
+    - GasSilos
 
 - type: entity
-  parent: BaseStructure
+  parent: [ BaseStructure, BaseStructureHealth ]
   id: GasSilo
   name: gas silo
   description: A voluminous silo designed to contain large amount of gases.
@@ -66,8 +68,32 @@
         nodeGroupID: Pipe
         rotationEnabled: false
         volume: 2500
-  #- type: AtmosMonitoringConsoleDevice
-  #  navMapBlip: GasSilo
+  - type: Damageable
+    damageModifierSet: SteelMod
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 200
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+          params:
+            volume: -8
+      - !type:LeakGasBehavior
+      - !type:ChangeConstructionNodeBehavior
+        node: silobase
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 4
+            max: 4
+            offset: 0
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: AtmosMonitoringConsoleDevice
+    navMapBlip: GasSilo
   - type: Anchorable
   - type: InteractionOutline
   - type: Physics
@@ -83,10 +109,12 @@
         - MachineMask
         layer:
         - MachineLayer
-  - type: TrayTransparent
   - type: Construction
     graph: GasSilo
     node: silo
   - type: Tag
     tags:
     - Unstackable
+  - type: GuideHelp
+    guides:
+    - GasSilos
