@@ -119,3 +119,74 @@
   - type: ContainerFill
     containers:
       board: [ DoorElectronicsFreelance ]
+
+# Maintenance Airlock Abstracts
+- type: entity
+  abstract: true
+  id: MoffAirlockMaintSpriteAtmospherics
+  components:
+  - type: Sprite
+    sprite: _Moffstation/Structures/Doors/Airlocks/Standard/maint_atmos.rsi
+
+- type: entity
+  abstract: true
+  id: MoffAirlockMaintSpriteCargo
+  components:
+  - type: Sprite
+    sprite: _Moffstation/Structures/Doors/Airlocks/Standard/maint_cargo.rsi
+
+- type: entity
+  abstract: true
+  id: MoffAirlockMaintSpriteChemistry
+  components:
+  - type: Sprite
+    sprite: _Moffstation/Structures/Doors/Airlocks/Standard/maint_chemistry.rsi
+
+- type: entity
+  abstract: true
+  id: MoffAirlockMaintSpriteCommand
+  components:
+  - type: Sprite
+    sprite: _Moffstation/Structures/Doors/Airlocks/Standard/maint_command.rsi
+
+- type: entity
+  abstract: true
+  id: MoffAirlockMaintSpriteEngineering
+  components:
+  - type: Sprite
+    sprite: _Moffstation/Structures/Doors/Airlocks/Standard/maint_engi.rsi
+
+- type: entity
+  abstract: true
+  id: MoffAirlockMaintSpriteHydroponics
+  components:
+  - type: Sprite
+    sprite: _Moffstation/Structures/Doors/Airlocks/Standard/maint_hydroponics.rsi
+
+- type: entity
+  abstract: true
+  id: MoffAirlockMaintSpriteMedical
+  components:
+  - type: Sprite
+    sprite: _Moffstation/Structures/Doors/Airlocks/Standard/maint_medical.rsi
+
+- type: entity
+  abstract: true
+  id: MoffAirlockMaintSpriteScience
+  components:
+  - type: Sprite
+    sprite: _Moffstation/Structures/Doors/Airlocks/Standard/maint_science.rsi
+
+- type: entity
+  abstract: true
+  id: MoffAirlockMaintSpriteSecurity
+  components:
+  - type: Sprite
+    sprite: _Moffstation/Structures/Doors/Airlocks/Standard/maint_security.rsi
+
+- type: entity
+  abstract: true
+  id: MoffAirlockMaintSpriteService
+  components:
+  - type: Sprite
+    sprite: _Moffstation/Structures/Doors/Airlocks/Standard/maint_service.rsi
