@@ -35,7 +35,6 @@ public sealed partial class TRayScannerSystem : SharedTRayScannerSystem
     [Dependency] private EntityQuery<SubFloorHideComponent> _subFloorHideQuery = default!;
 
     [Dependency] private HandsSystem _hands = default!; // Moff
-    //[Dependency] private EntityQueryEnumerator<TrayTransparentComponent>
 
     private const string TRayAnimationKey = "trays";
     private const double AnimationLength = 0.3;
