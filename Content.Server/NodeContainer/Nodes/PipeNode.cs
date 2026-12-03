@@ -190,8 +190,7 @@ namespace Content.Server.NodeContainer.Nodes
             var pos = mapSystem.TileIndicesFor(gridEnt, xform.Comp.Coordinates);
 
             // Moff start - gas silo
-            // allow the relation between gas silo and pipes to be similar to
-            // the one between PortablePipeNode and PipePortNode
+            // avoid calls to QueueReflood by making the relation between silo and pipe nodes symmetrical
             foreach (var node in NodeHelpers.GetNodesInTile(nodeQuery, grid.Value, pos, mapSystem))
             {
                 if (node is GasSiloNode silo)
