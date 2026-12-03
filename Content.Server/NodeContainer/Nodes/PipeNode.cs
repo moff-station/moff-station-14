@@ -1,4 +1,3 @@
-//using Content.Server._Moffstation.NodeContainer.Nodes; // Moff - gas silo
 using Content.Server.NodeContainer.EntitySystems;
 using Content.Server.NodeContainer.NodeGroups;
 using Content.Shared.Atmos;
@@ -7,6 +6,7 @@ using Content.Shared.NodeContainer;
 using Content.Shared.NodeContainer.NodeGroups;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Utility;
+using Content.Server._Moffstation.NodeContainer.Nodes; // Moff - gas silo
 
 namespace Content.Server.NodeContainer.Nodes
 {
@@ -190,6 +190,8 @@ namespace Content.Server.NodeContainer.Nodes
             var pos = mapSystem.TileIndicesFor(gridEnt, xform.Comp.Coordinates);
 
             // Moff start - gas silo
+            // allow the relation between gas silo and pipes to be similar to
+            // the one between PortablePipeNode and PipePortNode
             foreach (var node in NodeHelpers.GetNodesInTile(nodeQuery, grid.Value, pos, mapSystem))
             {
                 if (node is GasSiloNode silo)

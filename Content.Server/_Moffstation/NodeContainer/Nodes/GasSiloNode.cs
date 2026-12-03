@@ -2,10 +2,10 @@ using Content.Server.NodeContainer.Nodes;
 using Content.Shared.NodeContainer;
 using Robust.Shared.Map.Components;
 
-namespace Content.Server.NodeContainer.Nodes;
+namespace Content.Server._Moffstation.NodeContainer.Nodes;
 
 /// <summary>
-/// Only connect to <see cref="PipeNode"/> on the same time when anchored, regardless of layer.
+/// Only connect to <see cref="PipeNode"/> on the same tile when anchored, regardless of layer.
 /// Do not connect with anything else.
 /// </summary>
 [DataDefinition]
