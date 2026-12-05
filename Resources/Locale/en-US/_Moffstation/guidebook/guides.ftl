@@ -12,3 +12,5 @@ moff-antag-rules = Antag rules
 moff-prisoner-rules = Prisoner rules
 
 moff-guide-entry-topicals = Topicals
+
+moff-guide-entry-gas-silos = Gas Silos

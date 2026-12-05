@@ -1,0 +1,24 @@
+<Document>
+  # Gas Silos
+  Gas Silos are voluminous containers designed to contain large amounts of gases.
+
+  <Box>
+    <GuideEntityEmbed Entity="GasSiloBase" Caption="base"/>
+    <GuideEntityEmbed Entity="GasSilo" Caption="gas silo"/>
+  </Box>
+
+  To build a gas silo, you first need to build a [color=#a4885c]gas silo base[/color], which acts as its support structure.
+  Once the base built, you can build a gas silo on top of it using steel.
+
+  Once built, each gas silo can store up to 2500L of gas, which corresponds to the volume of gas contained in a 1 by 1 area.
+  Gas silos can be connected to a pipe network by anchoring the silo on top of one or multiple [textlink="pipes" link="Pipes"].
+  When anchored, the silo will share the same [textlink="pipenet" link="PipeNetworks"] as the pipes below its base,
+  allowing you to create gas storages composed of multiple silos linked by pipes.
+
+  Unlike a pipe, a silo can be safely unanchored from the ground without releasing its contents in its environment.
+  It will, however, release its content upon being destroyed or deconstructed : make sure to empty
+  a silo before deconstructing it.
+
+  Like most atmospheric devices, you can color gas silos using a spray painter,
+  allowing you to indicate what gas is contained inside the silo.
+</Document>

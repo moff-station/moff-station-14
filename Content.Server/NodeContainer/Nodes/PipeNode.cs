@@ -6,6 +6,7 @@ using Content.Shared.NodeContainer;
 using Content.Shared.NodeContainer.NodeGroups;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Utility;
+using Content.Server._Moffstation.NodeContainer.Nodes; // Moff - gas silo
 
 namespace Content.Server.NodeContainer.Nodes
 {
@@ -187,6 +188,16 @@ namespace Content.Server.NodeContainer.Nodes
 
             var mapSystem = entMan.System<SharedMapSystem>();
             var pos = mapSystem.TileIndicesFor(gridEnt, xform.Comp.Coordinates);
+
+            // Moff start - gas silo
+            // avoid calls to QueueReflood by making the relation between silo and pipe nodes symmetrical
+            foreach (var node in NodeHelpers.GetNodesInTile(nodeQuery, grid.Value, pos, mapSystem))
+            {
+                if (node is GasSiloNode silo)
+                    yield return silo;
+            }
+            // Moff end
+
 
             for (var i = 0; i < PipeDirectionHelpers.PipeDirections; i++)
             {

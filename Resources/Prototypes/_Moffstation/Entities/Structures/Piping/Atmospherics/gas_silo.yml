@@ -1,0 +1,137 @@
+- type: entity
+  parent: [ BaseStructure, StructureHealthBarrier ]
+  id: GasSiloBase
+  name: gas silo base
+  description : support structure for a gas silo
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _Moffstation/Structures/Piping/Atmospherics/gas_silo.rsi
+    state: base
+    noRot: true
+    offset: 0, 0.5
+  - type: Anchorable
+  - type: InteractionOutline
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.5,-0.5,0.5,0.5"
+        density: 200
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: Damageable
+    damageModifierSet: SteelStaticMod
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 80
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 1
+            max: 1
+            offset: 0
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+  - type: Construction
+    graph: GasSilo
+    node: silobase
+  - type: Tag
+    tags:
+    - Unstackable
+  - type: GuideHelp
+    guides:
+    - GasSilos
+
+- type: entity
+  parent: [ BaseStructure, BaseStructureHealth ]
+  id: GasSilo
+  name: gas silo
+  description: A voluminous silo designed to contain large amount of gases.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _Moffstation/Structures/Piping/Atmospherics/gas_silo.rsi
+    drawdepth: Mobs
+    offset: 0, 0.5
+    noRot: true
+    layers:
+    - state: base
+      map: [ "base" ]
+    - state: silo
+      map: [ "silo" ]
+    - state: silo_colored
+      map: [ "colored" ]
+  - type: Appearance
+  - type: AtmosPipeColor
+  - type: GasSiloVisuals
+  - type: GasSilo
+    siloNode: silo
+  - type: NodeContainer
+    nodes:
+      silo:
+        !type:GasSiloNode
+        nodeGroupID: Pipe
+        rotationsEnabled: false
+        volume: 2500
+  - type: Damageable
+    damageModifierSet: SteelMod
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 150
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+          params:
+            volume: -8
+      - !type:LeakGasBehavior
+      - !type:ChangeConstructionNodeBehavior
+        node: silobase
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 2
+            max: 3
+            offset: 0
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: AtmosMonitoringConsoleDevice
+    navMapBlip: GasSilo
+  - type: Anchorable
+  - type: InteractionOutline
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.5,-0.5,0.5,0.5"
+        density: 200
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: Construction
+    graph: GasSilo
+    node: silo
+  - type: Tag
+    tags:
+    - Unstackable
+  - type: GuideHelp
+    guides:
+    - GasSilos
