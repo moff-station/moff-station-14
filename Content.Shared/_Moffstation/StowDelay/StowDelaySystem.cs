@@ -275,14 +275,12 @@ public sealed partial class StowDelaySystem : EntitySystem
 
         if (delay <= InstantThreshold)
         {
-            // Instant, so do the contact interaction and let the caller's normal interaction run.
             if (interactionParticles)
                 _interaction.DoContactInteraction(user, eventTarget, item, true, interactionParticles: !stealthEv.Stealth, interactionParticleType: StellarInteractionParticleType.InHand);
 
             return false;
         }
 
-        // Not instant, so start the doafter.
         var started = _doAfter.TryStartDoAfter(new DoAfterArgs(EntityManager, user, delay, ev, eventTarget, target, item)
         {
             Hidden = stealthEv.Stealth,
