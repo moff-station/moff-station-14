@@ -39,6 +39,9 @@ public sealed partial class StowDelaySystem : EntitySystem
                                                        | SlotFlags.EYES
                                                        | SlotFlags.GLOVES;
 
+    // If an item's doafter is less than or equal to this time it will instead be instant
+    private static readonly TimeSpan InstantThreshold = TimeSpan.FromSeconds(0.1);
+
     [SubscribeLocalEvent]
     private void OnExamined(Entity<StowDelayMultiplierComponent> ent, ref ExaminedEvent args)
     {
@@ -265,7 +268,7 @@ public sealed partial class StowDelaySystem : EntitySystem
         bool breakOnMove,
         bool interactionParticles = false)
     {
-        if (delay <= TimeSpan.Zero)
+        if (delay <= InstantThreshold)
             return false;
 
         var stealthEv = new BeforeStripEvent(TimeSpan.Zero);
