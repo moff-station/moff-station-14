@@ -451,6 +451,7 @@
       - Stunbaton
       - Bola
       - SecurityBola
+      - BaseBola
       components:
       - FlashOnTrigger
       - SmokeOnTrigger
@@ -461,6 +462,7 @@
       - DoorRemote
       - Whistle
       - BalloonPopper
+      - Ensnaring
   - type: ItemMapper
     sprite: *BeltOverlay
     mapLayers:
