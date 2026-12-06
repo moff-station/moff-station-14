@@ -31,16 +31,14 @@ public sealed partial class StowDelaySystem : EntitySystem
     [Dependency] private EntityQuery<StorageComponent> _storageQuery;
     [Dependency] private EntityQuery<StowDelayMultiplierComponent> _multiplierQuery;
 
-    private const SlotFlags MovementBreakImmuneSlots = SlotFlags.POCKET
-                                                       | SlotFlags.SUITSTORAGE
-                                                       | SlotFlags.NECK
-                                                       | SlotFlags.MASK
-                                                       | SlotFlags.EARS
-                                                       | SlotFlags.EYES
-                                                       | SlotFlags.GLOVES
-                                                       | SlotFlags.IDCARD;
+    private const SlotFlags MovementBreakSlots = SlotFlags.OUTERCLOTHING
+                                                       | SlotFlags.INNERCLOTHING
+                                                       | SlotFlags.HEAD
+                                                       | SlotFlags.FEET
+                                                       | SlotFlags.BACK
+                                                       | SlotFlags.BELT;
 
-    // If an item's doafter is less than or equal to this time it will instead be instant
+    // If a stow's doafter duration (with modifiers) is less than or equal to this time it will instead be instant
     private static readonly TimeSpan InstantThreshold = TimeSpan.FromSeconds(0.1);
 
     [SubscribeLocalEvent]
@@ -253,7 +251,7 @@ public sealed partial class StowDelaySystem : EntitySystem
 
     private bool BreakOnMove(EntityUid item, SlotDefinition slot)
     {
-        if ((slot.SlotFlags & MovementBreakImmuneSlots) != 0)
+        if ((slot.SlotFlags & MovementBreakSlots) == 0)
             return false;
 
         return !_clothingQuery.TryComp(item, out var clothing) || !clothing.EquipWhileMoving;
@@ -275,18 +273,28 @@ public sealed partial class StowDelaySystem : EntitySystem
         var stealthEv = new BeforeStripEvent(TimeSpan.Zero);
         RaiseLocalEvent(user, ref stealthEv);
 
-        var instant = delay <= InstantThreshold;
-        var started = !instant && _doAfter.TryStartDoAfter(new DoAfterArgs(EntityManager, user, delay, ev, eventTarget, target, item)
+        if (delay <= InstantThreshold)
+        {
+            // Instant, so do the contact interaction and let the caller's normal interaction run.
+            if (interactionParticles)
+                _interaction.DoContactInteraction(user, eventTarget, item, true, interactionParticles: !stealthEv.Stealth, interactionParticleType: StellarInteractionParticleType.InHand);
+
+            return false;
+        }
+
+        // Not instant, so start the doafter.
+        var started = _doAfter.TryStartDoAfter(new DoAfterArgs(EntityManager, user, delay, ev, eventTarget, target, item)
         {
             Hidden = stealthEv.Stealth,
             BreakOnMove = breakOnMove,
             NeedHand = true,
+            BreakOnHandChange = false,
             DuplicateCondition = DuplicateConditions.SameEvent,
         });
 
-        if ((instant || started) && interactionParticles)
+        if (started && interactionParticles)
             _interaction.DoContactInteraction(user, eventTarget, item, true, interactionParticles: !stealthEv.Stealth, interactionParticleType: StellarInteractionParticleType.InHand);
 
-        return !instant;
+        return true;
     }
 }
