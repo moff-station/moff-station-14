@@ -37,7 +37,8 @@ public sealed partial class StowDelaySystem : EntitySystem
                                                        | SlotFlags.MASK
                                                        | SlotFlags.EARS
                                                        | SlotFlags.EYES
-                                                       | SlotFlags.GLOVES;
+                                                       | SlotFlags.GLOVES
+                                                       | SlotFlags.IDCARD;
 
     // If an item's doafter is less than or equal to this time it will instead be instant
     private static readonly TimeSpan InstantThreshold = TimeSpan.FromSeconds(0.1);
@@ -268,13 +269,14 @@ public sealed partial class StowDelaySystem : EntitySystem
         bool breakOnMove,
         bool interactionParticles = false)
     {
-        if (delay <= InstantThreshold)
+        if (delay <= TimeSpan.Zero)
             return false;
 
         var stealthEv = new BeforeStripEvent(TimeSpan.Zero);
         RaiseLocalEvent(user, ref stealthEv);
 
-        var started = _doAfter.TryStartDoAfter(new DoAfterArgs(EntityManager, user, delay, ev, eventTarget, target, item)
+        var instant = delay <= InstantThreshold;
+        var started = !instant && _doAfter.TryStartDoAfter(new DoAfterArgs(EntityManager, user, delay, ev, eventTarget, target, item)
         {
             Hidden = stealthEv.Stealth,
             BreakOnMove = breakOnMove,
@@ -282,9 +284,9 @@ public sealed partial class StowDelaySystem : EntitySystem
             DuplicateCondition = DuplicateConditions.SameEvent,
         });
 
-        if (started && interactionParticles)
+        if ((instant || started) && interactionParticles)
             _interaction.DoContactInteraction(user, eventTarget, item, true, interactionParticles: !stealthEv.Stealth, interactionParticleType: StellarInteractionParticleType.InHand);
 
-        return true;
+        return !instant;
     }
 }
