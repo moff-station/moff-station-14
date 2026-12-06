@@ -31,6 +31,14 @@ public sealed partial class StowDelaySystem : EntitySystem
     [Dependency] private EntityQuery<StorageComponent> _storageQuery;
     [Dependency] private EntityQuery<StowDelayMultiplierComponent> _multiplierQuery;
 
+    private const SlotFlags MovementBreakImmuneSlots = SlotFlags.POCKET
+                                                       | SlotFlags.SUITSTORAGE
+                                                       | SlotFlags.NECK
+                                                       | SlotFlags.MASK
+                                                       | SlotFlags.EARS
+                                                       | SlotFlags.EYES
+                                                       | SlotFlags.GLOVES;
+
     [SubscribeLocalEvent]
     private void OnExamined(Entity<StowDelayMultiplierComponent> ent, ref ExaminedEvent args)
     {
@@ -241,7 +249,7 @@ public sealed partial class StowDelaySystem : EntitySystem
 
     private bool BreakOnMove(EntityUid item, SlotDefinition slot)
     {
-        if ((slot.SlotFlags & SlotFlags.POCKET) != 0)
+        if ((slot.SlotFlags & MovementBreakImmuneSlots) != 0)
             return false;
 
         return !_clothingQuery.TryComp(item, out var clothing) || !clothing.EquipWhileMoving;
