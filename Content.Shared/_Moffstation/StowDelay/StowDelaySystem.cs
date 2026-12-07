@@ -31,6 +31,16 @@ public sealed partial class StowDelaySystem : EntitySystem
     [Dependency] private EntityQuery<StorageComponent> _storageQuery;
     [Dependency] private EntityQuery<StowDelayMultiplierComponent> _multiplierQuery;
 
+    private const SlotFlags MovementBreakSlots = SlotFlags.OUTERCLOTHING
+                                                       | SlotFlags.INNERCLOTHING
+                                                       | SlotFlags.HEAD
+                                                       | SlotFlags.FEET
+                                                       | SlotFlags.BACK
+                                                       | SlotFlags.BELT;
+
+    // If a stow's doafter duration (with modifiers) is less than or equal to this time it will instead be instant
+    private static readonly TimeSpan InstantThreshold = TimeSpan.FromSeconds(0.1);
+
     [SubscribeLocalEvent]
     private void OnExamined(Entity<StowDelayMultiplierComponent> ent, ref ExaminedEvent args)
     {
@@ -241,7 +251,7 @@ public sealed partial class StowDelaySystem : EntitySystem
 
     private bool BreakOnMove(EntityUid item, SlotDefinition slot)
     {
-        if ((slot.SlotFlags & SlotFlags.POCKET) != 0)
+        if ((slot.SlotFlags & MovementBreakSlots) == 0)
             return false;
 
         return !_clothingQuery.TryComp(item, out var clothing) || !clothing.EquipWhileMoving;
@@ -263,11 +273,20 @@ public sealed partial class StowDelaySystem : EntitySystem
         var stealthEv = new BeforeStripEvent(TimeSpan.Zero);
         RaiseLocalEvent(user, ref stealthEv);
 
+        if (delay <= InstantThreshold)
+        {
+            if (interactionParticles)
+                _interaction.DoContactInteraction(user, eventTarget, item, true, interactionParticles: !stealthEv.Stealth, interactionParticleType: StellarInteractionParticleType.InHand);
+
+            return false;
+        }
+
         var started = _doAfter.TryStartDoAfter(new DoAfterArgs(EntityManager, user, delay, ev, eventTarget, target, item)
         {
             Hidden = stealthEv.Stealth,
             BreakOnMove = breakOnMove,
             NeedHand = true,
+            BreakOnHandChange = false,
             DuplicateCondition = DuplicateConditions.SameEvent,
         });
 
