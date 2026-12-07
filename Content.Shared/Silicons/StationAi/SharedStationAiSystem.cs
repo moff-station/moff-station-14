@@ -64,8 +64,6 @@ public abstract partial class SharedStationAiSystem : EntitySystem
     [Dependency] private StationAiVisionSystem _vision = default!;
     [Dependency] private MobStateSystem _mobState = default!;
 
-    //[Dependency] private SharedPowerReceiverSystem _power = default!; // Moff - AI access always visible
-
     // StationAiHeld is added to anything inside of an AI core.
     // StationAiHolder indicates it can hold an AI positronic brain (e.g. holocard / core).
     // StationAiCore holds functionality related to the core itself.
