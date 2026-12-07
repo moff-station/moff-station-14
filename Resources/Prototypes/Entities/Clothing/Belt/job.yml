@@ -449,6 +449,8 @@
       - CombatKnife
       - HandGrenade
       - Stunbaton
+      - Bola
+      - SecurityBola
       components:
       - FlashOnTrigger
       - SmokeOnTrigger
@@ -459,7 +461,6 @@
       - DoorRemote
       - Whistle
       - BalloonPopper
-      - Ensnaring
   - type: ItemMapper
     sprite: *BeltOverlay
     mapLayers:
