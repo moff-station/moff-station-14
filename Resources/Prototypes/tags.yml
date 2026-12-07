@@ -93,9 +93,6 @@
   id: Boll # MaterialStorage whitelist: Sheetifier
 
 - type: Tag
-  id: Bola # Storage whitelist: ClothingBeltSecurity
-
-- type: Tag
   id: Book # Storage whitelist: BorgModuleService, BooksBag, Bookshelf. Blacklisting on various entities whitelisting PaperComponent
 
 - type: Tag
@@ -1306,9 +1303,6 @@
 
 - type: Tag
   id: SecurityHelmet # ConstructionGraph: HelmetJustice
-
-- type: Tag
-  id: SecurityBola # Storage whitelist: ClothingBeltSecurity
 
 - type: Tag
   id: Sheep # Reproductive partner key
