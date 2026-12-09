@@ -938,162 +938,162 @@
     sprite: Structures/Doors/Airlocks/Standard/airlock-maints.rsi
 
 - type: entity
-  parent: [AirlockMaintSprite, AirlockSalvageLocked]
+  parent: [MoffAirlockMaintSpriteCargo, AirlockSalvageLocked] # Moff
   id: AirlockMaintSalvageLocked
   suffix: Salvage-Maint, Locked
 
 - type: entity
-  parent: [AirlockMaintSprite, AirlockCargoLocked]
+  parent: [MoffAirlockMaintSpriteCargo, AirlockCargoLocked] # Moff
   id: AirlockMaintCargoLocked
   suffix: Cargo-Maint, Locked
 
 - type: entity
-  parent: [AirlockMaintSprite, AirlockCommandLocked]
+  parent: [MoffAirlockMaintSpriteCommand, AirlockCommandLocked] # Moff
   id: AirlockMaintCommandLocked
   suffix: Command-Maint, Locked
 
 - type: entity
-  parent: [AirlockMaintSprite, AirlockEngineeringLocked]
+  parent: [MoffAirlockMaintSpriteEngineering, AirlockEngineeringLocked] # Moff
   id: AirlockMaintEngiLocked
   suffix: Engineering-Maint, Locked
 
 - type: entity
-  parent: [AirlockMaintSprite, AirlockAtmosphericsLocked]
+  parent: [MoffAirlockMaintSpriteAtmospherics, AirlockAtmosphericsLocked] # Moff
   id: AirlockMaintAtmoLocked
   suffix: Atmospherics-Maint, Locked
 
 - type: entity
-  parent: [AirlockMaintSprite, AirlockBarLocked]
+  parent: [MoffAirlockMaintSpriteService, AirlockBarLocked] # Moff
   id: AirlockMaintBarLocked
   suffix: Bar-Maint, Locked
 
 - type: entity
-  parent: [AirlockMaintSprite, AirlockBarKitchenLocked]
+  parent: [MoffAirlockMaintSpriteService, AirlockBarKitchenLocked] # Moff
   id: AirlockMaintBarKitchenLocked
   suffix: Bar-Kitchen-Maint, Locked
 
 - type: entity
-  parent: [AirlockMaintSprite, AirlockChapelLocked]
+  parent: [MoffAirlockMaintSpriteService, AirlockChapelLocked] # Moff
   id: AirlockMaintChapelLocked
   suffix: Chapel-Maint, Locked
 
 - type: entity
-  parent: [AirlockMaintSprite, AirlockHydroponicsLocked]
+  parent: [MoffAirlockMaintSpriteHydroponics, AirlockHydroponicsLocked] # Moff
   id: AirlockMaintHydroLocked
   suffix: Hydroponics-Maint, Locked
 
 - type: entity
-  parent: [AirlockMaintSprite, AirlockJanitorLocked]
+  parent: [MoffAirlockMaintSpriteService, AirlockJanitorLocked] # Moff
   id: AirlockMaintJanitorLocked
   suffix: Janitor-Maint, Locked
 
 - type: entity
-  parent: [AirlockMaintSprite, AirlockLawyerLocked]
+  parent: [MoffAirlockMaintSpriteService, AirlockLawyerLocked] # Moff
   id: AirlockMaintLawyerLocked
   suffix: Lawyer-Maint, Locked
 
 - type: entity
-  parent: [AirlockMaintSprite, AirlockServiceLocked]
+  parent: [MoffAirlockMaintSpriteService, AirlockServiceLocked] # Moff
   id: AirlockMaintServiceLocked
   suffix: Service-Maint, Locked
 
 - type: entity
-  parent: [AirlockMaintSprite, AirlockTheatreLocked]
+  parent: [MoffAirlockMaintSpriteService, AirlockTheatreLocked] # Moff
   id: AirlockMaintTheatreLocked
   suffix: Theatre-Maint, Locked
 
 - type: entity
-  parent: [AirlockMaintSprite, AirlockServiceTheatreLocked]
+  parent: [MoffAirlockMaintSpriteService, AirlockServiceTheatreLocked] # Moff
   id: AirlockMaintServiceTheatreLocked
   suffix: Theatre-Maint, Locked Theatre-Service
 
 - type: entity
-  parent: [AirlockMaintSprite, AirlockKitchenLocked]
+  parent: [MoffAirlockMaintSpriteService, AirlockKitchenLocked] # Moff
   id: AirlockMaintKitchenLocked
   suffix: Kitchen-Maint, Locked
 
 - type: entity
-  parent: [AirlockMaintSprite, AirlockFreezerKitchenHydroLocked]
+  parent: [MoffAirlockMaintSpriteService, AirlockFreezerKitchenHydroLocked] # Moff
   id: AirlockMaintKitchenHydroLocked
   suffix: Kitchen-Hydroponics-Maint, Locked
 
 - type: entity
-  parent: [AirlockMaintSprite, AirlockMedicalLocked]
+  parent: [MoffAirlockMaintSpriteMedical, AirlockMedicalLocked] # Moff
   id: AirlockMaintMedLocked
   suffix: Medical-Maint, Locked
 
 - type: entity
-  parent: [AirlockMaintSprite, AirlockMedicalMorgueLocked]
+  parent: [MoffAirlockMaintSpriteMedical, AirlockMedicalMorgueLocked] # Moff
   id: AirlockMedicalMorgueMaintLocked
   suffix: Medical-Morgue-Maint, Locked Medical-Detective-Chapel
 
 - type: entity
-  parent: [AirlockMaintSprite, AirlockChemistryLocked]
+  parent: [MoffAirlockMaintSpriteChemistry, AirlockChemistryLocked] # Moff
   id: AirlockMaintChemLocked
   suffix: Chemistry-Maint, Locked
 
 - type: entity
-  parent: [AirlockMaintSprite, AirlockScienceLocked]
+  parent: [MoffAirlockMaintSpriteScience, AirlockScienceLocked] # Moff
   id: AirlockMaintRnDLocked
   suffix: Science-Maint, Locked
 
 - type: entity
-  parent: [AirlockMaintSprite, AirlockMedicalScienceLocked]
+  parent: [MoffAirlockMaintSpriteScience, AirlockMedicalScienceLocked] # Moff
   id: AirlockMaintRnDMedLocked
   suffix: Science-Medical-Maint, Locked
 
 - type: entity
-  parent: [AirlockMaintSprite, AirlockSecurityLocked]
+  parent: [MoffAirlockMaintSpriteSecurity, AirlockSecurityLocked] # Moff
   id: AirlockMaintSecLocked
   suffix: Security-Maint, Locked
 
 - type: entity
-  parent: [AirlockMaintSprite, AirlockDetectiveLocked]
+  parent: [MoffAirlockMaintSpriteSecurity, AirlockDetectiveLocked] # Moff
   id: AirlockMaintDetectiveLocked
   suffix: Detective-Maint, Locked
 
 - type: entity
-  parent: [AirlockMaintSprite, AirlockHeadOfPersonnelLocked]
+  parent: [MoffAirlockMaintSpriteCommand, AirlockHeadOfPersonnelLocked] # Moff
   id: AirlockMaintHOPLocked
   suffix: Command-Maint, Locked HeadOfPersonnel
 
 - type: entity
-  parent: [AirlockMaintSprite, AirlockCaptainLocked]
+  parent: [MoffAirlockMaintSpriteCommand, AirlockCaptainLocked] # Moff
   id: AirlockMaintCaptainLocked
   suffix: Command-Maint, Locked Captain
 
 - type: entity
-  parent: [AirlockMaintSprite, AirlockChiefEngineerLocked]
+  parent: [MoffAirlockMaintSpriteCommand, AirlockChiefEngineerLocked] # Moff
   id: AirlockMaintChiefEngineerLocked
   suffix: Command-Maint, Locked ChiefEngineer
 
 - type: entity
-  parent: [AirlockMaintSprite, AirlockChiefMedicalOfficerLocked]
+  parent: [MoffAirlockMaintSpriteCommand, AirlockChiefMedicalOfficerLocked] # Moff
   id: AirlockMaintChiefMedicalOfficerLocked
   suffix: Command-Maint, Locked ChiefMedicalOfficer
 
 - type: entity
-  parent: [AirlockMaintSprite, AirlockHeadOfSecurityLocked]
+  parent: [MoffAirlockMaintSpriteCommand, AirlockHeadOfSecurityLocked] # Moff
   id: AirlockMaintHeadOfSecurityLocked
   suffix: Command-Maint, Locked HeadOfSecurity
 
 - type: entity
-  parent: [AirlockMaintSprite, AirlockResearchDirectorLocked]
+  parent: [MoffAirlockMaintSpriteCommand, AirlockResearchDirectorLocked] # Moff
   id: AirlockMaintResearchDirectorLocked
   suffix: Command-Maint, Locked ResearchDirector
 
 - type: entity
-  parent: [AirlockMaintSprite, AirlockQuartermasterLocked]
+  parent: [MoffAirlockMaintSpriteCommand, AirlockQuartermasterLocked] # Moff
   id: AirlockMaintQuartermasterLocked
   suffix: Command-Maint, Locked Quartermaster
 
 - type: entity
-  parent: [AirlockMaintSprite, AirlockArmoryLocked]
+  parent: [MoffAirlockMaintSpriteSecurity, AirlockArmoryLocked] # Moff
   id: AirlockMaintArmoryLocked
   suffix: Security-Armory-Maint, Locked Armory
 
 - type: entity
-  parent: [AirlockMaintSprite, AirlockEVALocked]
+  parent: [MoffAirlockMaintSpriteCommand, AirlockEVALocked] # Moff
   id: AirlockMaintEVALocked
   suffix: EVA-Maint, Locked External-Command
 # Maints end
