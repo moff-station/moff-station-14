@@ -948,7 +948,7 @@
   suffix: Cargo-Maint, Locked
 
 - type: entity
-  parent: [AirlockMaintSprite, AirlockCommandLocked]
+  parent: [MoffAirlockMaintSpriteCommand, AirlockCommandLocked] # Moff
   id: AirlockMaintCommandLocked
   suffix: Command-Maint, Locked
 
