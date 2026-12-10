@@ -69,21 +69,21 @@ public sealed partial class SignalSpeechSystem : EntitySystem
         {
             ev.Verbs.Add(new AlternativeVerb
             {
-                Text = Loc.GetString("voice-emitter-stop"),
-                Act = () => StopRecording(ent, Loc.GetString("voice-emitter-stop-recording")),
+                Text = Loc.GetString("moff-voice-emitter-stop"),
+                Act = () => StopRecording(ent, Loc.GetString("moff-voice-emitter-stop-recording")),
                 Priority = 0,
             });
         }
         else
         {
-            var category = new VerbCategory(Loc.GetString("voice-emitter-record"), null);
+            var category = new VerbCategory(Loc.GetString("moff-voice-emitter-record"), null);
             foreach (var (i, port) in ent.Comp.Lines.Keys.Index())
             {
                 ev.Verbs.Add(new AlternativeVerb
                 {
-                    Text = Loc.GetString("voice-emitter-record-line", ("index", i)),
+                    Text = Loc.GetString("moff-voice-emitter-record-line", ("index", i+1)),
                     Act = () => StartRecording(ent, port),
-                    Priority = i,
+                    Priority = -i,
                     Category = category,
                 });
             }
@@ -98,20 +98,20 @@ public sealed partial class SignalSpeechSystem : EntitySystem
 
         var line = ev.Message.Trim();
 
-        var popupId = Loc.GetString("voice-emitter-recorded");
+        var popupId = Loc.GetString("moff-voice-emitter-recorded");
         if (line.Length >= ent.Comp.MinLength && line.Length <= ent.Comp.MaxLength)
             ent.Comp.Lines[recorded] = line;
         else if (line.Length < ent.Comp.MinLength)
-            popupId = Loc.GetString("voice-emitter-failed-record-failed-too-short");
+            popupId = Loc.GetString("moff-voice-emitter-failed-record-failed-too-short");
         else if (line.Length > ent.Comp.MaxLength)
-            popupId = Loc.GetString("voice-emitter-record-failed-too-long");
+            popupId = Loc.GetString("moff-voice-emitter-record-failed-too-long");
 
         StopRecording(ent, popupId);
     }
 
     private void StartRecording(Entity<SignalSpeechComponent> ent, ProtoId<SinkPortPrototype> port)
     {
-        _popup.PopupEntity(Loc.GetString("voice-emitter-start-recording"), ent);
+        _popup.PopupEntity(Loc.GetString("moff-voice-emitter-start-recording"), ent);
         Dirty(ent);
         EnsureComp<ActiveListenerComponent>(ent).Range = ent.Comp.RecordingRange;
         ent.Comp.RecordingPort = port;

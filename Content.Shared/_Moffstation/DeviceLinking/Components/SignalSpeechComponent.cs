@@ -5,25 +5,25 @@ using Robust.Shared.Prototypes;
 namespace Content.Shared._Moffstation.DeviceLinking.Components;
 
 /// <summary>
-/// Make an entity say a voice line when receiving a signal.
+/// Make an entity emit a voice line when receiving a signal.
 /// </summary>
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class SignalSpeechComponent : Component
 {
     /// <summary>
-    /// Associate ports to voice line said when the port is triggered
+    /// Associate ports to voice lines
     /// </summary>
     [DataField, AutoNetworkedField]
     public Dictionary<ProtoId<SinkPortPrototype>, string> Lines = [];
 
     /// <summary>
-    /// Port used to say a random voice line from the dictionary.
+    /// Port used to emit a random voice line from the dictionary.
     /// </summary>
     [DataField, AutoNetworkedField]
     public ProtoId<SinkPortPrototype> RandomPort = "VoiceEmitterVoicelineRandom";
 
     /// <summary>
-    /// Port being recorded (null : not recording)
+    /// Port being recorded
     /// </summary>
     [DataField, AutoNetworkedField]
     public ProtoId<SinkPortPrototype>? RecordingPort;
