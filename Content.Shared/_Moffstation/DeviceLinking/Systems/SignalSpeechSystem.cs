@@ -1,23 +1,26 @@
+using System.Linq;
 using Content.Shared._Moffstation.DeviceLinking.Components;
 using Content.Shared.Chat;
 using Content.Shared.DeviceLinking;
 using Content.Shared.DeviceLinking.Events;
 using Content.Shared.DeviceLinking.Systems;
 using Content.Shared.Popups;
+using Content.Shared.Random.Helpers;
 using Content.Shared.Speech;
 using Content.Shared.Speech.Components;
 using Content.Shared.Verbs;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
+using Robust.Shared.Timing;
 
 namespace Content.Shared._Moffstation.DeviceLinking.Systems;
 
 public sealed partial class SignalSpeechSystem : EntitySystem
 {
-    [Dependency] private IRobustRandom _random = default!;
     [Dependency] private SharedChatSystem _chat = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private DeviceLinkSystem _links = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     [SubscribeLocalEvent]
     private void OnStartup(Entity<SignalSpeechComponent> ent, ref ComponentStartup ev)
@@ -45,8 +48,11 @@ public sealed partial class SignalSpeechSystem : EntitySystem
         }
         else if (ev.Port == ent.Comp.RandomPort && ent.Comp.Lines.Count > 0)
         {
+            var rand = SharedRandomExtensions.PredictedRandom(_timing, GetNetEntity(ent.Owner));
+            line = rand.Pick(ent.Comp.Lines.Values);
+
             _chat.TrySendInGameICMessage(ent,
-                _random.Pick(ent.Comp.Lines.Values),
+                line,
                 InGameICChatType.Speak,
                 ChatTransmitRange.Normal,
                 true);
