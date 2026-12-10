@@ -27,7 +27,7 @@ public sealed partial class SignalSpeechSystem : EntitySystem
             if (port == ent.Comp.RandomPort)
                 continue;
 
-            if (! ent.Comp.Lines.TryGetValue(port, out _))
+            if (!ent.Comp.Lines.ContainsKey(port))
                 ent.Comp.Lines.Add(port, string.Empty);
         }
     }
@@ -56,7 +56,7 @@ public sealed partial class SignalSpeechSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnGetVerbs(Entity<SignalSpeechComponent> ent, ref GetVerbsEvent<AlternativeVerb> ev)
     {
-        if (!ev.CanAccess || !ev.CanInteract)
+        if (!ev.CanAccess || !ev.CanComplexInteract)
             return;
 
         if (ent.Comp.RecordingPort != null)
@@ -71,17 +71,15 @@ public sealed partial class SignalSpeechSystem : EntitySystem
         else
         {
             var category = new VerbCategory(Loc.GetString("voice-emitter-record"), null);
-            var i = 1;
-            foreach (var port in ent.Comp.Lines.Keys)
+            foreach (var (i, port) in ent.Comp.Lines.Keys.Index())
             {
                 ev.Verbs.Add(new AlternativeVerb
                 {
                     Text = Loc.GetString("voice-emitter-record-line", ("index", i)),
                     Act = () => StartRecording(ent, port),
-                    Priority = -i,
+                    Priority = i,
                     Category = category,
                 });
-                i++;
             }
         }
     }

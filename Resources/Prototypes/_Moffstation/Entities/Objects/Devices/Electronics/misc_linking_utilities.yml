@@ -2,7 +2,7 @@
   parent: BaseItem
   id: VoiceEmitter
   name: voice emitter
-  description: A cheap little thing that say prerecorded phrases when receiving a signal.
+  description: A cheap little thing that records and plays back phrases when receiving a signal.
   components:
   - type: Sprite
     sprite: _Moffstation/Objects/Devices/voice_emitter.rsi
