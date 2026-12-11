@@ -51,6 +51,11 @@ public sealed partial class NukeSystem : EntitySystem
     // Moff start - Emergency nuke launch
     [Dependency] private EmergencyShuttleSystem _shuttles =  default!;
     [Dependency] private IConfigurationManager _cfgManager = default!;
+
+    /// <summary>
+    /// <see cref="CCVars.EmergencyShuttleAuthorizeTime"/>
+    /// </summary>
+    private float _authorizeTime;
     // Moff end
 
     /// <summary>
@@ -89,6 +94,8 @@ public sealed partial class NukeSystem : EntitySystem
         SubscribeLocalEvent<NukeComponent, NukeDisarmDoAfterEvent>(OnDoAfter);
 
         SubscribeLocalEvent<NukeDiskComponent, BeingMicrowavedEvent>(OnMicrowaved);
+
+        Subs.CVar(_cfgManager, CCVars.EmergencyShuttleAuthorizeTime, x => _authorizeTime = x, true); // Moff - Emergency nuke launch
     }
 
     private void OnInit(EntityUid uid, NukeComponent component, ComponentInit args)
@@ -348,7 +355,7 @@ public sealed partial class NukeSystem : EntitySystem
         }
 
         // Moff start - Emergency nuke launch
-        var authoriseTime = TimeSpan.FromSeconds(_cfgManager.GetCVar(CCVars.EmergencyShuttleAuthorizeTime)) + nuke.EmergencyLaunchTime;
+        var authoriseTime = TimeSpan.FromSeconds(_authorizeTime) + nuke.EmergencyLaunchTime;
 
         if (nuke.EmergencyLaunchEnabled && TimeSpan.FromSeconds(nuke.RemainingTime) <= authoriseTime && !nuke.LaunchedShuttles)
         {
