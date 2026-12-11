@@ -8858,6 +8858,13 @@ Entries:
   url: https://github.com/moff-station/moff-station-14/pull/2035
 - author: DuckManZach
   changes:
+  - message: Added doafters for equiping items, and taking them in and out of bags.
+    type: add
+  id: 2037
+  time: '2026-12-05T00:42:18.000'
+  url: https://github.com/moff-station/moff-station-14/pull/2037
+- author: DuckManZach
+  changes:
   - message: The discord event no longer gets fired briefly on server startup.
     type: fix
   id: 2038
@@ -9383,6 +9390,14 @@ Entries:
   id: 2129
   time: '2026-11-25T18:20:05.000'
   url: https://github.com/moff-station/moff-station-14/pull/2129
+- author: StudMuffin
+  changes:
+  - message: The AI can now see and interact with AI accessible devices outside of
+      camera range !
+    type: add
+  id: 2131
+  time: '2026-12-07T10:44:17.000'
+  url: https://github.com/moff-station/moff-station-14/pull/2131
 - author: Centronias
   changes:
   - message: Lawbound silicons will once again sometimes have their laws mangled by
@@ -9405,6 +9420,22 @@ Entries:
   id: 2138
   time: '2026-12-01T22:16:12.000'
   url: https://github.com/moff-station/moff-station-14/pull/2138
+- author: Rachel
+  changes:
+  - message: Add the latest waves of Moff figurines to the actual drop table.
+    type: fix
+  - message: Slight rewording on Lexi's figurine.
+    type: tweak
+  id: 2141
+  time: '2026-12-05T00:44:19.000'
+  url: https://github.com/moff-station/moff-station-14/pull/2141
+- author: Davyei, Nyxilath
+  changes:
+  - message: departmental maintenance airlocks are now colorcoded again.
+    type: fix
+  id: 2142
+  time: '2026-12-09T21:50:07.000'
+  url: https://github.com/moff-station/moff-station-14/pull/2142
 - author: Bandirpvp
   changes:
   - message: Fixxed salvage specialist's jumpsuit not being able to be unzipped.
@@ -9412,5 +9443,30 @@ Entries:
   id: 2144
   time: '2026-12-02T20:18:16.000'
   url: https://github.com/moff-station/moff-station-14/pull/2144
+- author: StudMuffin
+  changes:
+  - message: visual changes on the N-3B parka (personnal item)
+    type: tweak
+  id: 2146
+  time: '2026-12-05T10:19:35.000'
+  url: https://github.com/moff-station/moff-station-14/pull/2146
+- author: DuckManZach
+  changes:
+  - message: More slots can now be interacted with without being broken by movement
+    type: tweak
+  - message: Item movement doafters have been halfed
+    type: tweak
+  - message: Item movement doafters under 0.1s instead complete instantly
+    type: tweak
+  id: 2147
+  time: '2026-12-06T20:26:12.000'
+  url: https://github.com/moff-station/moff-station-14/pull/2147
+- author: RealCamilleKam
+  changes:
+  - message: Makeshift and Tactical Bolas can now fit into Security belts
+    type: tweak
+  id: 2148
+  time: '2026-12-07T19:22:27.000'
+  url: https://github.com/moff-station/moff-station-14/pull/2148
 Name: Mofflog
 Order: -2
