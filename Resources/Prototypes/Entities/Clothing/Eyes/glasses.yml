@@ -82,9 +82,10 @@
     requiredSlots: [ EYES ]
     functionsInHand: false
     toggleAction: ActionToggleTrayScanner
-    soundOn:
+  - type: ItemToggle
+    soundActivate:
       path: /Audio/Items/flashlight_on.ogg
-    soundOff:
+    soundDeactivate:
       path: /Audio/Items/flashlight_off.ogg
   - type: GoggleShader
     shader: Goggles
