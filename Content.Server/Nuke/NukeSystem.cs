@@ -52,9 +52,7 @@ public sealed partial class NukeSystem : EntitySystem
     [Dependency] private EmergencyShuttleSystem _shuttles =  default!;
     [Dependency] private IConfigurationManager _cfgManager = default!;
 
-    /// <summary>
-    /// <see cref="CCVars.EmergencyShuttleAuthorizeTime"/>
-    /// </summary>
+    /// Mirrors CCVars.EmergencyShuttleAuthorizeTime.
     private float _authorizeTime;
     // Moff end
 
