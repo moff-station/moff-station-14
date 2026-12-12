@@ -262,10 +262,11 @@ public sealed partial class StationAiOverlay : Overlay
         var devices = _entManager.EntityQueryEnumerator<StationAiWhitelistComponent, TransformComponent, SpriteComponent>();
         foreach (var device in devices)
         {
-            if (! device.Comp1.Enabled ||
-                device.Comp2.GridUid != playerGrid ||
-                device.Comp1.OverlayBypassRequireAnchored && !device.Comp2.Anchored ||
-                device.Comp1.OverlayBypassRequirePowered && !_power.IsPowered(device.Owner))
+            if (device.Comp2.GridUid != playerGrid ||
+                !device.Comp1.BypassOverlay ||
+                !device.Comp1.Enabled ||
+                !device.Comp2.Anchored ||
+                !_power.IsPowered(device.Owner))
                 continue;
 
             _sprite.RenderSprite((device.Owner, device.Comp3),
