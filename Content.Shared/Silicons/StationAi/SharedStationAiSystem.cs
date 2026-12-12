@@ -212,10 +212,11 @@ public abstract partial class SharedStationAiSystem : EntitySystem
         }
 
         // Moff start - Ai access always visible
-        if (TryComp<StationAiWhitelistComponent>(args.Target, out var whitelist) && whitelist is { Enabled: true })
+        if (TryComp<StationAiWhitelistComponent>(args.Target, out var whitelist) && whitelist.BypassOverlay)
         {
-            if (whitelist.OverlayBypassRequireAnchored && !Transform(args.Target).Anchored ||
-                whitelist.OverlayBypassRequirePowered && !PowerReceiver.IsPowered(args.Target))
+            if (!whitelist.Enabled ||
+                !Transform(args.Target).Anchored ||
+                !PowerReceiver.IsPowered(args.Target))
                 return;
 
             args.InRange = true;

@@ -112,6 +112,7 @@
   - type: PaperVisualizer
   - type: PaperVisuals
   - type: StationAiWhitelist
+    bypassOverlay: false # Moff - AI Access always visible
 
 - type: entity
   name: paper scrap
