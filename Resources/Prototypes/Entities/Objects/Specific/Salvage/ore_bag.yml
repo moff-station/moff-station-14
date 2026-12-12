@@ -33,6 +33,10 @@
   - type: QuickPickup
   - type: AreaPickup
   # Moffstation - End
+  # Moff Start - Stow delay
+  - type: StowDelayMultiplier
+    multiplier: 0.5
+  # Moff end
 
 - type: entity
   parent: OreBag

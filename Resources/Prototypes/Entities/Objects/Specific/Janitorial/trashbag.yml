@@ -43,6 +43,10 @@
     equippedState: equipped-BELT
   - type: Item
     size: Normal
+  # Moff Start - Stow delay
+  - type: StowDelayMultiplier
+    insertMultiplier: 0.5
+  # Moff end
 
 - type: entity
   id: TrashBagHolding
