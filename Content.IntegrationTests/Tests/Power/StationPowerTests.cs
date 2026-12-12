@@ -34,6 +34,8 @@ public sealed class StationPowerTests : GameTest
         "Snowball",
         "Sushi",
         "Tram2",
+        "Hike",
+        "gear",
         "Amber", // Moffstation
         "Frezon", // Moffstation
         "Lambda", // Moffstation

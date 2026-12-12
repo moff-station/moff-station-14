@@ -49,6 +49,9 @@ public sealed partial class LightOverloadRuleSystem : GameRuleSystem<LightOverlo
             }
         }
 
+        if (stationApcs.Count == 0)
+            return;
+
         var selectedApc = stationApcs[_random.Next(stationApcs.Count)];
         _apcSystem.ApcToggleBreaker(selectedApc);
         var apcCoords = selectedApc.Comp2.Coordinates;

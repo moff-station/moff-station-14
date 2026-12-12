@@ -4,8 +4,9 @@ using Content.Shared.Actions.Components;
 using Content.Shared.Database;
 using Content.Shared.Eye;
 using Content.Shared.Hands;
-using Content.Shared.Interaction;
 using Content.Shared.Inventory.Events;
+using Content.Shared.Item.ItemToggle;
+using Content.Shared.Item.ItemToggle.Components; // Moff
 using Content.Shared.Timing.Systems;
 using Content.Shared.Verbs;
 using Content.Shared._Moffstation.SubFloor;
@@ -20,12 +21,12 @@ namespace Content.Shared.SubFloor;
 
 public abstract partial class SharedTRayScannerSystem : EntitySystem
 {
-    [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedEyeSystem _eye = default!;
     [Dependency] private UseDelaySystem _delay = default!;
     [Dependency] private INetManager _netMan = default!;
     [Dependency] private SharedActionsSystem _actions = default!; // Funky change
+    [Dependency] private ItemToggleSystem _itemToggle = default!;
 
     public const float SubfloorRevealAlpha = 0.8f;
 
@@ -33,7 +34,6 @@ public abstract partial class SharedTRayScannerSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<TRayScannerComponent, ActivateInWorldEvent>(OnTrayScannerActivate);
         SubscribeLocalEvent<TRayScannerComponent, GetVerbsEvent<AlternativeVerb>>(OnAddSwitchModeVerb);
         SubscribeLocalEvent<TRayScannerComponent, GotEquippedHandEvent>(OnTrayHandEquipped);
         SubscribeLocalEvent<TRayScannerComponent, GotUnequippedHandEvent>(OnTrayHandUnequipped);
@@ -44,7 +44,7 @@ public abstract partial class SharedTRayScannerSystem : EntitySystem
 
     private void OnAddSwitchModeVerb(Entity<TRayScannerComponent> scanner, ref GetVerbsEvent<AlternativeVerb> args)
     {
-        if (!args.CanAccess || !args.CanInteract || !args.Using.HasValue || !scanner.Comp.Enabled)
+        if (!args.CanAccess || !args.CanInteract || !args.Using.HasValue || !_itemToggle.IsActivated(scanner.Owner))
             return;
 
         var user = args.User;
@@ -184,50 +184,24 @@ public abstract partial class SharedTRayScannerSystem : EntitySystem
         args.Handled = true;
     }
 
-    private void OnTrayScannerActivate(Entity<TRayScannerComponent> ent, ref ActivateInWorldEvent args)
-    {
-        if (args.Handled || !args.Complex)
-            return;
-
-        ToggleScanner(ent, args.User); // Funky change
-        args.Handled = true;
-    }
-
-    // Funky change
+    // Funky change - Moff: toggling goes through ItemToggle since upstream moved the T-ray onto it
     private void ToggleScanner(Entity<TRayScannerComponent> ent, EntityUid user)
     {
-        var isEnabled = !ent.Comp.Enabled;
-        SetScannerEnabled(ent, isEnabled);
-
-        var sound = isEnabled ? ent.Comp.SoundOn : ent.Comp.SoundOff;
-        _audio.PlayPredicted(sound, ent, user);
+        _itemToggle.Toggle(ent.Owner, user);
     }
 
-    private void SetScannerEnabled(Entity<TRayScannerComponent> ent, bool enabled)
+    // Funky change - Moff: keep the goggle shader in step with the scanner's toggle
+    [SubscribeLocalEvent]
+    private void OnScannerToggled(Entity<TRayScannerComponent> ent, ref ItemToggledEvent args)
     {
-        if (ent.Comp.Enabled == enabled)
+        if (!TryComp(ent, out GoggleShaderComponent? goggleShader))
             return;
 
-        ent.Comp.Enabled = enabled;
-        Dirty(ent);
+        goggleShader.Enabled = args.Activated;
+        Dirty(ent, goggleShader);
 
-        // Funky change
-        if (TryComp(ent, out GoggleShaderComponent? goggleShader))
-        {
-            goggleShader.Enabled = enabled;
-            Dirty(ent, goggleShader);
-
-            var ev = new GoggleShaderToggledEvent(enabled);
-            RaiseLocalEvent(ent, ref ev);
-        }
-
-        // We don't remove from _activeScanners on disabled, because the update function will handle that, as well as
-        // managing the revealed subfloor entities
-
-        if (TryComp(ent, out AppearanceComponent? appearance))
-        {
-            _appearance.SetData(ent, TrayScannerVisual.Visual, ent.Comp.Enabled ? TrayScannerVisual.On : TrayScannerVisual.Off, appearance);
-        }
+        var ev = new GoggleShaderToggledEvent(args.Activated);
+        RaiseLocalEvent(ent, ref ev);
     }
 }
 

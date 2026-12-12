@@ -1,12 +1,12 @@
 <Control xmlns="https://spacestation14.io"
          xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
          xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
-         xmlns:style="clr-namespace:Content.Client.Stylesheets">
+         xmlns:style="clr-namespace:Content.Client._Moffstation.Stylesheets">
 
     <!-- Shown while an icon is dragged over this target. -->
     <PanelContainer Name="BackgroundPanel" Visible="False">
         <PanelContainer.PanelOverride>
-            <gfx:StyleBoxFlat BackgroundColor="{x:Static style:StyleNano.NanoGold}" />
+            <gfx:StyleBoxFlat BackgroundColor="{x:Static style:MoffStyleColors.NanoGold}" />
         </PanelContainer.PanelOverride>
     </PanelContainer>
 
