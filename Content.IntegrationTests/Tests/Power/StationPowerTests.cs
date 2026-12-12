@@ -36,7 +36,6 @@ public sealed class StationPowerTests : GameTest
         "Tram2",
         "Hike",
         "gear",
-        "Tram2",
         "Amber", // Moffstation
         "Frezon", // Moffstation
         "Lambda", // Moffstation

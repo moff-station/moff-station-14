@@ -24,8 +24,8 @@ on:
         default: false
         type: boolean
 
-  # schedule:
-   # - cron: '0 10 * * *'
+  schedule:
+  - cron: '0 4 * * *' # Moff - Publish on our schedule, not upstream's
 
 jobs:
   build:
