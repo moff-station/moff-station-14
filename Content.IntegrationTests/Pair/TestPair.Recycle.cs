@@ -64,10 +64,25 @@ public sealed partial class TestPair
 
         await RunUntilSynced();
         await Server.WaitAssertion(() => Assert.That(Server.EntMan.EntityCount, Is.Zero,
-            "Server entities remained after pair cleanup"));
+            () => "Server entities remained after pair cleanup: " + DescribeEntities(Server.EntMan))); // Moff - Name the leftover entities
         await Client.WaitAssertion(() => Assert.That(Client.EntMan.EntityCount, Is.Zero,
-            "Client entities remained after pair cleanup"));
+            () => "Client entities remained after pair cleanup: " + DescribeEntities(Client.EntMan))); // Moff - Name the leftover entities
     }
+
+    // Moff start - Name the leftover entities so pair-cleanup leaks can be traced
+    private const int MaxDescribedEntities = 25;
+
+    private static string DescribeEntities(Robust.Shared.GameObjects.IEntityManager entMan)
+    {
+        var names = entMan.GetEntities()
+            .Take(MaxDescribedEntities)
+            .Select(e => entMan.ToPrettyString(e).ToString());
+        var description = string.Join(", ", names);
+        if (entMan.EntityCount > MaxDescribedEntities)
+            description += $", and {entMan.EntityCount - MaxDescribedEntities} more";
+        return description;
+    }
+    // Moff end
 
     private async Task ResetModifiedPreferences()
     {
