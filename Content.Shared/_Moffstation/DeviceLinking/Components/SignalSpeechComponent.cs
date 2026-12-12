@@ -23,12 +23,6 @@ public sealed partial class SignalSpeechComponent : Component
     public ProtoId<SinkPortPrototype> RandomPort = "VoiceEmitterVoicelineRandom";
 
     /// <summary>
-    /// Port being recorded
-    /// </summary>
-    [DataField, AutoNetworkedField]
-    public ProtoId<SinkPortPrototype>? RecordingPort;
-
-    /// <summary>
     /// listening range when recording voice lines
     /// </summary>
     [DataField, AutoNetworkedField]

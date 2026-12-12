@@ -65,12 +65,12 @@ public sealed partial class SignalSpeechSystem : EntitySystem
         if (!ev.CanAccess || !ev.CanComplexInteract)
             return;
 
-        if (ent.Comp.RecordingPort != null)
+        if (TryComp<RecordingSignalSpeechComponent>(ent, out var recording))
         {
             ev.Verbs.Add(new AlternativeVerb
             {
                 Text = Loc.GetString("moff-voice-emitter-stop"),
-                Act = () => StopRecording(ent, Loc.GetString("moff-voice-emitter-stop-recording")),
+                Act = () => StopRecording((ent.Owner, recording), Loc.GetString("moff-voice-emitter-stop-recording")),
                 Priority = 0,
             });
         }
@@ -91,16 +91,16 @@ public sealed partial class SignalSpeechSystem : EntitySystem
     }
 
     [SubscribeLocalEvent]
-    private void OnListen(Entity<SignalSpeechComponent> ent, ref ListenEvent ev)
+    private void OnListen(Entity<RecordingSignalSpeechComponent> ent, ref ListenEvent ev)
     {
-        if (ev.Source == ent.Owner || ent.Comp.RecordingPort is not {} recorded)
+        if (ev.Source == ent.Owner || !TryComp<SignalSpeechComponent>(ent, out var comp))
             return;
 
         var line = ev.Message.Trim();
 
         var popupId = Loc.GetString("moff-voice-emitter-recorded");
         if (line.Length >= ent.Comp.MinLength && line.Length <= ent.Comp.MaxLength)
-            ent.Comp.Lines[recorded] = line;
+            comp.Lines[ent.Comp.RecordingPort] = line;
         else if (line.Length < ent.Comp.MinLength)
             popupId = Loc.GetString("moff-voice-emitter-failed-record-failed-too-short");
         else if (line.Length > ent.Comp.MaxLength)
@@ -113,15 +113,21 @@ public sealed partial class SignalSpeechSystem : EntitySystem
     {
         _popup.PopupEntity(Loc.GetString("moff-voice-emitter-start-recording"), ent);
         Dirty(ent);
-        EnsureComp<ActiveListenerComponent>(ent).Range = ent.Comp.RecordingRange;
-        ent.Comp.RecordingPort = port;
+
+        var comp1 = EnsureComp<ActiveListenerComponent>(ent);
+        comp1.Range = ent.Comp.RecordingRange;
+
+        var comp2 = EnsureComp<RecordingSignalSpeechComponent>(ent);
+        comp2.RecordingPort = port;
+        comp2.MaxLength = ent.Comp.MaxLength;
+        comp2.MinLength = ent.Comp.MinLength;
     }
 
-    private void StopRecording(Entity<SignalSpeechComponent> ent, string popupId)
+    private void StopRecording(Entity<RecordingSignalSpeechComponent> ent, string popupId)
     {
         _popup.PopupEntity(popupId, ent);
         Dirty(ent);
-        ent.Comp.RecordingPort = null;
+        RemCompDeferred<RecordingSignalSpeechComponent>(ent);
         RemCompDeferred<ActiveListenerComponent>(ent);
     }
 }
