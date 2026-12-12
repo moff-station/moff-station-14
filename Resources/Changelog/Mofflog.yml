@@ -9506,5 +9506,13 @@ Entries:
   id: 2151
   time: '2026-12-12T14:56:39.000'
   url: https://github.com/moff-station/moff-station-14/pull/2151
+- author: Nyxilath
+  changes:
+  - message: Station AI Uploads will no longer auto-fill themselves with a crewsimov
+      board on rebuild.
+    type: fix
+  id: 2154
+  time: '2026-12-12T15:10:51.000'
+  url: https://github.com/moff-station/moff-station-14/pull/2154
 Name: Mofflog
 Order: -2
