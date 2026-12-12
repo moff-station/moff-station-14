@@ -32,7 +32,7 @@ public sealed class ReplicatorLifecycleTest : GameTest
         Dirty = true,
         DummyTicker = false,
         Connected = true,
-        Map = PoolManager.TestStation,
+        Map = "Saltern", // Needs a real station: upstream's TestMap is too bare for the nest
     };
 
     [SidedDependency(Side.Server)] private readonly ServerGameTicker _ticker = default!;
@@ -183,6 +183,11 @@ public sealed class ReplicatorLifecycleTest : GameTest
             "Tile should be FloorReplicator after replacement"
         );
 
+        // Only count stacks the weld drops, not ones the map already had near the nest.
+        var preexisting = _lookup.GetEntitiesInRange<StackComponent>(_nestCoords, 1f)
+            .Select(e => e.Owner)
+            .ToHashSet();
+
         var welder = SSpawnAtPosition("Welder", _nestCoords);
         var qualities = SComp<ToolComponent>(welder).Qualities;
         Assert.That(
@@ -198,6 +203,7 @@ public sealed class ReplicatorLifecycleTest : GameTest
         );
 
         var materials = _lookup.GetEntitiesInRange<StackComponent>(_nestCoords, 1f)
+            .Where(e => !preexisting.Contains(e.Owner))
             .Where(e => e.Comp.StackTypeId == "Steel" || e.Comp.StackTypeId == "Plasteel")
             .ToList();
         Assert.That(materials, Is.Not.Empty, "Welding a FloorReplicator tile should drop steel or plasteel");
