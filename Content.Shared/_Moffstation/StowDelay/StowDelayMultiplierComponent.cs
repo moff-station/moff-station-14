@@ -13,6 +13,14 @@ public sealed partial class StowDelayMultiplierComponent : Component
     [DataField]
     public float Multiplier = 1f;
 
+    /// Used instead of <see cref="Multiplier"/> when putting items in, if set.
+    [DataField]
+    public float? InsertMultiplier;
+
+    /// Used instead of <see cref="Multiplier"/> when taking items out, if set.
+    [DataField]
+    public float? RemoveMultiplier;
+
     [DataField]
     public LocId ExamineText = "stow-delay-examine-multiplier";
 }

@@ -137,7 +137,7 @@ public sealed partial class StowDelaySystem : EntitySystem
         if (!_hands.IsHolding(user, item) || !_itemQuery.TryComp(item, out var itemComp))
             return false;
 
-        var delay = GetStorageDelay(storage, itemComp);
+        var delay = GetStorageDelay(storage, itemComp, remove: false);
         return TryStartDoAfter(user, delay, new StowStorageDoAfterEvent(location), storage, storage, item, breakOnMove: false);
     }
 
@@ -154,9 +154,9 @@ public sealed partial class StowDelaySystem : EntitySystem
             || !_hands.CanPickupToHand(user, item, hand, item: itemComp))
             return false;
 
-        var delay = GetStorageDelay(storage, itemComp);
+        var delay = GetStorageDelay(storage, itemComp, remove: true);
         if (transfer is { } t)
-            delay += GetStorageDelay(t.Storage, itemComp);
+            delay += GetStorageDelay(t.Storage, itemComp, remove: false);
 
         var ev = new UnstowStorageDoAfterEvent(GetNetEntity(transfer?.Storage), transfer?.Location);
         return TryStartDoAfter(user, delay, ev, storage, storage, item, breakOnMove: false, interactionParticles: true);
@@ -178,7 +178,7 @@ public sealed partial class StowDelaySystem : EntitySystem
         if (largest == null)
             return false;
 
-        var delay = GetStorageDelay(source, largest) + GetStorageDelay(target, largest);
+        var delay = GetStorageDelay(source, largest, remove: true) + GetStorageDelay(target, largest, remove: false);
         return TryStartDoAfter(user, delay, new TransferAllStorageDoAfterEvent(), source, target, source, breakOnMove: false);
     }
 
@@ -230,11 +230,11 @@ public sealed partial class StowDelaySystem : EntitySystem
             && TryStartUnequipDelay(user, user, container.ID);
     }
 
-    private TimeSpan GetStorageDelay(EntityUid storage, ItemComponent item)
+    private TimeSpan GetStorageDelay(EntityUid storage, ItemComponent item, bool remove)
     {
         var delay = _item.GetSizePrototype(item.Size).StowDelay;
         if (_multiplierQuery.TryComp(storage, out var multiplier))
-            delay *= multiplier.Multiplier;
+            delay *= (remove ? multiplier.RemoveMultiplier : multiplier.InsertMultiplier) ?? multiplier.Multiplier;
 
         return delay;
     }
