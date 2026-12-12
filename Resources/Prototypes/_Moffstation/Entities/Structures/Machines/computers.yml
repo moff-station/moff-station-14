@@ -276,3 +276,23 @@
     radius: 1.5
     energy: 1.6
     color: "#f71713"
+
+# Station AI consoles
+- type: entity
+  parent: StationAiUploadComputer
+  id: MoffStationAiUploadComputerFilled
+  name: AI upload console
+  suffix: Filled, Crewsimov
+  components:
+  - type: ItemSlots
+    slots:
+      circuit_holder:
+        name: circuit-holder
+        disableEject: true
+        insertSuccessPopup: silicon-laws-updated
+        startingItem: UpstreamCrewsimovCircuitBoard
+        whitelist:
+          requireAll: true
+          components:
+          - SiliconLawProvider
+          - Item
