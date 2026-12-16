@@ -1,11 +1,11 @@
-using Content.Server.Audio;
 using Content.Server.Chat.Systems;
 using Content.Server.Explosion.EntitySystems;
-using Content.Server.Pinpointer;
 using Content.Server.Popups;
+using Content.Server.Shuttles.Systems;
 using Content.Server.Station.Systems;
-using Content.Shared.Audio;
 using Content.Shared.AlertLevel;
+using Content.Shared.Audio;
+using Content.Shared.CCVar;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Coordinates.Helpers;
 using Content.Shared.DoAfter;
@@ -13,15 +13,17 @@ using Content.Shared.Examine;
 using Content.Shared.Kitchen;
 using Content.Shared.Maps;
 using Content.Shared.Nuke;
+using Content.Shared.Pinpointer;
 using Content.Shared.Popups;
 using Robust.Server.GameObjects;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
+using Robust.Shared.Configuration;
 using Robust.Shared.Containers;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Random;
-using Robust.Shared.Utility;
 using Robust.Shared.Timing;
+using Robust.Shared.Utility;
 
 namespace Content.Server.Nuke;
 
@@ -35,16 +37,24 @@ public sealed partial class NukeSystem : EntitySystem
     [Dependency] private NavMapSystem _navMap = default!;
     [Dependency] private PointLightSystem _pointLight = default!;
     [Dependency] private PopupSystem _popups = default!;
-    [Dependency] private ServerGlobalSoundSystem _sound = default!;
+    [Dependency] private GlobalSoundSystem _sound = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private SharedMapSystem _map = default!;
-    [Dependency] private StationSystem _station = default!;
+    [Dependency] private ServerStationSystem _station = default!;
     [Dependency] private UserInterfaceSystem _ui = default!;
     [Dependency] private AppearanceSystem _appearance = default!;
     [Dependency] private TurfSystem _turf = default!;
     [Dependency] private IGameTiming _timing = default!;
+
+    // Moff start - Emergency nuke launch
+    [Dependency] private EmergencyShuttleSystem _shuttles =  default!;
+    [Dependency] private IConfigurationManager _cfgManager = default!;
+
+    /// Mirrors CCVars.EmergencyShuttleAuthorizeTime.
+    private float _authorizeTime;
+    // Moff end
 
     /// <summary>
     ///     Used to calculate when the nuke song should start playing for maximum kino with the nuke sfx
@@ -82,6 +92,8 @@ public sealed partial class NukeSystem : EntitySystem
         SubscribeLocalEvent<NukeComponent, NukeDisarmDoAfterEvent>(OnDoAfter);
 
         SubscribeLocalEvent<NukeDiskComponent, BeingMicrowavedEvent>(OnMicrowaved);
+
+        Subs.CVar(_cfgManager, CCVars.EmergencyShuttleAuthorizeTime, x => _authorizeTime = x, true); // Moff - Emergency nuke launch
     }
 
     private void OnInit(EntityUid uid, NukeComponent component, ComponentInit args)
@@ -339,6 +351,16 @@ public sealed partial class NukeSystem : EntitySystem
             nuke.PlayedAlertSound = true;
             UpdateAppearance(uid, nuke);
         }
+
+        // Moff start - Emergency nuke launch
+        var authoriseTime = TimeSpan.FromSeconds(_authorizeTime) + nuke.EmergencyLaunchTime;
+
+        if (nuke.EmergencyLaunchEnabled && TimeSpan.FromSeconds(nuke.RemainingTime) <= authoriseTime && !nuke.LaunchedShuttles)
+        {
+            _shuttles.EarlyLaunch(false);
+            nuke.LaunchedShuttles = true;
+        }
+        // Moff end
 
         if (nuke.RemainingTime <= 0)
         {

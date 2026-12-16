@@ -29,7 +29,10 @@
   - type: Destructible
     thresholds:
     - trigger:
-        !type:DamageTrigger
+        # Moff start - Paper ashes to heat damage, not any damage
+        !type:DamageTypeTrigger
+        damageType: Heat
+        # Moff end
         damage: 15
       behaviors:
       - !type:SpawnEntitiesBehavior
@@ -39,6 +42,25 @@
             max: 1
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
+    # Moff start - Paper ashes to heat damage, not any damage
+    - trigger:
+        !type:DamageTrigger
+        damage: 15
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+    # Moff end
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.25,-0.25,0.25,0.25"
+        density: 0.1
+        mask:
+        - ItemMask
+        restitution: 0.3  # fite me
+        friction: 0.2
   - type: Edible
     delay: 7
     forceFeedDelay: 7
@@ -54,6 +76,11 @@
         Quantity: 1.25
   - type: Item
     size: Tiny
+    inhandVisuals:
+      left:
+      - state: paper-inhand-left
+      right:
+      - state: paper-inhand-right
   - type: PhysicalComposition
 
 - type: entity
@@ -85,6 +112,7 @@
   - type: PaperVisualizer
   - type: PaperVisuals
   - type: StationAiWhitelist
+    bypassOverlay: false # Moff - AI Access always visible
 
 - type: entity
   name: paper scrap
@@ -166,6 +194,14 @@
     backgroundModulate: "#e6e6fa"
     backgroundPatchMargin: 16.0, 16.0, 16.0, 16.0
     contentMargin: 32.0, 0.0, 32.0, 16.0
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: paper-inhand-left
+        color: "#e6e6fa"
+      right:
+      - state: paper-inhand-right
+        color: "#e6e6fa"
 
 - type: entity
   name: cargo invoice
@@ -200,6 +236,14 @@
     contentMargin: 16.0, 16.0, 16.0, 16.0
     headerImagePath: "/Textures/Interface/Paper/paper_heading_cargo_invoice.svg.96dpi.png"
     headerMargin: 0.0, 0.0, 0.0, 12.0
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: paper-inhand-left
+        color: "#9ef5ff"
+      right:
+      - state: paper-inhand-right
+        color: "#9ef5ff"
 
 - type: entity
   id: PaperNanoTaskItem
@@ -275,6 +319,14 @@
     guides:
     - CargoBounties
     - Cargo
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: paper-inhand-left
+        color: "#f7e574"
+      right:
+      - state: paper-inhand-right
+        color: "#f7e574"
 
 - type: entity
   id: PaperSalvageJobLabel
@@ -310,6 +362,14 @@
   - type: JobBoardLabel
   - type: StaticPrice #infinitely printable
     price: 0
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: paper-inhand-left
+        color: "#f7e574"
+      right:
+      - state: paper-inhand-right
+        color: "#f7e574"
 
 - type: entity
   name: character sheet
@@ -338,6 +398,14 @@
     contentImageModulate: "#cccccc"
     backgroundPatchMargin: 16.0, 16.0, 16.0, 16.0
     contentMargin: 16.0, 16.0, 16.0, 16.0
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: paper-inhand-left
+        color: "#cccccc"
+      right:
+      - state: paper-inhand-right
+        color: "#cccccc"
 
 - type: entity
   parent: Paper
@@ -436,6 +504,11 @@
         type: PaperBoundUserInterface
   - type: Item
     size: Tiny
+    inhandVisuals:
+      left:
+      - state: envelope-inhand-left
+      right:
+      - state: envelope-inhand-right
   - type: Tag
     tags:
     - Trash

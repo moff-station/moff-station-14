@@ -4,7 +4,7 @@ using Content.IntegrationTests.Tests.Interaction;
 using Content.Shared.Input;
 using Content.Shared.PDA;
 using Content.Shared.Storage;
-using Content.Shared.Timing;
+using Content.Shared.Timing.Components;
 using Robust.Client.UserInterface;
 using Robust.Shared.Containers;
 using Robust.Shared.GameObjects;
@@ -66,6 +66,7 @@ public sealed class StorageInteractionTest : InteractionTest
         // Click on the pda to pick it up and remove it from the backpack.
         await ClickControl(ctrl, ContentKeyFunctions.MoveStoredItem);
         await RunTicks(10);
+        await AwaitDoAfters(); // Moff - Stow delay
         Assert.That(sys.TryGetContainingContainer((sPda, null), out container));
         Assert.That(container!.Owner, Is.EqualTo(SPlayer));
 

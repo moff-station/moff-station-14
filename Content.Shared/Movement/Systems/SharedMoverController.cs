@@ -1,5 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
+using Content.Shared._Moffstation.Extensions;
 using Content.Shared.ActionBlocker;
 using Content.Shared.CCVar;
 using Content.Shared.Friction;
@@ -104,7 +105,7 @@ public abstract partial class SharedMoverController : VirtualController
 
     protected virtual void OnMoverStartup(Entity<InputMoverComponent> ent, ref ComponentStartup args)
     {
-       _blocker.UpdateCanMove(ent, ent.Comp);
+        _blocker.UpdateCanMove(ent, ent.Comp);
     }
 
     public override void Shutdown()
@@ -350,7 +351,7 @@ public abstract partial class SharedMoverController : VirtualController
                 var soundModifier = mover.Sprinting ? InputMoverComponent.SprintingSoundModifier : InputMoverComponent.WalkingSoundModifier;
 
                 var audioParams = sound.Params
-                    .AddVolume(sound.Params.Volume + soundModifier)
+                    .AddVolume(soundModifier) // Moff - Fix double-application of volume adjustments.
                     .WithVariation(sound.Params.Variation ?? mobMover.FootstepVariation);
 
                 // If we're a relay target then predict the sound for all relays.
@@ -558,6 +559,16 @@ public abstract partial class SharedMoverController : VirtualController
             return sound != null;
         }
 
+        // Moff start - Enable footstep modifier sounds in slots other than shoes
+        // This will cause inconsistent sounds if you're wearing multiple footstep modifier clothings, based on the
+        // enumeration order, but eh. A cleaner solution would be to just get and play all the sounds (visual:aural::clown vomit:clown cacophony).
+        foreach (var (equipped, _) in _inventory.GetAllEquippedEntitiesWithComp(uid, FootstepModifierQuery, SlotFlags.WITHOUT_POCKET & ~SlotFlags.FEET))
+        {
+            sound = equipped.Comp.FootstepSoundCollection;
+            return sound != null;
+        }
+        // Moff end
+
         return TryGetFootstepSound(uid, xform, shoes != null, out sound, tileDef: tileDef);
     }
 
@@ -586,7 +597,7 @@ public abstract partial class SharedMoverController : VirtualController
 
         // If the coordinates have a FootstepModifier component
         // i.e. component that emit sound on footsteps emit that sound
-        var anchored = _mapSystem.GetAnchoredEntitiesEnumerator(xform.GridUid.Value, grid, position);
+        var anchored = _mapSystem.GetAnchoredEntities(xform.GridUid.Value, grid, position);
 
         while (anchored.MoveNext(out var maybeFootstep))
         {

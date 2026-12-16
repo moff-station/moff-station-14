@@ -11,7 +11,8 @@ using Content.Shared.Mobs;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Popups;
 using Content.Shared.Random.Helpers;
-using Content.Shared.Timing;
+using Content.Shared.Timing.Components;
+using Content.Shared.Timing.Systems;
 using Content.Shared.Verbs;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
@@ -93,7 +94,7 @@ public sealed partial class BibleSystem : EntitySystem
         var targetEnt = Identity.Entity(args.Target.Value, EntityManager);
 
         // Sizzle user if they are not a Bible user.
-        if (!HasComp<BibleUserComponent>(args.User))
+        if (ent.Comp.RequiresBibleUser && !HasComp<BibleUserComponent>(args.User)) //Moffstation - Necronomicon usable by more than chaplain.
         {
             _popup.PopupEntity(Loc.GetString(ent.Comp.SizzleText, ("user", userEnt), ("target", targetEnt), ("bible", ent)), args.User, args.User);
 

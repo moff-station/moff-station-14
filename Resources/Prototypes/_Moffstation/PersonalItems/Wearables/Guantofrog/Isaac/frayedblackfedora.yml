@@ -1,0 +1,29 @@
+# Player: Guantofrog - Character: Isaac
+
+- type: entity
+  parent: ClothingHeadHatFedoraGrey
+  id: &id PersonalItemIsaacFedora
+  name: frayed black fedora
+  suffix: PersonalItem
+  description: An ancient looking tattered fedora. It has more than a few holes, as well as some slips of paper in the band.
+  components:
+  - type: Sprite
+    sprite: &sprite _Moffstation/PersonalItems/Wearables/Guantofrog/Isaac/frayed_black_fedora.rsi
+  - type: Clothing
+    sprite: *sprite
+  - type: DetailExaminable
+    content: The slips of paper are definitely movie tickets for anyone familiar with ancient Earth history, but seem in oddly pristine condition in comparison to the rest of the hat.
+
+- type: loadout
+  id: *id
+  storage:
+    back:
+    - *id
+  specialJobLoadouts:
+    JobBorg:
+      equipment:
+        head: *id
+  effects:
+  - !type:PersonalItemLoadoutEffect
+    character:
+    - Isaac

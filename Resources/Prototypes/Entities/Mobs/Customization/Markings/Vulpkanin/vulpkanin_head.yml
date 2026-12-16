@@ -1,56 +1,63 @@
 # Head Markings (Head)
 - type: marking
+  parent: [ VulpBaseMarkingClamped ]
   id: VulpHeadBlaze
   bodyPart: Head
   groupWhitelist: [ Vulpkanin ]
   sprites:
-    - sprite: Mobs/Customization/Vulpkanin/head_markings.rsi
+    - sprite: _Moffstation/Mobs/Customization/Vulpkanin/head_markings.rsi # Moff
       state: blaze
 
 - type: marking
+  parent: [ VulpBaseMarkingClamped ]
   id: VulpHeadMask
   bodyPart: Head
   groupWhitelist: [ Vulpkanin ]
   sprites:
-    - sprite: Mobs/Customization/Vulpkanin/head_markings.rsi
+    - sprite: _Moffstation/Mobs/Customization/Vulpkanin/head_markings.rsi # Moff
       state: mask
 
 - type: marking
+  parent: [ VulpBaseMarkingClamped ]
   id: VulpPatch
   bodyPart: Head
   groupWhitelist: [ Vulpkanin ]
   sprites:
-    - sprite: Mobs/Customization/Vulpkanin/head_markings.rsi
+    - sprite: _Moffstation/Mobs/Customization/Vulpkanin/head_markings.rsi # Moff
       state: patch
 
 - type: marking
+  parent: [ VulpBaseMarkingClamped ]
   id: VulpSlash
   bodyPart: Head
   groupWhitelist: [ Vulpkanin ]
   sprites:
-    - sprite: Mobs/Customization/Vulpkanin/head_markings.rsi
+    - sprite: _Moffstation/Mobs/Customization/Vulpkanin/head_markings.rsi # Moff
       state: slash
 
 - type: marking
+  parent: [ VulpBaseMarkingClamped ]
   id: VulpStripes1
   bodyPart: Head
   groupWhitelist: [ Vulpkanin ]
   sprites:
-    - sprite: Mobs/Customization/Vulpkanin/head_markings.rsi
+    - sprite: _Moffstation/Mobs/Customization/Vulpkanin/head_markings.rsi # Moff
       state: stripes_1
 
 - type: marking
+  parent: [ VulpBaseMarkingClamped ]
   id: VulpStripes2
   bodyPart: Head
   groupWhitelist: [ Vulpkanin ]
   sprites:
-    - sprite: Mobs/Customization/Vulpkanin/head_markings.rsi
+    - sprite: _Moffstation/Mobs/Customization/Vulpkanin/head_markings.rsi # Moff
       state: stripes_2
 
 - type: marking
+  parent: [ VulpBaseMarkingClamped ]
   id: VulpVulpine
   bodyPart: Head
   groupWhitelist: [ Vulpkanin ]
   sprites:
-    - sprite: Mobs/Customization/Vulpkanin/head_markings.rsi
+    - sprite: _Moffstation/Mobs/Customization/Vulpkanin/head_markings.rsi # Moff
       state: vulpine

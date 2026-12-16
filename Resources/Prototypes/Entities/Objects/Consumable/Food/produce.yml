@@ -66,7 +66,7 @@
       - ReagentId: Flour
         Quantity: 15
   - type: Produce
-    seedId: wheat
+    plantId: WheatPlants
   - type: Tag
     tags:
     - Wheat
@@ -90,7 +90,7 @@
   - type: Extractable # Moffstation - Meat Pulp
     juiceSolution:
       reagents:
-      - ReagentId: MeatPulp
+      - ReagentId: MoffMeatPulp
         Quantity: 10 # Mothstation- End
   - type: SpawnItemsOnUse
     items:
@@ -98,7 +98,7 @@
     sound:
       path: /Audio/Voice/Slime/slime_squish.ogg
   - type: Produce
-    seedId: meatwheat
+    plantId: MeatWheatPlants
 
 - type: entity
   parent: ProduceBaseRuminant
@@ -116,7 +116,7 @@
       - ReagentId: Oats
         Quantity: 15
   - type: Produce
-    seedId: oat
+    plantId: OatPlants
   - type: Extractable
     juiceSolution:
       reagents:
@@ -139,7 +139,7 @@
       - ReagentId: Sugar
         Quantity: 15
   - type: Produce
-    seedId: sugarcane
+    plantId: SugarcanePlants
 
 - type: entity
   parent: [ProduceBase, BaseSlicingRefinable]
@@ -152,7 +152,7 @@
   - type: Item
     heldPrefix: produce
   - type: Produce
-    seedId: papercane
+    plantId: PapercanePlants
   - type: ToolRefinable
     refineResult:
     - id: SheetPaper1
@@ -186,7 +186,7 @@
   - type: Item
     heldPrefix: produce
   - type: Produce
-    seedId: laughinPea
+    plantId: LaughinPeaPlants
   - type: Tag
     tags:
     - Vegetable
@@ -207,9 +207,9 @@
       types:
         Blunt: 10
   - type: Produce
-    seedId: towercap
+    plantId: TowercapPlants
   - type: ToolRefinable
-    qualityNeeded: Sawing
+    qualityNeeded: Slicing
     refineResult:
     - id: MaterialWoodPlank1
       amount: 2
@@ -229,9 +229,9 @@
       types:
         Blunt: 12
   - type: Produce
-    seedId: steelcap
+    plantId: SteelcapPlants
   - type: ToolRefinable
-    qualityNeeded: Sawing
+    qualityNeeded: Slicing
     refineResult:
     - id: SheetSteel1
 
@@ -258,7 +258,7 @@
       - ReagentId: Histamine
         Quantity: 3
   - type: Produce
-    seedId: nettle
+    plantId: NettlePlants
   - type: MeleeChemicalInjector
     transferAmount: 3 #TODO someone you would need 2 nettles and about 6-7 hits, the DOT is likely to crit them if they are running away with almost no health
     solution: food
@@ -291,7 +291,7 @@
       - ReagentId: FluorosulfuricAcid
         Quantity: 7.5
   - type: Produce
-    seedId: deathNettle
+    plantId: DeathNettlePlants
   - type: MeleeChemicalInjector
     transferAmount: 5
     solution: food
@@ -345,8 +345,7 @@
     trash:
     - TrashBananaPeel
   - type: ToolRefinable
-    refineResult:
-    - id: TrashBananaPeel
+    refineResult: [] # Spawns trash on refine
   - type: Solution
     solution:
       reagents:
@@ -361,7 +360,7 @@
   - type: Item
     heldPrefix: produce
   - type: Produce
-    seedId: banana
+    plantId: BananaPlants
   - type: Extractable
     juiceSolution:
       reagents:
@@ -390,8 +389,7 @@
     trash:
     - TrashMimanaPeel
   - type: ToolRefinable
-    refineResult:
-    - id: TrashMimanaPeel
+    refineResult: [] # Spawns trash on refine
   - type: Solution
     solution:
       reagents:
@@ -406,7 +404,7 @@
   - type: Item
     heldPrefix: produce
   - type: Produce
-    seedId: mimana
+    plantId: MimanaPlants
   - type: Extractable
     juiceSolution:
       reagents:
@@ -569,7 +567,7 @@
   - type: Item
     heldPrefix: produce
   - type: Produce
-    seedId: carrots
+    plantId: CarrotPlants
   - type: Extractable
     juiceSolution:
       reagents:
@@ -605,7 +603,7 @@
   - type: Item
     heldPrefix: produce
   - type: Produce
-    seedId: cabbage
+    plantId: CabbagePlants
   - type: Tag
     tags:
     - Vegetable
@@ -635,7 +633,7 @@
   - type: Sprite
     sprite: Objects/Specific/Hydroponics/garlic.rsi
   - type: Produce
-    seedId: garlic
+    plantId: GarlicPlants
   - type: Tag
     tags:
     - Vegetable
@@ -667,7 +665,7 @@
   - type: Item
     heldPrefix: produce
   - type: Produce
-    seedId: lemon
+    plantId: LemonPlants
   - type: Extractable
     juiceSolution:
       reagents:
@@ -703,7 +701,7 @@
   - type: Item
     heldPrefix: produce
   - type: Produce
-    seedId: lemoon
+    plantId: LemoonPlants
   - type: Extractable
     juiceSolution:
       reagents:
@@ -740,7 +738,7 @@
   - type: Item
     heldPrefix: produce
   - type: Produce
-    seedId: lime
+    plantId: LimePlants
   - type: Extractable
     juiceSolution:
       reagents:
@@ -778,7 +776,7 @@
   - type: Item
     heldPrefix: produce
   - type: Produce
-    seedId: orange
+    plantId: OrangePlants
   - type: Extractable
     juiceSolution:
       reagents:
@@ -816,7 +814,7 @@
   - type: Item
     heldPrefix: produce
   - type: Produce
-    seedId: extradimensionalOrange
+    plantId: ExtradimensionalOrangePlants
   - type: PotencyVisuals
     minimumScale: 0.5 # reduce this in size because the sprite is way too big
     maximumScale: 1
@@ -856,7 +854,7 @@
   - type: Item
     heldPrefix: produce
   - type: Produce
-    seedId: pineapple
+    plantId: PineapplePlants
   - type: Extractable
     juiceSolution:
       reagents:
@@ -884,7 +882,7 @@
   - type: Item
     heldPrefix: produce
   - type: Produce
-    seedId: potato
+    plantId: PotatoPlants
   - type: Tag
     tags:
     - Potato
@@ -917,7 +915,7 @@
   - type: Item
     heldPrefix: produce
   - type: Produce
-    seedId: tomato
+    plantId: TomatoPlants
   - type: Extractable
     grindableSolutionName: food
     juiceSolution:
@@ -952,7 +950,7 @@
   - type: FoodSequenceElement
     entries:
       Skewer: TomatoSkewer
-      Burger: Tomato
+      Burger: TomatoBurger
       Taco: Tomato
 
 - type: entity
@@ -975,7 +973,7 @@
   - type: Item
     heldPrefix: produce
   - type: Produce
-    seedId: blueTomato
+    plantId: BlueTomatoPlants
   - type: Extractable
     grindableSolutionName: food
     juiceSolution:
@@ -1001,7 +999,7 @@
     - Vegetable
   - type: FoodSequenceElement
     entries:
-      Burger: BlueTomato
+      Burger: BlueTomatoBurger
       Taco: BlueTomato
 
 - type: entity
@@ -1022,7 +1020,7 @@
   - type: Item
     heldPrefix: produce
   - type: Produce
-    seedId: bloodTomato
+    plantId: BloodTomatoPlants
   - type: Extractable
     grindableSolutionName: food
     juiceSolution:
@@ -1049,7 +1047,7 @@
   - type: FoodSequenceElement
     entries:
       Skewer: TomatoSkewer
-      Burger: BloodTomato
+      Burger: BloodTomatoBurger
       Taco: BloodTomato
 
 - type: entity
@@ -1066,7 +1064,7 @@
   - type: Item
     heldPrefix: produce
   - type: Produce
-    seedId: eggplant
+    plantId: EggplantPlants
   - type: Tag
     tags:
     - Fruit
@@ -1095,7 +1093,7 @@
   - type: Item
     heldPrefix: produce
   - type: Produce
-    seedId: apple
+    plantId: ApplePlants
   - type: Extractable
     juiceSolution:
       reagents:
@@ -1133,7 +1131,7 @@
   - type: Item
     heldPrefix: produce
   - type: Produce
-    seedId: goldenApple
+    plantId: GoldenApplePlants
   - type: Extractable
     juiceSolution:
       reagents:
@@ -1170,7 +1168,7 @@
   - type: Sprite
     sprite: Objects/Specific/Hydroponics/cocoa.rsi
   - type: Produce
-    seedId: cocoa
+    plantId: CocoaPlants
   - type: SpawnItemsOnUse
     items:
       - id: FoodCocoaBeans
@@ -1193,8 +1191,7 @@
     trash:
     - FoodCornTrash
   - type: ToolRefinable
-    refineResult:
-    - id: FoodCornTrash #no idea why you'd ever do this, but it's just here for consistency
+    refineResult: [] # Spawns trash on refine
   - type: Solution
     solution:
       reagents:
@@ -1209,7 +1206,7 @@
   - type: Sprite
     sprite: Objects/Specific/Hydroponics/corn.rsi
   - type: Produce
-    seedId: corn
+    plantId: CornPlants
   - type: Extractable
     grindableSolutionName: food
     juiceSolution:
@@ -1267,7 +1264,7 @@
   - type: Item
     heldPrefix: produce
   - type: Produce
-    seedId: onion
+    plantId: OnionPlants
   - type: ToolRefinable
     refineResult:
     - id: FoodOnionSlice
@@ -1299,7 +1296,7 @@
   - type: Item
     heldPrefix: produce
   - type: Produce
-    seedId: onionred
+    plantId: OnionRedPlants
   - type: ToolRefinable
     refineResult:
     - id: FoodOnionRedSlice
@@ -1326,11 +1323,15 @@
   - type: Item
     heldPrefix: produce
   - type: Produce
-    seedId: chanterelle
+    plantId: ChanterellePlants
   - type: Tag
     tags:
     - Vegetable
     - Mushroom
+  - type: FoodSequenceElement
+    entries:
+      Burger: ChanterelleBurger
+      Taco: Chanterelle
 
 # Slices
 
@@ -1461,14 +1462,14 @@
   - type: Item
     heldPrefix: produce
   - type: Produce
-    seedId: chili
+    plantId: ChiliPlants
   - type: Tag
     tags:
     - Vegetable
   - type: FoodSequenceElement
     entries:
       Taco: ChiliPepper
-      Burger: ChiliPepper
+      Burger: ChiliPepperBurger
       Skewer: ChiliPepperSkewer
 
 - type: entity
@@ -1495,11 +1496,11 @@
   - type: Item
     heldPrefix: produce
   - type: Produce
-    seedId: chilly
+    plantId: ChillyPlants
   - type: FoodSequenceElement
     entries:
       Taco: ChillyPepper
-      Burger: ChillyPepper
+      Burger: ChillyPepperBurger
       Skewer: ChillyPepperSkewer
 
 - type: entity
@@ -1523,7 +1524,7 @@
   - type: Item
     heldPrefix: produce
   - type: Produce
-    seedId: aloe
+    plantId: AloePlants
   - type: Extractable
     grindableSolutionName: food
   - type: Tag
@@ -1533,6 +1534,79 @@
     entries:
       Taco: Aloe
       Burger: Aloe
+
+- type: entity
+  parent: FoodProduceBase
+  id: FoodAloeIgnis
+  name: aloe ignis leaf
+  description: A jagged leaf. It's uncomfortably warm to the touch and smells like ozone and spice.
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Hydroponics/aloe_ignis.rsi
+  - type: Item
+    size: Small
+    sprite: Objects/Specific/Hydroponics/aloe_ignis.rsi
+    heldPrefix: produce
+  - type: Produce
+    plantId: AloeIgnisPlants
+  - type: Tag
+    tags:
+    - Fruit
+  - type: FlavorProfile
+    flavors:
+    - spicy
+    - medicine
+  - type: Solution
+    solution:
+      maxVol: 15
+      reagents:
+      - ReagentId: Ignisol
+        Quantity: 8
+      - ReagentId: Carbon
+        Quantity: 4
+  - type: Damageable
+  - type: Injurable
+    damageContainer: Biological
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 1
+      behaviors:
+      - !type:SpillBehavior
+        solution: food
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: FoodSequenceElement
+    entries:
+      Taco: AloeIgnis
+      Burger: AloeIgnisBurger
+
+- type: entity
+  parent: [ ProduceBase, BaseSlicingRefinable ]
+  id: FoodDragonTail
+  name: dragon's tail stalk
+  description: A long, spiraling stalk that glows with a soft emerald light. It can be processed into useful compress to sooth burns.
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Hydroponics/dragon_tail.rsi
+    state: produce
+  - type: Item
+    size: Small
+    sprite: Objects/Specific/Hydroponics/dragon_tail.rsi
+    heldPrefix: produce
+  - type: Produce
+    plantId: DragonTailPlants
+  - type: Solution
+    solution:
+      maxVol: 20
+      reagents:
+      - ReagentId: Ignisol
+        Quantity: 10
+  - type: ToolRefinable
+    qualityNeeded: Slicing
+    refineResult:
+    - id: DragonTailCompress
 
 - type: entity
   name: poppy
@@ -1557,7 +1631,7 @@
   - type: Sprite
     sprite: Objects/Specific/Hydroponics/poppy.rsi
   - type: Produce
-    seedId: poppy
+    plantId: PoppyPlants
   - type: Extractable
     grindableSolutionName: food
   - type: Tag
@@ -1587,7 +1661,7 @@
   - type: Sprite
     sprite: Objects/Specific/Hydroponics/lily.rsi
   - type: Produce
-    seedId: lily
+    plantId: LilyPlants
   - type: Extractable
     grindableSolutionName: food
   - type: Tag
@@ -1620,7 +1694,7 @@
   - type: Item
     heldPrefix: produce
   - type: Produce
-    seedId: lingzhi
+    plantId: LingzhiPlants
   - type: Extractable
     grindableSolutionName: food
   - type: FoodSequenceElement
@@ -1657,7 +1731,7 @@
   - type: Item
     heldPrefix: produce
   - type: Produce
-    seedId: ambrosiaVulgaris
+    plantId: AmbrosiaVulgarisPlants
   - type: Extractable
     grindableSolutionName: food
   - type: Clothing
@@ -1685,7 +1759,7 @@
   - type: Solution
     solution:
       reagents:
-      - ReagentId: Omnizine
+      - ReagentId: ApotheosoticEnzymes
         Quantity: 3
       - ReagentId: SpaceDrugs
         Quantity: 10
@@ -1696,7 +1770,7 @@
   - type: Item
     heldPrefix: produce
   - type: Produce
-    seedId: ambrosiaDeus
+    plantId: AmbrosiaDeusPlants
   - type: Extractable
     grindableSolutionName: food
   - type: Clothing
@@ -1730,13 +1804,13 @@
   - type: Item
     heldPrefix: produce
   - type: Produce
-    seedId: galaxythistle
+    plantId: GalaxythistlePlants
   - type: Extractable
     grindableSolutionName: food
   - type: Tag
     tags:
     - Galaxythistle
-    - Fruit # Probably?
+    - Flower
   - type: FoodSequenceElement
     entries:
       Taco: Galaxythistle
@@ -1765,7 +1839,7 @@
   - type: Sprite
     sprite: Objects/Specific/Hydroponics/glasstle.rsi
   - type: Produce
-    seedId: glasstle
+    plantId: GlasstlePlants
   - type: Extractable
     grindableSolutionName: food
   - type: Damageable
@@ -1832,7 +1906,7 @@
   - type: Item
     heldPrefix: produce
   - type: Produce
-    seedId: flyAmanita
+    plantId: FlyAmanitaPlants
   - type: Extractable
     grindableSolutionName: food
   - type: BadFood
@@ -1865,13 +1939,12 @@
   - type: Sprite
     sprite: Objects/Specific/Hydroponics/gatfruit.rsi
   - type: Produce
-    seedId: gatfruit
+    plantId: GatfruitPlants
   - type: Edible
     trash:
     - WeaponRevolverPython
   - type: ToolRefinable
-    refineResult:
-    - id: WeaponRevolverPython
+    refineResult: [] # Spawns trash on refine
   - type: Tag
     tags:
     - Fruit # It's in the name
@@ -1903,13 +1976,12 @@
   - type: Item
     heldPrefix: produce
   - type: Produce
-    seedId: realCapfruit
+    plantId: RealCapfruitPlants
   - type: Edible
     trash:
     - RevolverCapGun
   - type: ToolRefinable
-    refineResult:
-    - id: RevolverCapGun
+    refineResult: [] # Spawns trash on refine
   - type: Tag
     tags:
     - Fruit
@@ -1925,13 +1997,12 @@
   suffix: Fake
   components:
   - type: Produce
-    seedId: fakeCapfruit
+    plantId: FakeCapfruitPlants
   - type: Edible
     trash:
     - RevolverCapGunFake
   - type: ToolRefinable
-    refineResult:
-    - id: RevolverCapGunFake
+    refineResult: [] # Spawns trash on refine
 
 - type: entity
   name: rice bushel
@@ -1949,7 +2020,7 @@
       - ReagentId: Rice
         Quantity: 15
   - type: Produce
-    seedId: rice
+    plantId: RicePlants
 
 - type: entity
   name: soybeans
@@ -1967,7 +2038,7 @@
       - ReagentId: Nutriment
         Quantity: 8
   - type: Produce
-    seedId: soybeans
+    plantId: SoybeanPlants
   - type: Extractable
     juiceSolution:
       reagents:
@@ -2004,7 +2075,7 @@
       - ReagentId: PolypyryliumOligomers
         Quantity: 3
   - type: Produce
-    seedId: spacemansTrumpet
+    plantId: SpacemansTrumpetPlants
   - type: Tag
     tags:
     - Flower
@@ -2033,7 +2104,7 @@
       - ReagentId: CarpoToxin
         Quantity: 4
   - type: Produce
-    seedId: koibean
+    plantId: KoibeanPlants
   - type: Extractable
     juiceSolution:
       reagents:
@@ -2075,7 +2146,7 @@
   - type: Sprite
     sprite: Objects/Specific/Hydroponics/watermelon.rsi
   - type: Produce
-    seedId: watermelon
+    plantId: WatermelonPlants
   - type: Extractable
     juiceSolution:
       reagents:
@@ -2180,7 +2251,7 @@
   - type: Sprite
     sprite: Objects/Specific/Hydroponics/holymelon.rsi
   - type: Produce
-    seedId: watermelon
+    plantId: WatermelonPlants
   - type: Extractable
     juiceSolution:
       reagents:
@@ -2280,7 +2351,7 @@
   - type: Item
     heldPrefix: produce
   - type: Produce
-    seedId: grape
+    plantId: GrapePlants
   - type: Extractable
     juiceSolution:
       reagents:
@@ -2313,7 +2384,7 @@
   - type: Item
     heldPrefix: produce
   - type: Produce
-    seedId: berries
+    plantId: BerryPlants
   - type: Extractable
     juiceSolution:
       reagents:
@@ -2340,8 +2411,7 @@
     trash:
     - FoodBungoPit
   - type: ToolRefinable
-    refineResult:
-    - id: FoodBungoPit
+    refineResult: [] # Spawns trash on refine
   - type: Solution
     solution:
       reagents:
@@ -2352,7 +2422,7 @@
   - type: Sprite
     sprite: Objects/Specific/Hydroponics/bungo.rsi
   - type: Produce
-    seedId: bungo
+    plantId: BungoPlants
   - type: Extractable
     juiceSolution:
       reagents:
@@ -2389,7 +2459,7 @@
   - type: Extractable
     grindableSolutionName: food
   - type: Seed
-    seedId: bungo
+    plantId: BungoPlants
   - type: SpaceGarbage
   - type: BadFood
 
@@ -2414,7 +2484,7 @@
   - type: Item
     heldPrefix: produce
   - type: Produce
-    seedId: pea
+    plantId: PeaPlants
   - type: Tag
     tags:
     - Vegetable
@@ -2446,7 +2516,7 @@
   - type: Item
     heldPrefix: produce
   - type: Produce
-    seedId: worldPea
+    plantId: WorldPeaPlants
   - type: Tag
     tags:
     - Vegetable
@@ -2479,7 +2549,7 @@
   - type: Sprite
     sprite: Objects/Specific/Hydroponics/pumpkin.rsi
   - type: Produce
-    seedId: pumpkin
+    plantId: PumpkinPlants
   - type: Damageable
   - type: Injurable
     damageContainer: Biological
@@ -2538,7 +2608,7 @@
   - type: Sprite
     sprite: Objects/Specific/Hydroponics/blue_pumpkin.rsi
   - type: Produce
-    seedId: bluePumpkin
+    plantId: BluePumpkinPlants
   - type: Damageable
   - type: Injurable
     damageContainer: Biological
@@ -2584,7 +2654,7 @@
     - id: MaterialCotton1
       amount: 2
   - type: Produce
-    seedId: cotton
+    plantId: CottonPlants
   - type: Tag
     tags:
     - ClothMade
@@ -2601,6 +2671,9 @@
   components:
   - type: Sprite
     sprite: Objects/Specific/Hydroponics/pyrotton.rsi
+  - type: IgnitionSource
+    ignited: true
+    temperature: 400
   - type: FlavorProfile
     flavors:
       - pyrotton
@@ -2620,7 +2693,7 @@
     - id: MaterialPyrotton1
       amount: 2
   - type: Produce
-    seedId: pyrotton
+    plantId: PyrottonPlants
   - type: Tag
     tags:
     - ClothMade
@@ -2644,8 +2717,7 @@
     trash:
     - TrashCherryPit
   - type: ToolRefinable
-    refineResult:
-    - id: TrashCherryPit
+    refineResult: [] # Spawns trash on refine
   - type: Solution
     solution:
       maxVol: 15
@@ -2657,7 +2729,7 @@
   - type: Sprite
     sprite: Objects/Specific/Hydroponics/cherry.rsi
   - type: Produce
-    seedId: cherry
+    plantId: CherryPlants
   - type: Extractable
     juiceSolution:
       reagents:
@@ -2696,12 +2768,12 @@
   - type: Extractable
     grindableSolutionName: food
   - type: Seed
-    seedId: cherry
+    plantId: CherryPlants
   - type: SpaceGarbage
   - type: BadFood
 
 - type: entity
-  parent: [SolutionNormal, FoodProduceBase] # Anomalously large
+  parent: [SolutionNormal, FoodProduceBase, BaseSlicingRefinable] # Anomalously large
   id: FoodAnomalyBerry
   name: anomaly berry
   description: A strange blue fruit. Something about it doesn't seem right.
@@ -2715,10 +2787,12 @@
   - type: Item
     heldPrefix: produce
   - type: Produce
-    seedId: anomalyBerry
+    plantId: AnomalyBerryPlants
   - type: Edible
     trash:
     - EffectAnomalyFloraBulb # Random loot
+  - type: ToolRefinable
+    refineResult: [] # Spawns trash on refine
   - type: Solution
     solution:
       reagents:
@@ -2759,7 +2833,7 @@
     sprite: Objects/Specific/Hydroponics/bloonion.rsi
     heldPrefix: produce
   - type: Produce
-    seedId: bloonion
+    plantId: BloonionPlants
   - type: Tag
     tags:
     - Vegetable

@@ -8,6 +8,15 @@ uplink-spider-grenade-desc = An experimental concoction made by the Syndicate. W
 uplink-syndicate-mothroach-name = Syndicate Mothroach
 uplink-syndicate-mothroach-description = The latest and greatest in Syndicate mothroach experimentation. With the use of under-wing sonic enhancers, this creature can send out shockwaves to disrupt the battlefield.
 
+# Explosives
+uplink-exploding-syndicate-emp-bomb-name = Syndicate EMP Bomb
+uplink-exploding-syndicate-emp-bomb-desc = An anchored bomb that emits a very large disabling EMP pulse if not defused in time. Disables electronics for exactly 3 minutes. Has an adjustable fuse.
+
+# Implants
+uplink-smoke-implant-name = Smoke Implanter
+uplink-smoke-implant-desc = Implant that releases a large cloud of smoke when activated. Comes with 4 charges.
+
+
 # Job
 uplink-clown-spider-grenade-name = Jar of Clown Spiders
 uplink-clown-spider-grenade-desc = Smuggled out of a Honkmother meeting, the spiders floating inside liquid happiness laugh away. Would be funny to throw at someone.
@@ -15,10 +24,14 @@ uplink-clown-spider-grenade-desc = Smuggled out of a Honkmother meeting, the spi
 uplink-flaming-fire-axe-name = Fire Axe
 uplink-flaming-fire-axe-desc = Why fight fire with an axe when you can fight with fire and axe? Now featuring rugged rubberized handle!
 
-# Weapons
-uplink-hypereutatic-blade-moff-name = Hypereutactic Blade
-uplink-hypereutatic-blade-moff-desc = A gigantic energy sword with power that matches its looks. Requires two hands to swing. Slow and unwieldy, yet pretty adept at reflecting projectiles and slicing through structures. Makes a lot of noise when turned on. Demons fear its hum.
+uplink-necronomicon-name = Necronomicon
+uplink-necronomicon-desc = A rechargeable cursed book that allows the wielder to summon a powerful cerberus from the underworld to do their bidding. This demon gets faster the closer it is to death and has a powerful bite that can light things aflame. The book can also be used in a pinch to burn foes or pray to dark forces for assistance.
 
+# Other
+uplink-super-surplus-bundle-name = Super Surplus Crate
+uplink-super-surplus-bundle-desc = Contains 125 telecrystals worth of random Syndicate items. No refunds!
+
+# Weapons
 uplink-sniper-elephant-name = Space Elephant Rifle
 uplink-sniper-elephant-desc = A loud and powerful single-shot rifle commonly used by poachers. Comes loaded with a singular round, so make it count. Uses .60 anti-materiel ammo.
 
@@ -29,6 +42,3 @@ uplink-clothing-infiltrator-headset-desc = A headset combining both chameleon an
 uplink-clothing-rocket-skates-name = Syndicate Rocket Skates
 uplink-clothing-rocket-skates-desc = An experimental prototype from Lumens Technologies, combining the benefits of rollerskates with the thrusting capacities of a rocket for maximum velocity.
 
-# Explosives
-uplink-exploding-syndicate-emp-bomb-name = Syndicate EMP Bomb
-uplink-exploding-syndicate-emp-bomb-desc = A big, anchored bomb that emits an almost station-wide disabling EMP pulse if not defused in time. Disables electronics for exactly 3 minutes. Has an adjustable fuse.

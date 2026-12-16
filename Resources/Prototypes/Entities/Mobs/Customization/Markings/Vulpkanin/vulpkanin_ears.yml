@@ -1,105 +1,115 @@
 
 # Ears Markings
 - type: marking
+  parent: [ VulpBaseMarkingClamped ]
   id: VulpEar
   bodyPart: HeadTop
   groupWhitelist: [ Vulpkanin ]
   sprites:
-    - sprite: Mobs/Customization/Vulpkanin/ear_markings.rsi
+    - sprite: _Moffstation/Mobs/Customization/Vulpkanin/ear_markings.rsi # Moff
       state: vulp
-    - sprite: Mobs/Customization/Vulpkanin/ear_markings.rsi
+    - sprite: _Moffstation/Mobs/Customization/Vulpkanin/ear_markings.rsi # Moff
       state: vulp-inner
 
 - type: marking
+  parent: [ VulpBaseMarkingClamped ]
   id: VulpEarSharp
   bodyPart: HeadTop
   groupWhitelist: [ Vulpkanin ]
   sprites:
-    - sprite: Mobs/Customization/Vulpkanin/ear_markings.rsi
+    - sprite: _Moffstation/Mobs/Customization/Vulpkanin/ear_markings.rsi # Moff
       state: vulp
-    - sprite: Mobs/Customization/Vulpkanin/ear_markings.rsi
+    - sprite: _Moffstation/Mobs/Customization/Vulpkanin/ear_markings.rsi # Moff
       state: vulp-sharp
-    - sprite: Mobs/Customization/Vulpkanin/ear_markings.rsi
+    - sprite: _Moffstation/Mobs/Customization/Vulpkanin/ear_markings.rsi # Moff
       state: vulp-inner
 
 - type: marking
+  parent: [ VulpBaseMarkingClamped ]
   id: VulpEarFade
   bodyPart: HeadTop
   groupWhitelist: [ Vulpkanin ]
   sprites:
-    - sprite: Mobs/Customization/Vulpkanin/ear_markings.rsi
+    - sprite: _Moffstation/Mobs/Customization/Vulpkanin/ear_markings.rsi # Moff
       state: vulp
-    - sprite: Mobs/Customization/Vulpkanin/ear_markings.rsi
+    - sprite: _Moffstation/Mobs/Customization/Vulpkanin/ear_markings.rsi # Moff
       state: vulp-fade
-    - sprite: Mobs/Customization/Vulpkanin/ear_markings.rsi
+    - sprite: _Moffstation/Mobs/Customization/Vulpkanin/ear_markings.rsi # Moff
       state: vulp-inner
 
 - type: marking
+  parent: [ VulpBaseMarkingClamped ]
   id: VulpEarJackal
   bodyPart: HeadTop
   groupWhitelist: [ Vulpkanin ]
   sprites:
-    - sprite: Mobs/Customization/Vulpkanin/ear_markings.rsi
+    - sprite: _Moffstation/Mobs/Customization/Vulpkanin/ear_markings.rsi # Moff
       state: jackal
-    - sprite: Mobs/Customization/Vulpkanin/ear_markings.rsi
+    - sprite: _Moffstation/Mobs/Customization/Vulpkanin/ear_markings.rsi # Moff
       state: jackal-inner
 
 - type: marking
+  parent: [ VulpBaseMarkingClamped ]
   id: VulpEarTerrier
   bodyPart: HeadTop
   groupWhitelist: [ Vulpkanin ]
   sprites:
-    - sprite: Mobs/Customization/Vulpkanin/ear_markings.rsi
+    - sprite: _Moffstation/Mobs/Customization/Vulpkanin/ear_markings.rsi # Moff
       state: terrier
-    - sprite: Mobs/Customization/Vulpkanin/ear_markings.rsi
+    - sprite: _Moffstation/Mobs/Customization/Vulpkanin/ear_markings.rsi # Moff
       state: terrier-inner
 
 - type: marking
+  parent: [ VulpBaseMarkingClamped ]
   id: VulpEarFennec
   bodyPart: HeadTop
   groupWhitelist: [ Vulpkanin ]
   sprites:
-    - sprite: Mobs/Customization/Vulpkanin/ear_markings.rsi
+    - sprite: _Moffstation/Mobs/Customization/Vulpkanin/ear_markings.rsi # Moff
       state: fennec
-    - sprite: Mobs/Customization/Vulpkanin/ear_markings.rsi
+    - sprite: _Moffstation/Mobs/Customization/Vulpkanin/ear_markings.rsi # Moff
       state: fennec-inner
 
 - type: marking
+  parent: [ VulpBaseMarkingClamped ]
   id: VulpEarFox
   bodyPart: HeadTop
   groupWhitelist: [ Vulpkanin ]
   sprites:
-    - sprite: Mobs/Customization/Vulpkanin/ear_markings.rsi
+    - sprite: _Moffstation/Mobs/Customization/Vulpkanin/ear_markings.rsi # Moff
       state: fox
-    - sprite: Mobs/Customization/Vulpkanin/ear_markings.rsi
+    - sprite: _Moffstation/Mobs/Customization/Vulpkanin/ear_markings.rsi # Moff
       state: fox-inner
 
 - type: marking
+  parent: [ VulpBaseMarkingClamped ]
   id: VulpEarOtie
   bodyPart: HeadTop
   groupWhitelist: [ Vulpkanin ]
   sprites:
-    - sprite: Mobs/Customization/Vulpkanin/ear_markings.rsi
+    - sprite: _Moffstation/Mobs/Customization/Vulpkanin/ear_markings.rsi # Moff
       state: otie
-    - sprite: Mobs/Customization/Vulpkanin/ear_markings.rsi
+    - sprite: _Moffstation/Mobs/Customization/Vulpkanin/ear_markings.rsi # Moff
       state: otie-inner
 
 - type: marking
+  parent: [ VulpBaseMarkingClamped ]
   id: VulpEarShock
   bodyPart: HeadTop
   groupWhitelist: [ Vulpkanin ]
   sprites:
-    - sprite: Mobs/Customization/Vulpkanin/ear_markings.rsi
+    - sprite: _Moffstation/Mobs/Customization/Vulpkanin/ear_markings.rsi # Moff
       state: shock
-    - sprite: Mobs/Customization/Vulpkanin/ear_markings.rsi
+    - sprite: _Moffstation/Mobs/Customization/Vulpkanin/ear_markings.rsi # Moff
       state: shock-inner
 
 - type: marking
+  parent: [ VulpBaseMarkingClamped ]
   id: VulpEarCoyote
   bodyPart: HeadTop
   groupWhitelist: [ Vulpkanin ]
   sprites:
-    - sprite: Mobs/Customization/Vulpkanin/ear_markings.rsi
+    - sprite: _Moffstation/Mobs/Customization/Vulpkanin/ear_markings.rsi # Moff
       state: coyote
-    - sprite: Mobs/Customization/Vulpkanin/ear_markings.rsi
+    - sprite: _Moffstation/Mobs/Customization/Vulpkanin/ear_markings.rsi # Moff
       state: coyote-inner

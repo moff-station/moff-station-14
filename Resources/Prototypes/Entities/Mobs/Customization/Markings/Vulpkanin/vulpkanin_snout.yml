@@ -1,11 +1,12 @@
 # Snout Markings
 
 - type: marking
+  parent: [ VulpBaseMarkingClamped ]
   id: VulpSnout
   bodyPart: Snout
   groupWhitelist: [ Vulpkanin ]
   sprites:
-    - sprite: Mobs/Customization/Vulpkanin/snout_markings.rsi
+    - sprite: _Moffstation/Mobs/Customization/Vulpkanin/snout_markings.rsi # Moff
       state: snout
   coloring:
     default:
@@ -13,57 +14,64 @@
         !type:SkinColoring
 
 - type: marking
+  parent: [ VulpBaseMarkingClamped ]
   id: VulpSnoutNose
   bodyPart: SnoutCover
   groupWhitelist: [ Vulpkanin ]
   sprites:
-    - sprite: Mobs/Customization/Vulpkanin/snout_markings.rsi
+    - sprite: _Moffstation/Mobs/Customization/Vulpkanin/snout_markings.rsi # Moff
       state: snout-nose
 
 - type: marking
+  parent: [ VulpBaseMarkingClamped ]
   id: VulpSnoutVulpine
   bodyPart: SnoutCover
   groupWhitelist: [ Vulpkanin ]
   sprites:
-    - sprite: Mobs/Customization/Vulpkanin/snout_markings.rsi
+    - sprite: _Moffstation/Mobs/Customization/Vulpkanin/snout_markings.rsi # Moff
       state: vulpine
 
 - type: marking
+  parent: [ VulpBaseMarkingClamped ]
   id: VulpSnoutVulpineLines
   bodyPart: SnoutCover
   groupWhitelist: [ Vulpkanin ]
   sprites:
-    - sprite: Mobs/Customization/Vulpkanin/snout_markings.rsi
+    - sprite: _Moffstation/Mobs/Customization/Vulpkanin/snout_markings.rsi # Moff
       state: vulpine-lines
 
 - type: marking
+  parent: [ VulpBaseMarkingClamped ]
   id: VulpSnoutBlaze
   bodyPart: SnoutCover
   groupWhitelist: [ Vulpkanin ]
   sprites:
-    - sprite: Mobs/Customization/Vulpkanin/snout_markings.rsi
+    - sprite: _Moffstation/Mobs/Customization/Vulpkanin/snout_markings.rsi # Moff
       state: blaze
 
 - type: marking
+  parent: [ VulpBaseMarkingClamped ]
   id: VulpSnoutMask
   bodyPart: SnoutCover
   groupWhitelist: [ Vulpkanin ]
   sprites:
-    - sprite: Mobs/Customization/Vulpkanin/snout_markings.rsi
+    - sprite: _Moffstation/Mobs/Customization/Vulpkanin/snout_markings.rsi # Moff
       state: mask
 
 - type: marking
+  parent: [ VulpBaseMarkingClamped ]
   id: VulpSnoutTop
   bodyPart: SnoutCover
   groupWhitelist: [ Vulpkanin ]
   sprites:
-    - sprite: Mobs/Customization/Vulpkanin/snout_markings.rsi
+    - sprite: _Moffstation/Mobs/Customization/Vulpkanin/snout_markings.rsi # Moff
       state: snout-top
 
 - type: marking
+  parent: [ VulpBaseMarkingClamped ]
   id: VulpSnoutPatch
   bodyPart: SnoutCover
   groupWhitelist: [ Vulpkanin ]
   sprites:
-    - sprite: Mobs/Customization/Vulpkanin/snout_markings.rsi
+    - sprite: _Moffstation/Mobs/Customization/Vulpkanin/snout_markings.rsi # Moff
       state: patch

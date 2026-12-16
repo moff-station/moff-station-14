@@ -1,5 +1,6 @@
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.DoAfter;
+using Content.Shared.Emag.Components;
 using Content.Shared.Interaction;
 using Content.Shared.Mind;
 using Content.Shared.Popups;
@@ -188,6 +189,11 @@ public sealed partial class SharedLawProgrammerSystem : EntitySystem
                 _audio.PlayPredicted(used.Comp.FailureSound, used, args.User);
             }
         }
+
+        if (TryComp<EmaggedComponent>(target, out var emagged))
+        {
+            RemComp(target, emagged);
+        }
     }
 
     private void UpdateUi(Entity<LawProgrammerComponent> entity)
@@ -213,7 +219,7 @@ public sealed partial class SharedLawProgrammerSystem : EntitySystem
 
     private Entity<SiliconLawProviderComponent>? GetInsertedLawProvider(Entity<LawProgrammerComponent> entity)
     {
-        return _itemSlots.GetItemOrNull(entity, entity.Comp.LawBoardSlot) is { } board &&
+        return _itemSlots.GetItemOrNull(entity.Owner, entity.Comp.LawBoardSlot) is { } board &&
                CompOrNull<SiliconLawProviderComponent>(board) is { } laws
             ? (board, laws)
             : null;

@@ -7,6 +7,7 @@ using Content.Server._Moffstation.GameTicking.Rules;
 using Content.Server._Moffstation.GameTicking.Rules.Components;
 using Content.Server.Antag.Components;
 using Content.Server.GameTicking;
+using Content.Shared.GameTicking;
 using Content.Shared._Moffstation.Replicator.Components;
 using Content.Shared._Moffstation.Voting.Components;
 using Content.Shared.Actions;
@@ -31,10 +32,10 @@ public sealed class ReplicatorLifecycleTest : GameTest
         Dirty = true,
         DummyTicker = false,
         Connected = true,
-        Map = PoolManager.TestStation,
+        Map = "Saltern", // Needs a real station: upstream's TestMap is too bare for the nest
     };
 
-    [SidedDependency(Side.Server)] private readonly GameTicker _ticker = default!;
+    [SidedDependency(Side.Server)] private readonly ServerGameTicker _ticker = default!;
     [SidedDependency(Side.Server)] private readonly SharedActionsSystem _action = default!;
     [SidedDependency(Side.Server)] private readonly TurfSystem _turf = default!;
     [SidedDependency(Side.Server)] private readonly TileSystem _tile = default!;
@@ -60,9 +61,10 @@ public sealed class ReplicatorLifecycleTest : GameTest
         {
             const string ruleId = "ReplicatorSpawn";
             Assume.That(
-                _ticker.StartGameRule(ruleId, out ruleEntity),
+                _ticker.StartGameRule(ruleId, out var startedRule),
                 "TestReplicatorRule should start successfully"
             );
+            ruleEntity = startedRule!.Value.Owner;
         });
 
         await Server.WaitPost(() => _ticker.SpawnObserver(ServerSession!));
@@ -181,6 +183,11 @@ public sealed class ReplicatorLifecycleTest : GameTest
             "Tile should be FloorReplicator after replacement"
         );
 
+        // Only count stacks the weld drops, not ones the map already had near the nest.
+        var preexisting = _lookup.GetEntitiesInRange<StackComponent>(_nestCoords, 1f)
+            .Select(e => e.Owner)
+            .ToHashSet();
+
         var welder = SSpawnAtPosition("Welder", _nestCoords);
         var qualities = SComp<ToolComponent>(welder).Qualities;
         Assert.That(
@@ -196,6 +203,7 @@ public sealed class ReplicatorLifecycleTest : GameTest
         );
 
         var materials = _lookup.GetEntitiesInRange<StackComponent>(_nestCoords, 1f)
+            .Where(e => !preexisting.Contains(e.Owner))
             .Where(e => e.Comp.StackTypeId == "Steel" || e.Comp.StackTypeId == "Plasteel")
             .ToList();
         Assert.That(materials, Is.Not.Empty, "Welding a FloorReplicator tile should drop steel or plasteel");
@@ -298,7 +306,7 @@ public sealed class ReplicatorLifecycleTest : GameTest
     public void TestRoundEndTextMentionsReplicators()
     {
         var textEv = new RoundEndTextAppendEvent();
-        SEntMan.EventBus.RaiseEvent(EventSource.Local, textEv);
+        SEntMan.EventBus.RaiseEvent(EventSource.Local, ref textEv);
 
         Assert.That(textEv.Text, Does.Contain("Nest(s)"), "Round-end text should mention nests");
         Assert.That(textEv.Text, Does.Contain("Replicators"), "Round-end text should mention replicators");

@@ -211,6 +211,19 @@ public abstract partial class SharedStationAiSystem : EntitySystem
             return;
         }
 
+        // Moff start - Ai access always visible
+        if (TryComp<StationAiWhitelistComponent>(args.Target, out var whitelist) && whitelist.BypassOverlay)
+        {
+            if (!whitelist.Enabled ||
+                !Transform(args.Target).Anchored ||
+                !PowerReceiver.IsPowered(args.Target))
+                return;
+
+            args.InRange = true;
+            return;
+        }
+        // Moff  end
+
         // Validate it's in camera range yes this is expensive.
         // Yes it needs optimising
         if (!_broadphaseQuery.TryComp(targetXform.GridUid, out var broadphase) || !_gridQuery.TryComp(targetXform.GridUid, out var grid))
@@ -236,7 +249,7 @@ public abstract partial class SharedStationAiSystem : EntitySystem
             return;
 
         // Try to insert our thing into them
-        if (_slots.CanEject(ent.Owner, args.User, ent.Comp.Slot))
+        if (_slots.CanEject(ent.Owner, ent.Comp.Slot, args.User))
         {
             if (!_slots.TryInsert(args.Args.Target.Value, targetHolder.Slot, ent.Comp.Slot.Item!.Value, args.User, excludeUserAudio: true))
             {
@@ -248,7 +261,7 @@ public abstract partial class SharedStationAiSystem : EntitySystem
         }
 
         // Otherwise try to take from them
-        if (_slots.CanEject(args.Args.Target.Value, args.User, targetHolder.Slot))
+        if (_slots.CanEject(args.Args.Target.Value, targetHolder.Slot, args.User))
         {
             if (!_slots.TryInsert(ent.Owner, ent.Comp.Slot, targetHolder.Slot.Item!.Value, args.User, excludeUserAudio: true))
             {
