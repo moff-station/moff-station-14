@@ -355,9 +355,18 @@ public sealed partial class EmergencyShuttleSystem
     /// <summary>
     /// Attempts to early launch the emergency shuttle if not already done.
     /// </summary>
-    public bool EarlyLaunch()
+    public bool EarlyLaunch(bool checkAuthorisation = true) // Moff - Emergency nuke launch
     {
-        if (EarlyLaunchAuthorized || !EmergencyShuttleArrived || _consoleAccumulator <= _authorizeTime) return false;
+        // Moff start - Emergency nuke launch
+        if (EarlyLaunchAuthorized)
+            return false;
+
+        if (EmergencyShuttleArrived && _consoleAccumulator <= _authorizeTime)
+            return false;
+
+        if (checkAuthorisation && !EmergencyShuttleArrived)
+            return false;
+        // Moff end
 
         _logger.Add(LogType.EmergencyShuttle, LogImpact.High, $"Emergency shuttle launch authorized");
         _consoleAccumulator = _authorizeTime;

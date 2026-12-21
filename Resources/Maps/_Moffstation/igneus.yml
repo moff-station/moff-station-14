@@ -5132,13 +5132,6 @@ entities:
       parent: 2
       rot: -1.5707963267948966 rad
       pos: -29.5,-12.5
-- proto: AirlockMaintSec
-  entities:
-  - uid: 400
-    components:
-    - type: Transform
-      parent: 2
-      pos: 26.5,-42.5
 - proto: AirlockMaintSecLocked
   entities:
   - uid: 24695
@@ -5152,6 +5145,11 @@ entities:
     - type: Transform
       parent: 2
       pos: -15.5,29.5
+  - uid: 400
+    components:
+    - type: Transform
+      parent: 2
+      pos: 26.5,-42.5
 - proto: AirlockMedicalGlass
   entities:
   - uid: 248

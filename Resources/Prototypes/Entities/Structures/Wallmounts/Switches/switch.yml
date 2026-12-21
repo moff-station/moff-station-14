@@ -9,6 +9,7 @@
   - type: WallMount
     arc: 175
   - type: StationAiWhitelist
+    bypassOverlay: false # Moff - AI Access always visible
   - type: Sprite
     offset: 0, -0.25
     drawdepth: WallMountedItems
@@ -71,6 +72,7 @@
   - type: WallMount
     arc: 175
   - type: StationAiWhitelist
+    bypassOverlay: false # Moff - AI Access always visible
   - type: Sprite
     offset: 0, -0.25
     drawdepth: WallMountedItems

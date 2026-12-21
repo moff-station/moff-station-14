@@ -1,5 +1,6 @@
 using System.Threading;
 using Content.Server.Explosion.EntitySystems;
+using Content.Shared.Audio;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Explosion;
 using Content.Shared.Nuke;
@@ -53,6 +54,20 @@ namespace Content.Server.Nuke
         [DataField("alertTime")]
         public float AlertSoundTime = 10.0f;
 
+        // Moff start - Emergency nuke launch
+        /// If true the emergency shuttle and pods will fly off station when the nuke is about to go off.
+        [DataField]
+        public bool EmergencyLaunchEnabled = true;
+
+        /// How long before detonation the emergency shuttle and pods leave; the launch is authorized EmergencyShuttleAuthorizeTime earlier still.
+        [DataField]
+        public TimeSpan EmergencyLaunchTime = TimeSpan.FromSeconds(1);
+
+        /// Whether the emergency shuttle and pods were already launched.
+        [DataField]
+        public bool LaunchedShuttles;
+        // Moff end
+
         /// <summary>
         ///     How long a user must wait to disarm the bomb.
         /// </summary>
@@ -86,6 +101,7 @@ namespace Content.Server.Nuke
         public SoundSpecifier DisarmSound = new SoundPathSpecifier("/Audio/Misc/notice2.ogg");
 
         [DataField("armMusic")]
+        [AllowStereo]
         public SoundSpecifier ArmMusic = new SoundCollectionSpecifier("NukeMusic");
 
         // These datafields here are duplicates of those in explosive component. But I'm hesitant to use explosive

@@ -211,6 +211,19 @@ public abstract partial class SharedStationAiSystem : EntitySystem
             return;
         }
 
+        // Moff start - Ai access always visible
+        if (TryComp<StationAiWhitelistComponent>(args.Target, out var whitelist) && whitelist.BypassOverlay)
+        {
+            if (!whitelist.Enabled ||
+                !Transform(args.Target).Anchored ||
+                !PowerReceiver.IsPowered(args.Target))
+                return;
+
+            args.InRange = true;
+            return;
+        }
+        // Moff  end
+
         // Validate it's in camera range yes this is expensive.
         // Yes it needs optimising
         if (!_broadphaseQuery.TryComp(targetXform.GridUid, out var broadphase) || !_gridQuery.TryComp(targetXform.GridUid, out var grid))

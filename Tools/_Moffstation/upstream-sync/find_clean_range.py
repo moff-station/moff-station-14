@@ -25,7 +25,7 @@ def run(*args: str) -> subprocess.CompletedProcess:
 
 
 def commits_between(base_ref: str, upstream_ref: str) -> list[str]:
-    result = run("git", "rev-list", "--reverse", f"{base_ref}..{upstream_ref}")
+    result = run("git", "rev-list", "--reverse", "--first-parent", f"{base_ref}..{upstream_ref}")
     result.check_returncode()
     return [line for line in result.stdout.splitlines() if line]
 

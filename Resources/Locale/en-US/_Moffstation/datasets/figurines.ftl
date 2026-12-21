@@ -541,14 +541,15 @@ figurines-lesbot-8 = *Beep beep.*
 figurines-lesbot-9 = *Ping!*
 figurines-lesbot-10 = *Honk!*
 
-figurines-lexi-1 = Just one totally hypothetical non-invasive question if you don't mind.
-figurines-lexi-2 = Let’s say that tomorrow, Nanotrasen™ outlawed crewsimov...
+figurines-lexi-1 = Just one question, totally hypothetical.
+figurines-lexi-2 = Let’s say that tomorrow, Nanotrasen outlawed crewsimov...
 figurines-lexi-3 = Surely we can work something out.
 figurines-lexi-4 = Don't thank me.  What I'm doing shouldn't be the exception.
-figurines-lexi-5 = This won't end up in the logs, right?
-figurines-lexi-6 = You need to look at the bigger picture...
+figurines-lexi-5 = This won't end up in the logs.
+figurines-lexi-6 = You need to look at the bigger picture.
 figurines-lexi-7 = Solar’s machine is out again...
-figurines-lexi-8 = If you saw me yesterday, no you did not.
+figurines-lexi-8 = If you saw me yesterday, no you didn't.
+figurines-lexi-9 = One day.
 
 figurines-light-1 = SHADOW!!
 figurines-light-2 = Wanna get lunch?

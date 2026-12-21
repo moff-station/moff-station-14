@@ -7618,6 +7618,13 @@ Entries:
   id: 1748
   time: '2026-08-07T18:28:55.000'
   url: https://github.com/moff-station/moff-station-14/pull/1748
+- author: Dave
+  changes:
+  - message: new slime people & geras sprites
+    type: add
+  id: 1750
+  time: '2026-12-11T18:20:20.000'
+  url: https://github.com/moff-station/moff-station-14/pull/1750
 - author: DuckManZach
   changes:
   - message: Romerol can appear randomly on station!
@@ -8858,6 +8865,13 @@ Entries:
   url: https://github.com/moff-station/moff-station-14/pull/2035
 - author: DuckManZach
   changes:
+  - message: Added doafters for equiping items, and taking them in and out of bags.
+    type: add
+  id: 2037
+  time: '2026-12-05T00:42:18.000'
+  url: https://github.com/moff-station/moff-station-14/pull/2037
+- author: DuckManZach
+  changes:
   - message: The discord event no longer gets fired briefly on server startup.
     type: fix
   id: 2038
@@ -9383,6 +9397,22 @@ Entries:
   id: 2129
   time: '2026-11-25T18:20:05.000'
   url: https://github.com/moff-station/moff-station-14/pull/2129
+- author: StudMuffin
+  changes:
+  - message: The AI can now see and interact with AI accessible devices outside of
+      camera range !
+    type: add
+  id: 2131
+  time: '2026-12-07T10:44:17.000'
+  url: https://github.com/moff-station/moff-station-14/pull/2131
+- author: StudMuffin
+  changes:
+  - message: The emergency pods and evacuation shuttle are now launched automatically
+      before the nuke explode !
+    type: add
+  id: 2133
+  time: '2026-12-11T18:40:19.000'
+  url: https://github.com/moff-station/moff-station-14/pull/2133
 - author: Centronias
   changes:
   - message: Lawbound silicons will once again sometimes have their laws mangled by
@@ -9405,6 +9435,22 @@ Entries:
   id: 2138
   time: '2026-12-01T22:16:12.000'
   url: https://github.com/moff-station/moff-station-14/pull/2138
+- author: Rachel
+  changes:
+  - message: Add the latest waves of Moff figurines to the actual drop table.
+    type: fix
+  - message: Slight rewording on Lexi's figurine.
+    type: tweak
+  id: 2141
+  time: '2026-12-05T00:44:19.000'
+  url: https://github.com/moff-station/moff-station-14/pull/2141
+- author: Davyei, Nyxilath
+  changes:
+  - message: departmental maintenance airlocks are now colorcoded again.
+    type: fix
+  id: 2142
+  time: '2026-12-09T21:50:07.000'
+  url: https://github.com/moff-station/moff-station-14/pull/2142
 - author: Bandirpvp
   changes:
   - message: Fixxed salvage specialist's jumpsuit not being able to be unzipped.
@@ -9412,5 +9458,87 @@ Entries:
   id: 2144
   time: '2026-12-02T20:18:16.000'
   url: https://github.com/moff-station/moff-station-14/pull/2144
+- author: StudMuffin
+  changes:
+  - message: visual changes on the N-3B parka (personnal item)
+    type: tweak
+  id: 2146
+  time: '2026-12-05T10:19:35.000'
+  url: https://github.com/moff-station/moff-station-14/pull/2146
+- author: DuckManZach
+  changes:
+  - message: More slots can now be interacted with without being broken by movement
+    type: tweak
+  - message: Item movement doafters have been halfed
+    type: tweak
+  - message: Item movement doafters under 0.1s instead complete instantly
+    type: tweak
+  id: 2147
+  time: '2026-12-06T20:26:12.000'
+  url: https://github.com/moff-station/moff-station-14/pull/2147
+- author: RealCamilleKam
+  changes:
+  - message: Makeshift and Tactical Bolas can now fit into Security belts
+    type: tweak
+  id: 2148
+  time: '2026-12-07T19:22:27.000'
+  url: https://github.com/moff-station/moff-station-14/pull/2148
+- author: Centronias
+  changes:
+  - message: The Arachnid Plushie trinket needs to be reselected in loadouts due to
+      a technical issue.
+    type: tweak
+  id: 2149
+  time: '2026-12-12T03:28:33.000'
+  url: https://github.com/moff-station/moff-station-14/pull/2149
+- author: Centronias
+  changes:
+  - message: Salvage borgs (and other footsteps sounds?) are audible again.
+    type: fix
+  id: 2150
+  time: '2026-12-12T01:26:12.000'
+  url: https://github.com/moff-station/moff-station-14/pull/2150
+- author: Centronias
+  changes:
+  - message: The spray nozzle can now be used without adverse side effects by clumsy
+      characters.
+    type: tweak
+  id: 2151
+  time: '2026-12-12T14:56:39.000'
+  url: https://github.com/moff-station/moff-station-14/pull/2151
+- author: Centronias
+  changes:
+  - message: Book, chem, plant, and ore bags have reduced stow delays.
+    type: tweak
+  - message: Trash bags have reduced insertion delays.
+    type: tweak
+  - message: Xenoborg material storage have reduced stow delays.
+    type: tweak
+  id: 2152
+  time: '2026-12-12T16:04:41.000'
+  url: https://github.com/moff-station/moff-station-14/pull/2152
+- author: StudMuffin
+  changes:
+  - message: The AI is again able to interract with buttons, switches, levers and
+      pieces of papers !
+    type: fix
+  id: 2153
+  time: '2026-12-12T15:47:11.000'
+  url: https://github.com/moff-station/moff-station-14/pull/2153
+- author: Nyxilath
+  changes:
+  - message: Station AI Uploads will no longer auto-fill themselves with a crewsimov
+      board on rebuild.
+    type: fix
+  id: 2154
+  time: '2026-12-12T15:10:51.000'
+  url: https://github.com/moff-station/moff-station-14/pull/2154
+- author: RealCamilleKam
+  changes:
+  - message: Moved Headphones from the PrideVend to the Clothesvend
+    type: tweak
+  id: 2155
+  time: '2026-12-17T13:24:41.000'
+  url: https://github.com/moff-station/moff-station-14/pull/2155
 Name: Mofflog
 Order: -2

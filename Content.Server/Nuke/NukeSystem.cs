@@ -1,9 +1,11 @@
 using Content.Server.Chat.Systems;
 using Content.Server.Explosion.EntitySystems;
 using Content.Server.Popups;
+using Content.Server.Shuttles.Systems;
 using Content.Server.Station.Systems;
 using Content.Shared.AlertLevel;
 using Content.Shared.Audio;
+using Content.Shared.CCVar;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Coordinates.Helpers;
 using Content.Shared.DoAfter;
@@ -16,6 +18,7 @@ using Content.Shared.Popups;
 using Robust.Server.GameObjects;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
+using Robust.Shared.Configuration;
 using Robust.Shared.Containers;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Random;
@@ -44,6 +47,14 @@ public sealed partial class NukeSystem : EntitySystem
     [Dependency] private AppearanceSystem _appearance = default!;
     [Dependency] private TurfSystem _turf = default!;
     [Dependency] private IGameTiming _timing = default!;
+
+    // Moff start - Emergency nuke launch
+    [Dependency] private EmergencyShuttleSystem _shuttles =  default!;
+    [Dependency] private IConfigurationManager _cfgManager = default!;
+
+    /// Mirrors CCVars.EmergencyShuttleAuthorizeTime.
+    private float _authorizeTime;
+    // Moff end
 
     /// <summary>
     ///     Used to calculate when the nuke song should start playing for maximum kino with the nuke sfx
@@ -81,6 +92,8 @@ public sealed partial class NukeSystem : EntitySystem
         SubscribeLocalEvent<NukeComponent, NukeDisarmDoAfterEvent>(OnDoAfter);
 
         SubscribeLocalEvent<NukeDiskComponent, BeingMicrowavedEvent>(OnMicrowaved);
+
+        Subs.CVar(_cfgManager, CCVars.EmergencyShuttleAuthorizeTime, x => _authorizeTime = x, true); // Moff - Emergency nuke launch
     }
 
     private void OnInit(EntityUid uid, NukeComponent component, ComponentInit args)
@@ -338,6 +351,16 @@ public sealed partial class NukeSystem : EntitySystem
             nuke.PlayedAlertSound = true;
             UpdateAppearance(uid, nuke);
         }
+
+        // Moff start - Emergency nuke launch
+        var authoriseTime = TimeSpan.FromSeconds(_authorizeTime) + nuke.EmergencyLaunchTime;
+
+        if (nuke.EmergencyLaunchEnabled && TimeSpan.FromSeconds(nuke.RemainingTime) <= authoriseTime && !nuke.LaunchedShuttles)
+        {
+            _shuttles.EarlyLaunch(false);
+            nuke.LaunchedShuttles = true;
+        }
+        // Moff end
 
         if (nuke.RemainingTime <= 0)
         {

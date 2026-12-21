@@ -111,12 +111,6 @@ public abstract partial class SharedStunSystem
         if (args.LifeStage >= EntityLifeStage.Terminating)
             return;
 
-        // Moff start - Hack fix for specific test failure where an EMP'd (eg. knocked down) Avali is getting deleted,
-        // but this adds a component below, which causes big problem. Just don't do it :^)
-        if (TerminatingOrDeleted(entity))
-            return;
-        // Moff end
-
         // hate. let me tell you how much i hate...
         // this may have unforseen consequences. blame scar
         ForceStandUp((entity.Owner, null), true);

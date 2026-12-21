@@ -10,12 +10,6 @@ namespace Content.Shared.SubFloor;
 public sealed partial class TRayScannerComponent : Component
 {
     /// <summary>
-    ///     Whether the scanner is currently on.
-    /// </summary>
-    [DataField, AutoNetworkedField]
-    public bool Enabled;
-
-    /// <summary>
     ///     Current mode of operation, defines which subfloor entities are shown.
     /// </summary>
     [DataField, AutoNetworkedField]
@@ -44,19 +38,7 @@ public sealed partial class TRayScannerComponent : Component
     [DataField, NonSerialized]
     public EntityUid? ToggleActionEntity;
 
-    // Funky change
-    /// <summary>
-    ///     Sound played when the scanner is turned on.
-    /// </summary>
-    [DataField]
-    public SoundSpecifier? SoundOn;
-
-    // Funky change
-    /// <summary>
-    ///     Sound played when the scanner is turned off.
-    /// </summary>
-    [DataField]
-    public SoundSpecifier? SoundOff;
+    // Funky change - Moff: SoundOn/SoundOff removed, the toggle sounds now live on ItemToggle
 
     // Moff start - Mesons get t-ray functionality. These defaults preserve the T-ray scanner tool's behavior.
     /// The slots in which this component functions. For example, the T-Ray scanner works even while it's in the user's
@@ -76,12 +58,4 @@ public enum TrayScannerMode
     All,
     Piping,
     Wiring
-}
-
-[Serializable, NetSerializable]
-public enum TrayScannerVisual : byte
-{
-    Visual,
-    On,
-    Off
 }

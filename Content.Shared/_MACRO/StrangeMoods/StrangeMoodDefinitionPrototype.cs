@@ -1,3 +1,4 @@
+using Content.Shared.Audio;
 using Content.Shared.Dataset;
 using Robust.Shared.Audio;
 using Robust.Shared.Prototypes;
@@ -44,6 +45,7 @@ public partial class StrangeMoodDefinition
     /// Notification sound played when the entity's moods change.
     /// </summary>
     [DataField("alertSound")]
+    [AllowStereo] // Moff - played globally to the silicon, see upstream stereo audio test
     public SoundSpecifier? MoodsChangedSound = new SoundPathSpecifier("/Audio/_MACRO/StrangeMoods/moods_changed.ogg");
 
     /// <summary>
