@@ -3,11 +3,11 @@
   parent: AnomalyScanner
   id: PersonalItemBibiAnomScanner
   name: prototype anomaly scanner
-  description: An early prototype of an anomaly scanner. It works, but it looks a little barebones. "Bibi" is engraved into the back.
+  description: An early prototype of an anomaly scanner. It works, but it looks a little barebones.
   suffix: PersonalItem
   components:
   - type: DetailExaminable
-    contents: "Bibi" is engraved into the back of the circuitboard.
+    content: "\"Bibi\" is engraved into the back of the circuitboard."
   - type: Sprite
     sprite: _Moffstation/PersonalItems/Items/rwrv/Bibitor_Iusculi/protoanomscanner.rsi
     layers:
