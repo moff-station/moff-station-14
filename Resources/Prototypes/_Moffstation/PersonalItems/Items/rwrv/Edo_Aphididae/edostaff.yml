@@ -1,0 +1,19 @@
+- type: entity
+  parent: OffsetCane
+  id: PersonalItemEdoStaff
+  name: red staff
+  description: A deep red staff that looks to belong to a mage. It doesn't seem to do anything particularly special.
+  suffix: PersonalItem
+  - type: Sprite
+    sprite: _Moffstation/PersonalItems/Items/rwrv/Edo_Aphididae/magestaff.rsi
+    state: icon
+
+- type: loadout
+  id: PersonalItemEdoStaff
+  storage:
+    back:
+    - PersonalItemEdoStaff
+  effects:
+  - !type:PersonalItemLoadoutEffect
+    character:
+    - Edo Aphididae
