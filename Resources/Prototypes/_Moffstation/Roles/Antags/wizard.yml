@@ -3,7 +3,7 @@
   id: WizardDuelist
   name: roles-free-agent-wizard-duelist-name
   antagonist: true
-  setPreference: true
+  # setPreference: true # Disabled until more content
   objective: roles-free-agent-wizard-duelist-objective
   requirements:
   - !type:OverallPlaytimeRequirement
