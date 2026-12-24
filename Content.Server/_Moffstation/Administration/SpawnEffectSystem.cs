@@ -75,7 +75,10 @@ public sealed partial class SpawnEffectSystem : EntitySystem
 
         if (_activeEffectsByUser.TryGetValue(args.PlacerNetUserId.Value, out var effect))
         {
-            Spawn(effect, args.Coordinates);
+            foreach (var (_, coordinates) in args.Entities)
+            {
+                SpawnAtPosition(effect, coordinates);
+            }
         }
     }
 

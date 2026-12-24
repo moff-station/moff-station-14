@@ -1,35 +1,37 @@
 using System.Numerics;
 using Content.Server._Moffstation.GameTicking.Rules.Components;
 using Content.Server.Mapping;
+using Content.Shared.Antag;
 using Content.Shared.GameTicking;
 using Content.Shared.GameTicking.Components;
-using Content.Shared.GameTicking.Rules;
 using Content.Shared.Station.Components;
 using Content.Shared.Station.Systems;
 using Robust.Shared.EntitySerialization.Systems;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
+using Robust.Shared.Random;
 
 namespace Content.Server._Moffstation.GameTicking.Rules;
 
-public sealed partial class LoadGridRuleSystem : GameRuleSystem<LoadGridRuleComponent>
+public sealed partial class LoadGridRuleSystem : EntitySystem
 {
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private GameTicker _gameTicker = default!;
     [Dependency] private MapLoaderSystem _mapLoader = default!;
     [Dependency] private StationSystem _stationSystem = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private SharedMapSystem _mapManager = default!;
 
-
-    protected override void Started(Entity<LoadGridRuleComponent, GameRuleComponent> rule, ref GameRuleStartedEvent args)
+    [SubscribeLocalEvent(before: [typeof(AntagSelectionSystem)])] // Antag spawners are placed on this grid
+    private void OnStarted(Entity<LoadGridRuleComponent> rule, ref GameRuleStartedEvent args)
     {
-        base.Started(rule, ref args);
-        var (uid, component, gameRule) = rule;
+        var (uid, component) = rule;
 
         //Get the station
         if (!_stationSystem.TryGetRandomStation<StationEventEligibleComponent>(out var station))
         {
             Log.Warning($"Unable to find a valid station for {args.RuleId}!");
-            ForceEndSelf((uid, gameRule));
+            _gameTicker.EndGameRule(args.Rule.AsNullable());
             return;
         }
 
@@ -37,14 +39,14 @@ public sealed partial class LoadGridRuleSystem : GameRuleSystem<LoadGridRuleComp
         if (_stationSystem.GetLargestGrid(station.Value.Owner) is not { } largestGrid)
         {
             Log.Warning($"Unable to find map for GameRule {args.RuleId}!");
-            ForceEndSelf((uid, gameRule));
+            _gameTicker.EndGameRule(args.Rule.AsNullable());
             return;
         }
         var map = Transform(largestGrid).MapID;
         if (map == MapId.Nullspace)
         {
             Log.Warning($"Attempted to load into nullspace for GameRule {args.RuleId}!");
-            ForceEndSelf((uid, gameRule));
+            _gameTicker.EndGameRule(args.Rule.AsNullable());
             return;
         }
 
@@ -55,14 +57,14 @@ public sealed partial class LoadGridRuleSystem : GameRuleSystem<LoadGridRuleComp
         var attempts = 0;
         while (offset == Vector2.Zero)
         {
-            var currentOffset = stationLocation + RobustRandom.NextVector2(component.MinimumDistance, component.MaximumDistance);
+            var currentOffset = stationLocation + _random.NextVector2(component.MinimumDistance, component.MaximumDistance);
             var safetyBounds = Box2.UnitCentered.Enlarged(component.SafetyZoneRadius);
             if (!HasCollisions(map, safetyBounds.Translated(currentOffset)))
                 offset = currentOffset;
             else if (attempts > component.MaxAttempts)
             {
                 Log.Warning($"Unable to find unobstructed location for GameRule {args.RuleId}!");
-                ForceEndSelf((uid, gameRule));
+                _gameTicker.EndGameRule(args.Rule.AsNullable());
                 return;
             }
             attempts++;
@@ -72,7 +74,7 @@ public sealed partial class LoadGridRuleSystem : GameRuleSystem<LoadGridRuleComp
         if (!_mapLoader.TryLoadGrid(map, component.GridPath, out var spawnedGrid, null, offset))
         {
             Log.Warning($"Unable to load grid for GameRule {args.RuleId}!");
-            ForceEndSelf((uid, gameRule));
+            _gameTicker.EndGameRule(args.Rule.AsNullable());
             return;
         }
 
