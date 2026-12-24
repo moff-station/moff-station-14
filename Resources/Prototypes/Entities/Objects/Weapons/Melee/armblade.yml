@@ -21,8 +21,29 @@
       types:
         Slash: 10
         Piercing: 10
-        Caustic: 5
+        # Caustic: 5 # Moff - Togglable armblade
         Structural: 12
+  # Moff Start - Togglable armblade
+  - type: ItemToggle
+    soundActivate:
+      collection: blood
+      params:
+        variation: 0.125
+    soundDeactivate:
+      collection: blood
+      params:
+        variation: 0.125
+  - type: ItemToggleExaminableStatus
+    onText: moff-armblade-toggle-examined-on
+    offText: moff-armblade-toggle-examined-off
+  - type: ItemToggleMeleeWeapon
+    activatedDamage:
+      types:
+        Slash: 10
+        Piercing: 10
+        Caustic: 10
+        Structural: 12
+  # Moff End
   - type: Item
     size: Normal
     sprite: Objects/Weapons/Melee/armblade.rsi
@@ -40,8 +61,17 @@
       types:
         Slash: 5
         Piercing: 5
-        Caustic: 2.5
+        # Caustic: 2.5 # Moff - Togglable armblade
         Structural: 6
+  # Moff Start - Togglable armblade
+  - type: ItemToggleMeleeWeapon
+    activatedDamage:
+      types:
+        Slash: 5
+        Piercing: 5
+        Caustic: 5
+        Structural: 6
+  # Moff End
 
 # stronger version of the armblade
 # TODO: BALANCE THIS THING!!!!
@@ -60,8 +90,17 @@
       types:
         Slash: 10
         Piercing: 10
-        Caustic: 5
+        # Caustic: 5 # Moff - Togglable armblade
         Structural: 15 # stronk, better than a fireaxe
+  # Moff Start - Togglable armblade
+  - type: ItemToggleMeleeWeapon
+    activatedDamage:
+      types:
+        Slash: 10
+        Piercing: 10
+        Caustic: 10
+        Structural: 15
+  # Moff End
   - type: Item
     inhandVisuals:
       left:
