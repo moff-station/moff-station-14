@@ -50,7 +50,7 @@ public sealed partial class AdminVerbSystem
     private static readonly ProtoId<StartingGearPrototype> PirateGearId = "PirateGear";
 
     private static readonly EntProtoId<PiratesRuleComponent> DefaultPirateRule = "Pirates"; // Moffstation
-    private static readonly EntProtoId DefaultBloodBrotherRule = "BloodBrothers"; // Harmony
+    private static readonly EntProtoId DefaultBloodBoundRule = "BloodBound"; // Harmony
     private static readonly EntProtoId DefaultConspiratorRule = "Conspirators"; // Harmony
 
     // All antag verbs have names so invokeverb works.
@@ -249,20 +249,20 @@ public sealed partial class AdminVerbSystem
         args.Verbs.Add(ninja);
 
         // Harmony start
-        var bloodBrotherName = Loc.GetString("admin-verb-text-make-blood-brother");
-        Verb bloodBrother = new()
+        var bloodBoundName = Loc.GetString("admin-verb-text-make-blood-bound");
+        Verb bloodBound = new()
         {
-            Text = bloodBrotherName,
+            Text = bloodBoundName,
             Category = VerbCategory.Antag,
-            Icon = new SpriteSpecifier.Rsi(new("/Textures/_Harmony/Interface/Misc/job_icons.rsi"), "BloodBrother"),
+            Icon = new SpriteSpecifier.Rsi(new("/Textures/_Harmony/Interface/Misc/job_icons.rsi"), "BloodBound"),
             Act = () =>
             {
-                _antag.ForceMakeAntag<BloodBrotherRuleComponent>(targetPlayer, DefaultBloodBrotherRule);
+                _antag.ForceMakeAntag<BloodBoundRuleComponent>(targetPlayer, DefaultBloodBoundRule);
             },
             Impact = LogImpact.High,
-            Message = string.Join(": ", bloodBrotherName, Loc.GetString("admin-verb-make-blood-brother")),
+            Message = string.Join(": ", bloodBoundName, Loc.GetString("admin-verb-make-blood-bound")),
         };
-        args.Verbs.Add(bloodBrother);
+        args.Verbs.Add(bloodBound);
 
         var conspiratorName = Loc.GetString("admin-verb-text-make-conspirator");
         Verb conspirator = new()
