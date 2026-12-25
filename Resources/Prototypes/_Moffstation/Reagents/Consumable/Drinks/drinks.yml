@@ -81,7 +81,7 @@
         WeldingFuel: 0.5
 
 - type: reagent
-  parent: BaseDrink
+  parent: BaseChilled
   id: MoffCocoon
   name: reagent-name-cocoon
   desc: reagent-desc-cocoon
@@ -165,7 +165,7 @@
         Fat: 0.5
 
 - type: reagent
-  parent: BaseDrink
+  parent: BaseChilled
   id: MoffUprooting
   name: reagent-name-uprooting
   desc: reagent-desc-uprooting
@@ -186,3 +186,26 @@
   plantMetabolism:
   - !type:PlantAdjustNutrition
     amount: 5
+
+- type: reagent
+  parent: BaseChilled
+  id: LunarSnowfall
+  name: reagent-name-lunar-snowfall
+  desc: reagent-desc-lunar-snowfall
+  physicalDesc: reagent-physical-desc-frigid
+  flavor: lunarsnowfall
+  color: "#cc91ff"
+  metamorphicSprite:
+    sprite: _Moffstation/Objects/Consumable/Drinks/lunarsnowfall.rsi
+    state: icon_empty
+  metamorphicMaxFillLevels: 3
+  metamorphicFillBaseName: fill-
+  metamorphicChangeColor: false
+  metabolisms:
+    Digestion:
+      effects:
+      - !type:SatiateThirst
+        factor: 5
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [ Avali ]

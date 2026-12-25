@@ -145,7 +145,7 @@
 - type: reagent
   id: IcedCoffee
   name: reagent-name-iced-coffee
-  parent: BaseDrink
+  parent: BaseChilled # Moffstation - More refreshing drinks for birds, and ice is now cold!
   desc: reagent-desc-iced-coffee
   physicalDesc: reagent-physical-desc-aromatic
   flavor: coffee
@@ -172,7 +172,7 @@
 - type: reagent
   id: IcedGreenTea
   name: reagent-name-iced-green-tea
-  parent: BaseDrink
+  parent: BaseChilled # Moffstation - More refreshing drinks for birds, and ice is now cold!
   desc: reagent-desc-iced-green-tea
   physicalDesc: reagent-physical-desc-aromatic
   flavor: icedtea
@@ -187,7 +187,7 @@
 - type: reagent
   id: IcedTea
   name: reagent-name-iced-tea
-  parent: BaseDrink
+  parent: BaseChilled # Moffstation - More refreshing drinks for birds, and ice is now cold!
   desc: reagent-desc-iced-tea
   physicalDesc: reagent-physical-desc-aromatic
   flavor: icedtea
@@ -510,6 +510,28 @@
       - !type:Satiate
         satiationType: Thirst
         factor: 3 # Slightly worse for quenching thirst than just straight water
+  # Moffstation start - More refreshing drinks for birds, and ice is now cold!
+      - !type:AdjustTemperature
+        amount: -30000
+  reactiveEffects:
+    Acidic:
+      methods: [ Touch ]
+      effects:
+      - !type:HealthChange
+        ignoreResistances: false
+        damage:
+          types:
+            Cold: 0.04
+      - !type:AdjustTemperature
+        conditions:
+        - !type:TemperatureCondition
+          min: 160.15
+        amount: -50000
+    Extinguish:
+      methods: [ Touch ]
+      effects:
+      - !type:Extinguish 
+  # Moffstation end
   plantMetabolism:
   - !type:PlantAdjustWater
     amount: 1 # The internet tells me I should avoid watering plants with ice, but mostly because of temperature, so this value being the same as water should probably be fine?
@@ -553,7 +575,7 @@
 - type: reagent
   id: ArnoldPalmer
   name: reagent-name-arnold-palmer
-  parent: BaseAlcohol
+  parent: BaseChilled # Moffstation - More refreshing drinks for birds, and ice is now cold! (For some reason this was parenting off BaseAlcohol before?)
   desc: reagent-desc-arnold-palmer
   physicalDesc: reagent-physical-desc-sweet
   flavor: arnoldpalmer
@@ -648,7 +670,7 @@
 - type: reagent
   id: Tortuga
   name: reagent-name-tortuga
-  parent: BaseDrink
+  parent: BaseChilled # Moffstation - More refreshing drinks for birds, and ice is now cold!
   desc: reagent-desc-tortuga
   physicalDesc: reagent-physical-desc-sweet
   flavor: tortuga
