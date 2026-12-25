@@ -2,7 +2,7 @@
   id: PirateCrew
   name: roles-antag-pirate-crew-name
   antagonist: true
-  setPreference: true
+  # setPreference: true # Disabled until rework
   objective: roles-antag-pirate-crew-objective
   requirements:
   - !type:OverallPlaytimeRequirement
@@ -13,7 +13,7 @@
   id: PirateCaptain
   name: roles-antag-pirate-captain-name
   antagonist: true
-  setPreference: true
+  # setPreference: true # Disabled until rework
   objective: roles-antag-pirate-captain-objective
   requirements:
   - !type:OverallPlaytimeRequirement
