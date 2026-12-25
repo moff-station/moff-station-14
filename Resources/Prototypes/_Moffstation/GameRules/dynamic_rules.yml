@@ -59,7 +59,7 @@
           conditions:
           - !type:HasBudgetCondition
           - !type:MaxRuleOccurenceCondition
-        - id: BloodBrothers
+        - id: BloodBound
           weight: 35
           conditions:
           - !type:HasBudgetCondition

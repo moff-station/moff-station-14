@@ -11,4 +11,5 @@ moff-crew-rules = Crew rules
 moff-antag-rules = Antag rules
 moff-prisoner-rules = Prisoner rules
 
+moff-guide-entry-blood-bound = Blood Bound
 moff-guide-entry-topicals = Topicals
