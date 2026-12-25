@@ -9561,6 +9561,17 @@ Entries:
   id: 2161
   time: '2026-12-21T06:06:19.000'
   url: https://github.com/moff-station/moff-station-14/pull/2161
+- author: Nyxilath
+  changes:
+  - message: Pirates and Wizard Duelists are no longer selectable from the `Special
+      Roles` tab. This has no impact on gameplay.
+    type: remove
+  - message: Several roles have been moved from `Other` to `Outlaws` within the `Special
+      Roles` tab. This has no impact on gameplay.
+    type: tweak
+  id: 2165
+  time: '2026-12-25T23:06:09.000'
+  url: https://github.com/moff-station/moff-station-14/pull/2165
 - author: rwrv
   changes:
   - message: Added Edo Aphididae's personal item.
