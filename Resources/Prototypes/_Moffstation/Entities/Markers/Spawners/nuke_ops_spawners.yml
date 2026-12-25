@@ -1,0 +1,30 @@
+﻿- type: entity
+  parent: MarkerBase
+  id: SpawnPointNukieDemolitionWeapon
+  name: nuclear operative demolition weapon spawner
+  components:
+  - type: Sprite
+    sprite: Markers/jobs.rsi
+    layers:
+    - state: green
+    - sprite: Objects/Weapons/Melee/sledgehammer.rsi
+      state: icon
+  - type: EntityTableSpawner
+    offset: 0.2
+    table:
+      id: Sledgehammer
+
+- type: entity
+  parent: MarkerBase
+  id: MoffNukeOpsMedicalBundleSpawner
+  name: nuclear operative medical bundle spawner
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - sprite: Clothing/Back/Duffels/syndicate.rsi
+      state: icon-med
+  - type: EntityTableSpawner
+    offset: 0.2
+    table:
+      id: ClothingBackpackDuffelSyndicateMedicalBundleFilled
