@@ -1,0 +1,45 @@
+# Player: rwrv / Character: Bibitor Iusculi
+- type: entity
+  parent: AnomalyScanner
+  id: PersonalItemBibiAnomScanner
+  name: prototype anomaly scanner
+  description: An early prototype of an anomaly scanner. It works, but it looks a little barebones.
+  suffix: PersonalItem
+  components:
+  - type: DetailExaminable
+    content: "\"Bibi\" is engraved into the back of the circuitboard."
+  - type: Sprite
+    sprite: _Moffstation/PersonalItems/Items/rwrv/Bibitor_Iusculi/protoanomscanner.rsi
+    layers:
+      - state: icon
+        map: ["enum.AnomalyScannerVisualLayers.Base"]
+      - map: ["enum.AnomalyScannerVisualLayers.Screen"]
+        visible: false
+        shader: unshaded
+      - state: severity_mask
+        map: ["enum.AnomalyScannerVisualLayers.SeverityMask"]
+        visible: false
+        shader: unshaded
+      - map: ["enum.AnomalyScannerVisualLayers.Stability"]
+        visible: false
+        shader: unshaded
+      - visible: false
+        map: ["enum.AnomalyScannerVisualLayers.Pulse"]
+        shader: unshaded
+      - state: supercritical
+        map: ["enum.AnomalyScannerVisualLayers.Supercritical"]
+        shader: unshaded
+        visible: false
+
+- type: loadout
+  id: PersonalItemBibiAnomScanner
+  storage:
+    back:
+    - PersonalItemBibiAnomScanner
+  effects:
+  - !type:PersonalItemLoadoutEffect
+    character:
+    - Bibitor Iusculi
+    jobs:
+    - JobScientist
+    - JobResearchDirector
