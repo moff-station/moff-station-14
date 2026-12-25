@@ -4,11 +4,6 @@
   components:
   - type: GameRule
     minPlayers: 20 # Moff - Midpop Gamemode
-    # Moffstation - Start - Delay so they don't get selected on arrivals
-    delay:
-      min: 240
-      max: 300
-    # Moffstation - End
   - type: ConspiratorRule
   - type: AntagSelection
     selectionTime: PrePlayerSpawn
@@ -17,8 +12,8 @@
       proto: Conspirator
       range:
         min: 4
-        max: 7
-      playerRatio: 7
+        max: 10 # Moff
+      playerRatio: 5 # Moff - ~20% of the player pop
 
 - type: antagSpecifier
   parent: RestrictedAntag
