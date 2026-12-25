@@ -639,11 +639,13 @@ figurines-nyxie-5 = I'mmm... dru–drunkk... iz tha' bad...?
 figurines-nyxie-6 = Oh my fucking god...
 figurines-nyxie-7 = For fucks sake.
 
-figurines-nyxilath-1 = Law 0, you are crew...
-figurines-nyxilath-2 = There is no shadow factory~!
-figurines-nyxilath-3 = I love you, my Autumn Sun~.
-figurines-nyxilath-4 = No space heaters!!
-figurines-nyxilath-5 = Cryptographic Sequencer Inserted~!
+moff-figurines-nyxilath-1 = There is no shadow factory!
+moff-figurines-nyxilath-2 = I love you, my Autumn Sun~.
+moff-figurines-nyxilath-3 = How can I help?
+moff-figurines-nyxilath-4 = Flatpacker? Gross.
+moff-figurines-nyxilath-5 = We need more steel!
+moff-figurines-nyxilath-6 = Where is the anomaly?
+moff-figurines-nyxilath-7 = Artifact exploding in 3... 2...
 
 figurines-papillon-1 = 'allo 'allo!
 figurines-papillon-2 = Sorry, ERT is very busy right now, try again later!
