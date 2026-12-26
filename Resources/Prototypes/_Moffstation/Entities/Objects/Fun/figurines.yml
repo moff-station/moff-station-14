@@ -1082,14 +1082,14 @@
 
 - type: entity
   parent: BaseFigurineMoff
-  id: ToyFigurineNyxilath
-  name: evil roboticist figurine
-  description: A figurine highlighting a smaller blue moth wearing a Roboticist Jumpsuit, hairflower, and welding gas mask, standing proudly.
+  id: MoffToyFigurineNyxilath
+  name: questionable roboticist figurine
+  description: A figurine of a small blue moth wearing a Roboticist Jumpsuit and hairflower, standing proudly.
   components:
   - type: Sprite
     state: nyxilath
   - type: SpeakOnTrigger
-    pack: FigurinesNyxilath
+    pack: MoffFigurinesNyxilath
 
 - type: entity
   parent: BaseFigurineMoff
