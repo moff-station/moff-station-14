@@ -1,0 +1,15 @@
+﻿- type: entity
+  parent: ClothingBackpackDuffelSyndicateMedicalBundle
+  id: MoffClothingBackpackDuffelSyndicateFilledCorpsmanEquipment
+  name: syndicate corpsman equipment duffel bag
+  description: A large duffel bag containing equipment for corpsman operatives.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: ClothingOuterHardsuitSyndieMedic
+        - id: ClothingEyesHudSyndicateAgent
+        - id: SyndiHypo
+        - id: MoffRedspaceBeaker
+          amount: 3

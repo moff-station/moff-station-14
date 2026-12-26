@@ -11618,6 +11618,13 @@ entities:
     - type: Transform
       parent: 104
       pos: -1.5,-16.5
+- proto: MoffNukeOpsMedicalBundleSpawner
+  entities:
+  - uid: 221
+    components:
+    - type: Transform
+      parent: 104
+      pos: 3.5,-3.5
 - proto: Mirror
   entities:
   - uid: 142
