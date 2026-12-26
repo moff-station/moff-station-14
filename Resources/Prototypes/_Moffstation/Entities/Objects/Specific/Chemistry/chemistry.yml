@@ -1,0 +1,12 @@
+﻿- type: entity
+  parent: [SolutionHuge, BluespaceBeaker] # Half of bluespace beakers
+  id: MoffRedspaceBeaker
+  name: redspace beaker
+  description: Reverse engineered bluespace beaker designs, now powered by the unstable energies of redspace.
+  components:
+  - type: Sprite
+    sprite: _Moffstation/Objects/Specific/Chemistry/beaker_redspace.rsi
+    layers:
+    - state: beakerredspace
+  - type: Item
+    sprite: _Moffstation/Objects/Specific/Chemistry/beaker_redspace.rsi

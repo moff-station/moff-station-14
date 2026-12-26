@@ -8,6 +8,8 @@
     containers:
       storagebase: !type:AllSelector
         children:
-        - id: ClothingEyesHudSyndicateAgent
         - id: ClothingOuterHardsuitSyndieMedic
+        - id: ClothingEyesHudSyndicateAgent
         - id: SyndiHypo
+        - id: MoffRedspaceBeaker
+          amount: 3
