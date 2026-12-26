@@ -40,7 +40,7 @@ public sealed class NukeOpsTest : GameTest
     private static readonly ProtoId<NpcFactionPrototype> NanotrasenFaction = "NanoTrasen";
     private static readonly ProtoId<AntagPrototype> Nukeops = "Nukeops";
     private static readonly ProtoId<AntagPrototype> NukeopsCommander = "NukeopsCommander";
-    private static readonly ProtoId<AntagPrototype> NukeopsMedic = "NukeopsMedic";
+    // private static readonly ProtoId<AntagPrototype> NukeopsMedic = "NukeopsMedic"; // Moff - Disable Gorkie corpsman
 
     public override PoolSettings PoolSettings => new()
     {
@@ -78,7 +78,7 @@ public sealed class NukeOpsTest : GameTest
 
         // Opt into the nukies role.
         await Pair.SetAntagPreference(NukeopsCommander, true);
-        await Pair.SetAntagPreference(NukeopsMedic, true, dummies[1].UserId);
+        // await Pair.SetAntagPreference(NukeopsMedic, true, dummies[1].UserId); // Moff - Disable Gorkie corpsman
 
         // Initially, the players have no attached entities
         Assert.That(ServerSession?.AttachedEntity, Is.Null);
@@ -121,8 +121,8 @@ public sealed class NukeOpsTest : GameTest
 
         // And we now have nukie related components
         Assert.That(SEntMan.Count<NukeopsRuleComponent>(), Is.EqualTo(1));
-        Assert.That(SEntMan.Count<NukeopsRoleComponent>(), Is.EqualTo(2));
-        Assert.That(SEntMan.Count<NukeOperativeComponent>(), Is.EqualTo(2));
+        Assert.That(SEntMan.Count<NukeopsRoleComponent>(), Is.EqualTo(1)); // Moff - Disable Gorkie corpsman
+        Assert.That(SEntMan.Count<NukeOperativeComponent>(), Is.EqualTo(1)); // Moff - Disable Gorkie corpsman
         Assert.That(SEntMan.Count<NukeOpsShuttleComponent>(), Is.EqualTo(1));
 
         // The player entity should be the nukie commander
@@ -136,19 +136,22 @@ public sealed class NukeOpsTest : GameTest
         var cmdRoles = roles.Where(x => x.Prototype == NukeopsCommander);
         Assert.That(cmdRoles.Count(), Is.EqualTo(1));
 
-        // The second dummy player should be a medic
-        var dummyMind = _sMindSystem.GetMind(dummyEnts[1])!.Value;
-        Assert.That(dummyEnts[1], Has.Comp<NukeOperativeComponent>(Server));
-        Assert.That(_sRoleSystem.MindIsAntagonist(dummyMind));
-        Assert.That(_sRoleSystem.MindHasRole<NukeopsRoleComponent>(dummyMind));
-        Assert.That(_sFactionSystem.IsMember(dummyEnts[1], SyndicateFaction), Is.True);
-        Assert.That(_sFactionSystem.IsMember(dummyEnts[1], NanotrasenFaction), Is.False);
-        roles = _sRoleSystem.MindGetAllRoleInfo(dummyMind);
-        cmdRoles = roles.Where(x => x.Prototype == NukeopsMedic);
-        Assert.That(cmdRoles.Count(), Is.EqualTo(1));
+        // Moff Start - Disable Gorkie corpsman
+        // // The second dummy player should be a medic - NOT ANYMORE
+        // var dummyMind = _sMindSystem.GetMind(dummyEnts[1])!.Value;
+        // Assert.That(dummyEnts[1], Has.Comp<NukeOperativeComponent>(Server));
+        // Assert.That(_sRoleSystem.MindIsAntagonist(dummyMind));
+        // Assert.That(_sRoleSystem.MindHasRole<NukeopsRoleComponent>(dummyMind));
+        // Assert.That(_sFactionSystem.IsMember(dummyEnts[1], SyndicateFaction), Is.True);
+        // Assert.That(_sFactionSystem.IsMember(dummyEnts[1], NanotrasenFaction), Is.False);
+        // roles = _sRoleSystem.MindGetAllRoleInfo(dummyMind);
+        // cmdRoles = roles.Where(x => x.Prototype == NukeopsMedic);
+        // Assert.That(cmdRoles.Count(), Is.EqualTo(1));
+        // Moff End
 
         // The other two players should have just spawned in as normal.
         CheckDummy(0);
+        CheckDummy(1); // Moff - Disable Gorkie corpsman
         CheckDummy(2);
         void CheckDummy(int i)
         {
@@ -159,7 +162,10 @@ public sealed class NukeOpsTest : GameTest
             Assert.That(_sRoleSystem.MindHasRole<NukeopsRoleComponent>(mindCrew), Is.False);
             Assert.That(_sFactionSystem.IsMember(ent, SyndicateFaction), Is.False);
             Assert.That(_sFactionSystem.IsMember(ent, NanotrasenFaction), Is.True);
-            var nukeroles = new List<ProtoId<AntagPrototype>> { Nukeops, NukeopsMedic, NukeopsCommander };
+            // Moff Start - Disable Gorkie corpsman
+            // var nukeroles = new List<ProtoId<AntagPrototype>> { Nukeops, NukeopsMedic, NukeopsCommander };
+            var nukeroles = new List<ProtoId<AntagPrototype>> { Nukeops, NukeopsCommander };
+            // Moff End
             Assert.That(_sRoleSystem.MindGetAllRoleInfo(mindCrew), Has.None.Matches<RoleInfo>(x => nukeroles.Contains(x.Prototype)));
         }
 
