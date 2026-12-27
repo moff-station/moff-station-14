@@ -1,4 +1,4 @@
-- type: entity # Moffstation - Moths have their own. If changing or changed anything here, check `_Moffstation\Body\species_appearance.yml` too
+- type: entity # Moff - Moths have their own. If changing or changed anything here, check `_Moffstation\Body\species_appearance.yml` too
   abstract: true
   id: BaseSpeciesLayers
   components:
@@ -39,10 +39,10 @@
     - map: [ "shoes" ]
     - map: [ "ears" ]
     - map: [ "eyes" ]
-#    - map: [ "belt" ] # Moffstation - Belts over outerwear
+#    - map: [ "belt" ] # Moff - Belts over outerwear
     - map: [ "id" ]
     - map: [ "outerClothing" ]
-    - map: [ "belt" ] # Moffstation - Belts over outerwear
+    - map: [ "belt" ] # Moff - Belts over outerwear
     - map: [ "back" ]
     - map: [ "neck" ]
     - map: [ "suitstorage" ]
