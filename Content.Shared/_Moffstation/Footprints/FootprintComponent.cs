@@ -24,3 +24,7 @@ public sealed partial class FootprintComponent : Component
 
 [Serializable, NetSerializable]
 public readonly record struct FootprintData(Vector2 Offset, Angle Rotation, Color Color, string State);
+
+/// Raised on a footprint entity when a print is added to it.
+[ByRefEvent]
+public readonly record struct FootprintsChangedEvent;

@@ -257,7 +257,7 @@ public abstract partial class SharedPuddleSystem : EntitySystem
     private void UpdateAppearance(Entity<PuddleComponent?, AppearanceComponent?> ent)
     {
         var (uid, puddle, appearance) = ent;
-        if (!Resolve(ent, ref puddle, ref appearance, false)) // Funky - Uses TryComp behind the scenes now, protecting Footprints which lack it
+        if (!Resolve(ent, ref puddle, ref appearance))
             return;
 
         var volume = FixedPoint2.Zero;

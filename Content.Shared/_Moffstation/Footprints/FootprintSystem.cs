@@ -5,12 +5,15 @@ using Content.Shared._Moffstation.Fluids;
 using Content.Shared.FixedPoint;
 using Content.Shared.Fluids;
 using Content.Shared.Fluids.Components;
+using Content.Shared.Interaction;
 using Content.Shared.Inventory;
+using Content.Shared.Maps;
 using Content.Shared.Popups;
 using Content.Shared.Random.Helpers;
 using Content.Shared.Standing;
 using Content.Shared.Timing.Components;
 using Content.Shared.Timing.Systems;
+using JetBrains.Annotations;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
@@ -25,12 +28,12 @@ public sealed partial class FootprintSystem : EntitySystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private InventorySystem _inventory = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
-    [Dependency] private EntityLookupSystem _lookup = default!;
     [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedPuddleSystem _puddle = default!;
     [Dependency] private SharedSolutionContainerSystem _solutionContainer = default!;
     [Dependency] private StandingStateSystem _standing = default!;
+    [Dependency] private TurfSystem _turf = default!;
     [Dependency] private UseDelaySystem _useDelay = default!;
 
     [Dependency] private EntityQuery<FootprintComponent> _footprintQuery;
@@ -43,14 +46,12 @@ public sealed partial class FootprintSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnEntityMoved(Entity<FootprintOwnerComponent> ent, ref MoveEvent args)
     {
-        // Moves that arrive in server state (other players, thrown bodies) bring their prints with them.
         if (_timing.ApplyingState)
             return;
 
         if (args.Component.GridUid is not { } gridUid || !_gridQuery.TryComp(gridUid, out var grid))
             return;
 
-        // Buckling, lockers and other parent changes aren't steps; measuring restarts on the next one.
         if (args.OldPosition.EntityId != gridUid || args.NewPosition.EntityId != gridUid)
         {
             if (ent.Comp.LastPrintPosition != null)
@@ -148,31 +149,64 @@ public sealed partial class FootprintSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnAbsorbentFloorInteract(Entity<AbsorbentComponent> ent, ref AbsorbentFloorInteractEvent args)
     {
+        if (_turf.TryGetTileRef(args.ClickLocation, out var tile) && GetTileFootprint(tile.Value) is { } print)
+            args.Handled = TryMop(ent, args.User, print);
+    }
+
+    // Cleanbots and other mobs that are their own mop.
+    [SubscribeLocalEvent]
+    private void OnActivateInWorld(Entity<FootprintComponent> ent, ref ActivateInWorldEvent args)
+    {
+        if (!args.Handled && TryComp<AbsorbentComponent>(args.User, out var absorbent))
+            args.Handled = TryMop((args.User, absorbent), args.User, ent);
+    }
+
+    [SubscribeLocalEvent]
+    private void OnAnchorChanged(Entity<FootprintComponent> ent, ref AnchorStateChangedEvent args)
+    {
+        if (!args.Anchored && !args.Detaching)
+            QueueDel(ent);
+    }
+
+    [SubscribeLocalEvent]
+    private void OnTileChanged(ref TileChangedEvent args)
+    {
+        foreach (var change in args.Changes)
+        {
+            if (_turf.IsSpace(change.NewTile) && GetTileFootprint(args.Entity, change.GridIndices) is { } print)
+                QueueDel(print);
+        }
+    }
+
+    /// The footprint entity on a tile, if it has one.
+    [PublicAPI]
+    public Entity<FootprintComponent>? GetTileFootprint(TileRef tile)
+    {
+        if (!_gridQuery.TryComp(tile.GridUid, out var grid))
+            return null;
+
+        return GetTileFootprint((tile.GridUid, grid), tile.GridIndices);
+    }
+
+    private bool TryMop(Entity<AbsorbentComponent> ent, EntityUid user, Entity<FootprintComponent> print)
+    {
         if (TryComp<UseDelayComponent>(ent, out var useDelay) && _useDelay.IsDelayed((ent.Owner, useDelay)))
-            return;
-
-        var prints = _lookup.GetEntitiesInRange<FootprintComponent>(args.ClickLocation, ent.Comp.FootprintCleaningRange);
-        if (prints.Count == 0)
-            return;
-
-        args.Handled = true;
+            return false;
 
         if (ent.Comp.UseAbsorberSolution &&
             (!_solutionContainer.TryGetSolution(ent.Owner, ent.Comp.SolutionName, out _, out var solution) ||
             solution.GetTotalPrototypeQuantity(_puddle.GetAbsorbentReagents(solution)) == FixedPoint2.Zero))
         {
-            _popup.PopupEntity(Loc.GetString("mopping-system-no-water", ("used", ent)), ent, args.User);
-            return;
+            _popup.PopupEntity(Loc.GetString("mopping-system-no-water", ("used", ent)), ent, user);
+            return true;
         }
 
-        foreach (var print in prints.Take(ent.Comp.MaxCleanedFootprints))
-        {
-            QueueDel(print);
-        }
-
-        _audio.PlayPredicted(ent.Comp.PickupSound, args.User, args.User);
+        QueueDel(print);
+        _audio.PlayPredicted(ent.Comp.PickupSound, user, user);
         if (useDelay != null)
             _useDelay.TryResetDelay((ent.Owner, useDelay));
+
+        return true;
     }
 
     private void CreateFootprint(
@@ -201,6 +235,9 @@ public sealed partial class FootprintSystem : EntitySystem
         var color = ent.Comp.PrintColor.WithAlpha(alpha);
         print.Comp.Prints.Add(new FootprintData(coords.Position - tileCenter.Position, rotation, color, state));
         Dirty(print);
+
+        var ev = new FootprintsChangedEvent();
+        RaiseLocalEvent(print, ref ev);
     }
 
     private Entity<FootprintComponent>? GetTileFootprint(Entity<MapGridComponent> grid, Vector2i tile)

@@ -21,6 +21,12 @@ public sealed partial class FootprintVisualsSystem : EntitySystem
         UpdateVisuals(entity);
     }
 
+    [SubscribeLocalEvent]
+    private void OnFootprintsChanged(Entity<FootprintComponent> entity, ref FootprintsChangedEvent args)
+    {
+        UpdateVisuals(entity);
+    }
+
     private void UpdateVisuals(Entity<FootprintComponent> entity)
     {
         if (!TryComp<SpriteComponent>(entity, out var spriteComp))
