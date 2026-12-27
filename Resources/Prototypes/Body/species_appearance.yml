@@ -1,4 +1,4 @@
-- type: entity
+- type: entity # Moffstation - Moths have their own. If changing or changed anything here, check `_Moffstation\Body\species_appearance.yml` too
   abstract: true
   id: BaseSpeciesLayers
   components:
