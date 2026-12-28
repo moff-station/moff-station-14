@@ -8,6 +8,7 @@ using Content.Shared.Maps;
 using Content.Shared.Random.Helpers;
 using Content.Shared.Standing;
 using JetBrains.Annotations;
+using Robust.Shared.GameStates;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Random;
@@ -113,6 +114,7 @@ public sealed partial class FootprintSystem : EntitySystem
             QueueDel(print);
     }
 
+    /// When it somehow gets unanchored we delete
     [SubscribeLocalEvent]
     private void OnAnchorChanged(Entity<FootprintComponent> ent, ref AnchorStateChangedEvent args)
     {
@@ -120,6 +122,7 @@ public sealed partial class FootprintSystem : EntitySystem
             QueueDel(ent);
     }
 
+    /// When a tile gets pried or destroyed or otherwise changed the foobrints go away
     [SubscribeLocalEvent]
     private void OnTileChanged(ref TileChangedEvent args)
     {
@@ -128,6 +131,37 @@ public sealed partial class FootprintSystem : EntitySystem
             if (_turf.IsSpace(change.NewTile) && GetTileFootprint(args.Entity, change.GridIndices) is { } print)
                 QueueDel(print);
         }
+    }
+
+    // We be using deltas and shit
+    [SubscribeLocalEvent]
+    private static void OnGetState(Entity<FootprintComponent> ent, ref ComponentGetState args)
+    {
+        var prints = ent.Comp.Prints;
+        var fromTick = args.FromTick;
+        args.State = fromTick <= ent.Comp.CreationTick
+            ? new FootprintState([.. prints])
+            : new FootprintDeltaState(prints.FindAll(print => print.Tick > fromTick), prints.Count);
+    }
+
+    // We be using deltas and shit 2
+    [SubscribeLocalEvent]
+    private void OnHandleState(Entity<FootprintComponent> ent, ref ComponentHandleState args)
+    {
+        switch (args.Current)
+        {
+            case FootprintState state:
+                ent.Comp.Prints = [.. state.Prints];
+                break;
+            case FootprintDeltaState delta:
+                delta.ApplyTo(ent.Comp.Prints);
+                break;
+            default:
+                return;
+        }
+
+        var ev = new FootprintsChangedEvent();
+        RaiseLocalEvent(ent, ref ev);
     }
 
     /// The footprint entity on a tile, if it has one.
@@ -199,7 +233,8 @@ public sealed partial class FootprintSystem : EntitySystem
 
         var random = SharedRandomExtensions.PredictedRandom(_timing, GetNetEntity(ent));
         var state = isStanding ? ent.Comp.FootState : random.Pick(ent.Comp.DragStates);
-        print.Comp.Prints.Add(new FootprintData(coords.Position - tileCenter.Position, rotation, color, state));
+
+        print.Comp.Prints.Add(new FootprintData(coords.Position - tileCenter.Position, rotation, color, state, _timing.CurTick));
         Dirty(print);
 
         var ev = new FootprintsChangedEvent();

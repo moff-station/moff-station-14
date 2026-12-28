@@ -11,12 +11,6 @@ public sealed partial class FootprintVisualsSystem : EntitySystem
     [Dependency] private EntityQuery<SpriteComponent> _spriteQuery;
 
     [SubscribeLocalEvent]
-    private void OnComponentState(Entity<FootprintComponent> entity, ref AfterAutoHandleStateEvent args)
-    {
-        UpdateVisuals(entity);
-    }
-
-    [SubscribeLocalEvent]
     private void OnFootprintsChanged(Entity<FootprintComponent> entity, ref FootprintsChangedEvent args)
     {
         UpdateVisuals(entity);
