@@ -138,6 +138,26 @@
     - AllowGhostShownByEvent
     - AllowPortalTraversal
     - PreventPortalCollision
+  # Moff - start. Some more info for regular ghosts
+  - type: UserInterface
+    interfaces:
+      enum.RadarConsoleUiKey.Key:
+        type: RadarConsoleBoundUserInterface
+      enum.CrewMonitoringUIKey.Key:
+        type: CrewMonitoringBoundUserInterface
+  - type: IntrinsicUI
+    uis:
+      enum.RadarConsoleUiKey.Key:
+        toggleAction: ActionGhostShowRadar
+      enum.CrewMonitoringUIKey.Key:
+        toggleAction: ActionGhostShowCrewMonitoring
+  - type: RadarConsole
+    followEntity: true
+  - type: CrewMonitoringConsole
+    sensorTypes:
+    - SuitSensor
+    - NTBorgSensor
+  # Moff - end
 
 - type: entity
   parent: BaseMentalAction

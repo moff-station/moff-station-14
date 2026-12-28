@@ -1,0 +1,16 @@
+# Same as aghosts actions but without interactions checking and other own priority
+- type: entity
+  parent: ActionAGhostShowRadar
+  id: ActionGhostShowRadar
+  components:
+  - type: Action
+    priority: 1
+    checkCanInteract: false
+
+- type: entity
+  parent: ActionAGhostShowCrewMonitoring
+  id: ActionGhostShowCrewMonitoring
+  components:
+  - type: Action
+    priority: 2
+    checkCanInteract: false
