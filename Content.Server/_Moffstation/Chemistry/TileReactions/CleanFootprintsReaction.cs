@@ -6,7 +6,6 @@ using Robust.Shared.Map;
 
 namespace Content.Server._Moffstation.Chemistry.TileReactions;
 
-/// Removes the footprints on a tile.
 [DataDefinition]
 public sealed partial class CleanFootprintsReaction : ITileReaction
 {

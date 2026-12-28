@@ -1,6 +1,4 @@
-using System.Linq;
 using System.Numerics;
-using Content.Shared._Moffstation.Fluids;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.FixedPoint;
@@ -14,7 +12,6 @@ using Content.Shared.Weapons.Melee;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Timing;
-using Robust.Shared.Utility;
 
 namespace Content.Shared.Fluids;
 
@@ -56,24 +53,12 @@ public abstract partial class SharedAbsorbentSystem : EntitySystem
     private void OnAfterInteract(Entity<AbsorbentComponent> ent, ref AfterInteractEvent args)
     {
         // Moff start - Mop puddles/footprints by clicking their tile
-        if (args.Target == null && args is { CanReach: true, Handled: false })
+        if (args is { Target: null, CanReach: true, Handled: false } && GetTileMoppable(args.ClickLocation) is { } moppable)
         {
-            var puddles = Puddle.GetTilePuddle(args.ClickLocation).ToList();
-            foreach (var puddle in puddles)
-            {
-                Mop(ent, args.User, puddle.Owner);
-                args.Handled = true;
-                return;
-            }
-
-            var floorEv = new AbsorbentFloorInteractEvent(args.User, args.ClickLocation);
-            RaiseLocalEvent(ent, ref floorEv);
-            if (floorEv.Handled)
-            {
-                args.Handled = true;
-                return;
-            }
-            _interaction.DoContactInteraction(args.User, puddles.FirstOrNull(), ent.Owner, true, args);
+            Mop(ent, args.User, moppable);
+            _interaction.DoContactInteraction(args.User, moppable, ent, true);
+            args.Handled = true;
+            return;
         }
         // Moff end
 
@@ -132,6 +117,7 @@ public abstract partial class SharedAbsorbentSystem : EntitySystem
         // Try to slurp up the puddle.
         // We're then done if our mop doesn't use absorber solutions, since those don't need refilling.
         if (TryPuddleInteract((absorbEnt.Owner, absorbEnt.Comp, useDelay), absorberSoln.Value, user, target)
+            || TryFootprintInteract((absorbEnt.Owner, absorbEnt.Comp, useDelay), absorberSoln.Value, user, target) // Moff - Footprints
             || !absorbEnt.Comp.UseAbsorberSolution)
             return;
 

@@ -7,23 +7,18 @@ namespace Content.Shared._Moffstation.Footprints;
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState, Access(typeof(FootprintSystem))]
 public sealed partial class FootprintOwnerComponent : Component
 {
-    /// How many footprints the feet leave after stepping in a puddle.
     [DataField]
-    public int MaxFootprints = 14;
+    public int MaxFootprints = 8;
 
-    /// How many drag marks a lying body leaves after being dragged through a puddle.
     [DataField]
-    public int MaxBodyprints = 6;
+    public int MaxBodyprints = 4;
 
-    /// Spawned on a tile to hold its prints.
     [DataField]
     public EntProtoId<FootprintComponent> FootprintPrototype = "Footprint";
 
-    /// Sprite state of a footprint, in the footprint entity's RSI.
     [DataField]
     public string FootState = "foot";
 
-    /// Sprite states a dragged body picks from at random.
     [DataField]
     public List<string> DragStates = new()
     {
@@ -39,10 +34,6 @@ public sealed partial class FootprintOwnerComponent : Component
 
     [DataField, AutoNetworkedField]
     public int PrintsLeft;
-
-    /// PrintsLeft when the last puddle was stepped in; prints fade from there.
-    [DataField, AutoNetworkedField]
-    public int PrintsFromPuddle;
 
     /// Grid position of the last print or puddle step; the next print is measured from here.
     [DataField, AutoNetworkedField]
