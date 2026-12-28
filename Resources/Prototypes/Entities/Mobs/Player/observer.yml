@@ -111,7 +111,7 @@
     overlayColor: '#FFFFFF00'
     noiseAmount: 0 # In case default values change
     noiseMultiplier: 0 # In case default values change
-  # Moffstation - event voting
+  # Moff start - event voting
   - type: ESVoter
   - type: UserInterface
     interfaces:
@@ -125,7 +125,7 @@
   # Lets a ghost warp to an enroll event's spawn to preview it (the "Go To" button).
   - type: Warp
     delayBetweenWarps: 0
-  # Moffstation - End
+  # Moff end
 
 # proto for player ghosts specifically
 - type: entity
@@ -138,7 +138,7 @@
     - AllowGhostShownByEvent
     - AllowPortalTraversal
     - PreventPortalCollision
-  # Moff - start. Some more info for regular ghosts
+  # Moff start - Some more info for regular ghosts
   - type: UserInterface
     interfaces:
       enum.RadarConsoleUiKey.Key:
@@ -157,7 +157,7 @@
     sensorTypes:
     - SuitSensor
     - NTBorgSensor
-  # Moff - end
+  # Moff end
 
 - type: entity
   parent: BaseMentalAction
