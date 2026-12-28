@@ -5,7 +5,7 @@
   description: Control the flow of the round alongside other stagehands.
   components:
   - type: Action
-    priority: 1
+    priority: 3 # Moff - 1 was original, for correct order of actions
     checkCanInteract: false
     checkConsciousness: false
   - type: InstantAction

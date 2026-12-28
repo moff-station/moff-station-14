@@ -145,12 +145,17 @@
         type: RadarConsoleBoundUserInterface
       enum.CrewMonitoringUIKey.Key:
         type: CrewMonitoringBoundUserInterface
+      enum.ESVoterUiKey.Key:
+        type: ESVoterBui
+        requireInputValidation: false
   - type: IntrinsicUI
     uis:
       enum.RadarConsoleUiKey.Key:
-        toggleAction: ActionGhostShowRadar
+        toggleAction: MoffActionGhostShowRadar
       enum.CrewMonitoringUIKey.Key:
-        toggleAction: ActionGhostShowCrewMonitoring
+        toggleAction: MoffActionGhostShowCrewMonitoring
+      enum.ESVoterUiKey.Key:
+        toggleAction: ESActionStagehandVote
   - type: RadarConsole
     followEntity: true
   - type: CrewMonitoringConsole
