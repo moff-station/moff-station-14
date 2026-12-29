@@ -24,6 +24,7 @@ public sealed partial class StellarInteractionParticleSystem : EntitySystem
     [Dependency] private TransformSystem _xform = default!; // Moff - Stow delay
 
     [Dependency] private EntityQuery<MoffDisallowInteractionParticlesComponent> _disallowParticlesQuery; // Moff
+    [Dependency] private EntityQuery<InteractionParticleTrackerComponent> _particleTrackerQuery; // Moff
 
     private const string AnimateKey = "particle-animation";
 
@@ -48,7 +49,7 @@ public sealed partial class StellarInteractionParticleSystem : EntitySystem
         // Moff end
 
         // Moffstation - start - Add in cooldown
-        if (TryComp<InteractionParticleTrackerComponent>(performer, out var tracker))
+        if (_particleTrackerQuery.TryComp(performer, out var tracker))
         {
             if (_timing.CurTime < tracker.ExpireTime)
                 return;
@@ -63,11 +64,19 @@ public sealed partial class StellarInteractionParticleSystem : EntitySystem
             return;
 
         // Moff Start - Stow delay
-        var inHand = performerXform.ParentUid != targetXform.ParentUid;
-        if (inHand && ev.Type != StellarInteractionParticleType.InHand)
+        var inHand = ev.Type != StellarInteractionParticleType.Use;
+        var sameParent = performerXform.ParentUid == targetXform.ParentUid;
+        if (!inHand && !sameParent)
             return;
 
-        var performerTargetDelta = inHand ? InHandOffset : targetXform.LocalPosition - performerXform.LocalPosition;
+        var targetDelta = targetXform.LocalPosition - performerXform.LocalPosition;
+        if (ev.Type == StellarInteractionParticleType.InHandAndTarget && sameParent)
+        {
+            var hand = SpawnAtPosition(InteractionParticleId, performerXform.Coordinates);
+            _animation.Play(hand, GetAnimation(targetDelta, Comp<SpriteComponent>(hand).Color), AnimateKey);
+        }
+
+        var performerTargetDelta = inHand ? InHandOffset : targetDelta;
         // Moff end
         var particle = SpawnAtPosition(InteractionParticleId, performerXform.Coordinates);
 

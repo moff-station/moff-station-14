@@ -161,7 +161,16 @@ public sealed partial class StowDelaySystem : EntitySystem
             delay += GetStorageDelay(t.Storage, itemComp, remove: false);
 
         var ev = new UnstowStorageDoAfterEvent(GetNetEntity(transfer?.Storage), transfer?.Location);
-        return TryStartDoAfter(user, delay, ev, storage, storage, item, breakOnMove: false, interactionParticles: true);
+        return TryStartDoAfter(
+            user,
+            delay,
+            ev,
+            storage,
+            storage,
+            item,
+            breakOnMove: false,
+            interactionParticles: true,
+            particleType: StellarInteractionParticleType.InHandAndTarget);
     }
 
     public bool TryStartStorageTransferAllDelay(Entity<StorageComponent?> source, EntityUid target, EntityUid user)
@@ -234,11 +243,25 @@ public sealed partial class StowDelaySystem : EntitySystem
 
     private TimeSpan GetStorageDelay(EntityUid storage, ItemComponent item, bool remove)
     {
-        var delay = _item.GetSizePrototype(item.Size).StowDelay;
-        if (_multiplierQuery.TryComp(storage, out var multiplier))
-            delay *= (remove ? multiplier.RemoveMultiplier : multiplier.InsertMultiplier) ?? multiplier.Multiplier;
+        // Nested storage is as slow as the slowest storage around it
+        var multiplier = GetStorageMultiplier(storage, remove);
+        foreach (var container in _container.GetContainingContainers(storage))
+        {
+            if (container.ID != StorageComponent.ContainerId)
+                break;
 
-        return delay;
+            multiplier = MathF.Max(multiplier, GetStorageMultiplier(container.Owner, remove));
+        }
+
+        return _item.GetSizePrototype(item.Size).StowDelay * multiplier;
+    }
+
+    private float GetStorageMultiplier(EntityUid storage, bool remove)
+    {
+        if (!_multiplierQuery.TryComp(storage, out var multiplier))
+            return 1f;
+
+        return (remove ? multiplier.RemoveMultiplier : multiplier.InsertMultiplier) ?? multiplier.Multiplier;
     }
 
     private TimeSpan GetSlotDelay(Entity<ItemComponent> item, SlotDefinition slot, bool unequip)
@@ -267,7 +290,8 @@ public sealed partial class StowDelaySystem : EntitySystem
         EntityUid target,
         EntityUid item,
         bool breakOnMove,
-        bool interactionParticles = false)
+        bool interactionParticles = false,
+        StellarInteractionParticleType particleType = StellarInteractionParticleType.InHand)
     {
         if (delay <= TimeSpan.Zero)
             return false;
@@ -278,7 +302,7 @@ public sealed partial class StowDelaySystem : EntitySystem
         if (delay <= InstantThreshold)
         {
             if (interactionParticles)
-                _interaction.DoContactInteraction(user, eventTarget, item, true, interactionParticles: !stealthEv.Stealth, interactionParticleType: StellarInteractionParticleType.InHand);
+                _interaction.DoContactInteraction(user, eventTarget, item, true, interactionParticles: !stealthEv.Stealth, interactionParticleType: particleType);
 
             return false;
         }
@@ -293,7 +317,7 @@ public sealed partial class StowDelaySystem : EntitySystem
         });
 
         if (started && interactionParticles)
-            _interaction.DoContactInteraction(user, eventTarget, item, true, interactionParticles: !stealthEv.Stealth, interactionParticleType: StellarInteractionParticleType.InHand);
+            _interaction.DoContactInteraction(user, eventTarget, item, true, interactionParticles: !stealthEv.Stealth, interactionParticleType: particleType);
 
         return true;
     }
