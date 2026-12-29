@@ -257,7 +257,7 @@
 
 - type: reagent
   parent: BaseAlcoholChilled
-  id: AvalonVice
+  id: MoffAvalonVice
   name: reagent-name-avalon-vice
   desc: reagent-desc-avalon-vice
   physicalDesc: reagent-physical-desc-antitropical
@@ -283,7 +283,40 @@
           types:
             Caustic: .15
       - !type:SatiateThirst
-        factor: 5
+        factor: 3
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [ Avali ]
+
+- type: reagent
+  parent: BaseAlcohol
+  id: MoffNexusPunch
+  name: reagent-name-nexus-punch
+  desc: reagent-desc-nexus-punch
+  physicalDesc: reagent-physical-desc-glowing
+  flavor: nexuspunch
+  color: "#ba0032"
+  metamorphicSprite:
+    sprite: _Moffstation/Objects/Consumable/Drinks/nexuspunch.rsi
+    state: icon_empty
+  metamorphicMaxFillLevels: 3
+  metamorphicFillBaseName: fill-
+  metamorphicChangeColor: false
+  metabolisms:
+    Digestion:
+      metabolites:
+        Ethanol: 0.5
+      effects:
+      - !type:HealthChange
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [ Avali ]
+          inverted: true
+        damage:
+          types:
+            Caustic: .35
+      - !type:SatiateThirst
+        factor: 3
         conditions:
         - !type:MetabolizerTypeCondition
           type: [ Avali ]

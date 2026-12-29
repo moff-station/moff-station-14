@@ -353,17 +353,11 @@
     # Moffstation start - Allow avali to drink ammonia
     Digestion:
       metabolites:
-        Ethanol: 0.4
+        Ethanol: 0.6
       effects:
       - !type:Satiate
         satiationType: Thirst
         factor: 2
-        conditions:
-        - !type:MetabolizerTypeCondition
-          type: [ Avali ]
-      - !type:AdjustReagent
-        reagent: Ethanol
-        amount: 0.2
         conditions:
         - !type:MetabolizerTypeCondition
           type: [ Avali ]
@@ -379,4 +373,4 @@
         # Moffstation end
         damage:
           types:
-            Caustic: 1
+            Caustic: 1.5 # Moffstation - Diethylamine is half ethanol, drinking it would be even worse than ammonia

@@ -189,7 +189,7 @@
 
 - type: reagent
   parent: BaseChilled
-  id: LunarSnowfall
+  id: MoffLunarSnowfall
   name: reagent-name-lunar-snowfall
   desc: reagent-desc-lunar-snowfall
   physicalDesc: reagent-physical-desc-frigid
@@ -205,7 +205,7 @@
     Digestion:
       effects:
       - !type:SatiateThirst
-        factor: 5
+        factor: 4
         conditions:
         - !type:MetabolizerTypeCondition
           type: [ Avali ]
