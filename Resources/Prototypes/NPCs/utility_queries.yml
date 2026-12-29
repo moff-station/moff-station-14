@@ -197,6 +197,11 @@
       components:
         - type: Puddle
     - !type:PuddleFilter
+    # Moff Start - Footprints
+    - !type:ComponentQuery
+      components:
+        - type: Footprint
+    # Moff end
   considerations:
     - !type:TargetDistanceCon
       curve: !type:PresetCurve
