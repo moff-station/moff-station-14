@@ -139,7 +139,7 @@ public sealed partial class FootprintSystem : EntitySystem
     {
         var prints = ent.Comp.Prints;
         var fromTick = args.FromTick;
-        args.State = fromTick <= ent.Comp.CreationTick
+        args.State = fromTick <= ent.Comp.CreationTick || prints.TrueForAll(print => print.Tick > fromTick)
             ? new FootprintState([.. prints])
             : new FootprintDeltaState(prints.FindAll(print => print.Tick > fromTick), prints.Count);
     }
