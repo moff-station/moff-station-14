@@ -1,11 +1,11 @@
 meta:
   format: 7
   category: Grid
-  engineVersion: 290.0.0
+  engineVersion: 297.0.1
   forkId: ""
   forkVersion: ""
-  time: 10/29/2026 09:43:49
-  entityCount: 233
+  time: 12/18/2026 05:19:23
+  entityCount: 245
 maps: []
 grids:
 - 173
@@ -208,6 +208,18 @@ entities:
       parent: 173
       rot: 1.5707963267948966 rad
       pos: 0.5,1.5
+  - uid: 234
+    components:
+    - type: Transform
+      parent: 173
+      rot: -1.5707963267948966 rad
+      pos: -7.5,2.5
+  - uid: 235
+    components:
+    - type: Transform
+      parent: 173
+      rot: -1.5707963267948966 rad
+      pos: -7.5,0.5
 - proto: BlastDoor
   entities:
   - uid: 11
@@ -475,6 +487,16 @@ entities:
     - type: Transform
       parent: 173
       pos: -4.5,8.5
+  - uid: 236
+    components:
+    - type: Transform
+      parent: 173
+      pos: -5.5,7.5
+  - uid: 237
+    components:
+    - type: Transform
+      parent: 173
+      pos: -5.5,8.5
 - proto: CableHV
   entities:
   - uid: 34
@@ -1106,8 +1128,8 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         11:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
   - uid: 226
     components:
     - type: Transform
@@ -1117,8 +1139,8 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         13:
-        - - Pressed
-          - Toggle
+        - source: Pressed
+          sink: Toggle
 - proto: LockerWallEvacRepairFilled
   entities:
   - uid: 95
@@ -1126,6 +1148,20 @@ entities:
     - type: Transform
       parent: 173
       pos: -2.5,-1.5
+- proto: LootSpawnerCableCoil
+  entities:
+  - uid: 244
+    components:
+    - type: Transform
+      parent: 173
+      pos: -4.5,-2.5
+- proto: LootSpawnerIndustrialFluff
+  entities:
+  - uid: 245
+    components:
+    - type: Transform
+      parent: 173
+      pos: -2.5,-2.5
 - proto: PlasticFlapsAirtightClear
   entities:
   - uid: 98
@@ -1219,6 +1255,13 @@ entities:
       parent: 173
       rot: 3.141592653589793 rad
       pos: -4.5,3.5
+- proto: RandomMothroachSpawner
+  entities:
+  - uid: 238
+    components:
+    - type: Transform
+      parent: 173
+      pos: -5.5,7.5
 - proto: RandomPosterAny
   entities:
   - uid: 33
@@ -1227,6 +1270,35 @@ entities:
       parent: 173
       rot: 3.141592653589793 rad
       pos: -4.5,-1.5
+- proto: RandomSpawner
+  entities:
+  - uid: 240
+    components:
+    - type: Transform
+      parent: 173
+      pos: -0.5,4.5
+  - uid: 241
+    components:
+    - type: Transform
+      parent: 173
+      pos: -3.5,-2.5
+  - uid: 242
+    components:
+    - type: Transform
+      parent: 173
+      pos: -0.5,0.5
+  - uid: 243
+    components:
+    - type: Transform
+      parent: 173
+      pos: -6.5,1.5
+- proto: RandomSpawner100
+  entities:
+  - uid: 239
+    components:
+    - type: Transform
+      parent: 173
+      pos: -5.5,3.5
 - proto: ShuttleWindow
   entities:
   - uid: 86
@@ -1383,19 +1455,19 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         46:
-        - - Left
-          - Forward
-        - - Right
-          - Reverse
-        - - Middle
-          - Off
+        - source: Left
+          sink: Forward
+        - source: Right
+          sink: Reverse
+        - source: Middle
+          sink: Off
         167:
-        - - Left
-          - Forward
-        - - Right
-          - Reverse
-        - - Middle
-          - Off
+        - source: Left
+          sink: Forward
+        - source: Right
+          sink: Reverse
+        - source: Middle
+          sink: Off
   - uid: 36
     components:
     - type: Transform
@@ -1404,19 +1476,19 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         38:
-        - - Left
-          - Forward
-        - - Right
-          - Reverse
-        - - Middle
-          - Off
+        - source: Left
+          sink: Forward
+        - source: Right
+          sink: Reverse
+        - source: Middle
+          sink: Off
         39:
-        - - Left
-          - Forward
-        - - Right
-          - Reverse
-        - - Middle
-          - Off
+        - source: Left
+          sink: Forward
+        - source: Right
+          sink: Reverse
+        - source: Middle
+          sink: Off
 - proto: WallShuttle
   entities:
   - uid: 3

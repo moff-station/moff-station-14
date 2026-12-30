@@ -72,7 +72,7 @@ objective-issuer-civilians = [color=Green]Civilians[/color]
 roles-antag-stowaway-name = Stowaway
 roles-antag-stowaway-desc = You've snuck onto the station after a previous shift evacuated... You wake up here after a long nap.
 roles-antag-stowaway-greeting = You've snuck onto the station after a previous shift evacuated... You wake up here after a long nap.
-roles-antag-stowaway-objective = You've snuck onto the station after a previous shift evacuated. Warning: Spawning in a safe location is not guaranteed.
+roles-antag-stowaway-objective = You've snuck onto the station after a previous shift evacuated. Stick to the shadows and hide away from those who may seek your capture.
 
 
 # Wizard Duel

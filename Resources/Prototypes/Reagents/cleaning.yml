@@ -31,6 +31,10 @@
     cleanCost: 0.01
   - !type:CleanDecalsReaction
     cleanCost: 0.01
+  # Moff Start - Footprints
+  - !type:CleanFootprintsReaction
+    cleanCost: 0.01
+  # Moff end
 
 - type: reagent
   id: SpaceCleaner
@@ -47,6 +51,10 @@
       cleanCost: 0.1
     - !type:CleanDecalsReaction
       cleanCost: 0.1
+    # Moff Start - Footprints
+    - !type:CleanFootprintsReaction
+      cleanCost: 0.1
+    # Moff end
   # Moffstation start - Allow avali to drink ammonia
   metabolisms:
     Digestion:
