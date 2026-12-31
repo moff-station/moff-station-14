@@ -30,7 +30,7 @@
   id: *id
   storage:
     back:
-    - PersonalItemTribulationOminousBell
+    - *id
   effects:
   - !type:PersonalItemLoadoutEffect
     character:
