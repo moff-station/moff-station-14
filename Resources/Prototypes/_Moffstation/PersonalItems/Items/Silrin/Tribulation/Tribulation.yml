@@ -1,7 +1,7 @@
 # Player Silrin - Character: Tribulation
 - type: entity
   parent: BaseItem
-  id: PersonalItemTribulationOminousBell
+  id: &id PersonalItemTribulationOminousBell
   name: ominous bell
   description: "A well-worn bell with a strange symbol in the centre."
   suffix: PersonalItem
