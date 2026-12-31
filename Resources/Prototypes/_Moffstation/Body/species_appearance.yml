@@ -1,4 +1,3 @@
-# Added as temporary fix of moth wings layering
 - type: entity
   abstract: true
   id: LayersMoth
@@ -40,11 +39,10 @@
     - map: [ "shoes" ]
     - map: [ "ears" ]
     - map: [ "eyes" ]
-#    - map: [ "belt" ] # Moff - Belts over outerwear
     - map: [ "id" ]
     - map: [ "outerClothing" ]
-    - map: [ "belt" ] # Moff - Belts over outerwear
-    - map: [ "enum.HumanoidVisualLayers.Tail" ] # Moff - Was moved for fix
+    - map: [ "belt" ]
+    - map: [ "enum.HumanoidVisualLayers.Tail" ]
     - map: [ "back" ]
     - map: [ "neck" ]
     - map: [ "suitstorage" ]
@@ -55,7 +53,6 @@
     - map: [ "enum.HumanoidVisualLayers.Hair" ]
     - map: [ "enum.HumanoidVisualLayers.HeadSide" ]
     - map: [ "enum.HumanoidVisualLayers.HeadTop" ]
-#    - map: [ "enum.HumanoidVisualLayers.Tail" ] # Moff - Was moved for fix
     - map: [ "enum.HumanoidVisualLayers.TailOverlay" ]
 
     # Stuff that goes in front of stuff that goes in front of equipment
