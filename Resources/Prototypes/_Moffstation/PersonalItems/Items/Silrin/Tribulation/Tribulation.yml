@@ -27,7 +27,7 @@
     delay: 7.0 #high delay to prevent sound stacking as the audio files can be long
 
 - type: loadout
-  id: PersonalItemTribulationOminousBell
+  id: *id
   storage:
     back:
     - PersonalItemTribulationOminousBell
