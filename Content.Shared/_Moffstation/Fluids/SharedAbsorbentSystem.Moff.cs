@@ -2,6 +2,7 @@ using System.Numerics;
 using Content.Shared._Moffstation.Footprints;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.FixedPoint;
+using Content.Shared.Interaction;
 using Content.Shared.Maps;
 using Content.Shared.Timing.Components;
 using Robust.Shared.Map;
@@ -14,8 +15,32 @@ public abstract partial class SharedAbsorbentSystem
 {
     [Dependency] private FootprintSystem _footprint = default!;
     [Dependency] private TurfSystem _turf = default!;
+    [Dependency] private SharedInteractionSystem _interaction = default!;
 
     [Dependency] private EntityQuery<FootprintComponent> _footprintQuery;
+    [Dependency] private EntityQuery<RefillableSolutionComponent> _refillableQuery;
+
+    private void OnAfterInteract(Entity<AbsorbentComponent> ent, ref AfterInteractEvent args)
+    {
+        if (!args.CanReach || args.Handled)
+            return;
+
+        // CanReach only covers the clicked entity, not the floor behind it
+        var canMopFloor = args.Target is not { } clicked ||
+            Transform(clicked).Anchored &&
+            !_refillableQuery.HasComp(clicked) &&
+            _interaction.InRangeUnobstructed(args.User, args.ClickLocation);
+
+        var floorMess = canMopFloor ? GetTileMoppable(args.ClickLocation) : null;
+        if ((floorMess ?? args.Target) is not { } target)
+            return;
+
+        Mop(ent, args.User, target);
+        if (args.Target == null)
+            _interaction.DoContactInteraction(args.User, target, ent, true);
+
+        args.Handled = true;
+    }
 
     /// The puddle on a tile, or its footprints if it has no puddle.
     private EntityUid? GetTileMoppable(EntityCoordinates coords)
