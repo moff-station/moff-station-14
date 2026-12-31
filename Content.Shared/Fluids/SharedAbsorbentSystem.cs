@@ -1,6 +1,4 @@
-using System.Linq;
 using System.Numerics;
-using Content.Shared._Funkystation.Footprints;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.FixedPoint;
@@ -14,7 +12,6 @@ using Content.Shared.Weapons.Melee;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Timing;
-using Robust.Shared.Utility;
 
 namespace Content.Shared.Fluids;
 
@@ -33,7 +30,6 @@ public abstract partial class SharedAbsorbentSystem : EntitySystem
     [Dependency] private SharedMapSystem _mapSystem = default!;
     [Dependency] private SharedItemSystem _item = default!;
     [Dependency] private IGameTiming _timing = default!;
-    [Dependency] private SharedInteractionSystem _interaction = default!; // Moff - Mop puddles by clicking their tile
 
     public override void Initialize()
     {
@@ -53,28 +49,16 @@ public abstract partial class SharedAbsorbentSystem : EntitySystem
         args.Handled = true;
     }
 
-    private void OnAfterInteract(Entity<AbsorbentComponent> ent, ref AfterInteractEvent args)
-    {
-        // Moff start - Mop puddles/footprints by clicking their tile
-        if (args.Target == null && args is { CanReach: true, Handled: false })
-        {
-            var puddles = Puddle.GetTilePuddle(args.ClickLocation).ToList();
-            foreach (var puddle in puddles)
-            {
-                Mop(ent, args.User, puddle.Owner);
-                args.Handled = true;
-                return;
-            }
-            _interaction.DoContactInteraction(args.User, puddles.FirstOrNull(), ent.Owner, true, args);
-        }
-        // Moff end
-
-        if (!args.CanReach || args.Handled || args.Target is not { } target)
-            return;
-
-        Mop(ent, args.User, target);
-        args.Handled = true;
-    }
+    // Moff start - Namespaced
+    // private void OnAfterInteract(Entity<AbsorbentComponent> ent, ref AfterInteractEvent args)
+    // {
+    //     if (!args.CanReach || args.Handled || args.Target is not { } target)
+    //         return;
+    //
+    //     Mop(ent, args.User, target);
+    //     args.Handled = true;
+    // }
+    // Moff end
 
     private void OnAbsorbentSolutionChange(Entity<AbsorbentComponent> ent, ref SolutionChangedEvent args)
     {
@@ -124,6 +108,7 @@ public abstract partial class SharedAbsorbentSystem : EntitySystem
         // Try to slurp up the puddle.
         // We're then done if our mop doesn't use absorber solutions, since those don't need refilling.
         if (TryPuddleInteract((absorbEnt.Owner, absorbEnt.Comp, useDelay), absorberSoln.Value, user, target)
+            || TryFootprintInteract((absorbEnt.Owner, absorbEnt.Comp, useDelay), absorberSoln.Value, user, target) // Moff - Footprints
             || !absorbEnt.Comp.UseAbsorberSolution)
             return;
 
@@ -381,18 +366,6 @@ public abstract partial class SharedAbsorbentSystem : EntitySystem
         localPos = userXform.LocalRotation.RotateVec(localPos);
 
         _melee.DoLunge(user, absorbEnt, Angle.Zero, localPos, null);
-
-        // Funky start - Footprints
-        var ev = new FootprintCleanEvent();
-        RaiseLocalEvent(target, ref ev);
-        // Funky end
-
-        // Moff start - Footprint cleaning sounds
-        if (ev.Handled)
-        {
-            _audio.PlayPredicted(absorber.PickupSound, user, user);
-        }
-        // Moff end
 
         return true;
     }
