@@ -59,7 +59,7 @@
     # Moff end
 
 - type: entity
-  parent: [LayersMoth, BaseSpeciesAppearance] # Moff - Added `LayersMoth` as temporary fix of moth wings layering
+  parent: MoffSpeciesAppearance # Moff - temporary fix of moth wings layering
   id: AppearanceMoth
   categories: [ HideSpawnMenu ]
   name: moth appearance
