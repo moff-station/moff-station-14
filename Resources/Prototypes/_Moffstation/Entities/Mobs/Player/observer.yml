@@ -1,0 +1,38 @@
+# Same as aghosts actions but without interactions checking and other own priority
+- type: entity
+  parent: BaseAGhostAction
+  id: MoffActionGhostShowRadar
+  name: Mass Scanner Interface
+  description: View a Mass Scanner Interface.
+  components:
+  - type: Action
+    keywords: [ "console", "interface" ]
+    priority: 1
+    checkCanInteract: false
+  - type: Sprite
+    sprite: Interface/Actions/actions_ai.rsi
+    layers:
+    - state: mass_scanner
+      map: ["enum.ActionVisuals.Icon"]
+    - state: comms_console
+      map: ["enum.ActionVisuals.IconToggled"]
+      visible: false
+  - type: InstantAction
+    event: !type:ToggleIntrinsicUIEvent { key: enum.RadarConsoleUiKey.Key }
+
+- type: entity
+  parent: BaseAGhostAction
+  id: MoffActionGhostShowCrewMonitoring
+  name: Crew Monitoring Interface
+  description: View a Crew Monitoring Interface.
+  components:
+  - type: Action
+    keywords: [ "console", "interface" ]
+    priority: 2
+    checkCanInteract: false
+  - type: Sprite
+    sprite: Interface/Actions/actions_ai.rsi
+    layers:
+    - state: crew_monitor
+  - type: InstantAction
+    event: !type:ToggleIntrinsicUIEvent { key: enum.CrewMonitoringUIKey.Key }
