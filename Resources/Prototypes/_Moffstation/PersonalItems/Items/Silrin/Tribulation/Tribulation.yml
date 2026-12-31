@@ -1,0 +1,37 @@
+# Player Silrin - Character: Tribulation
+- type: entity
+  parent: BaseItem
+  id: &id PersonalItemTribulationOminousBell
+  name: ominous bell
+  description: "A well-worn bell with a strange symbol in the centre."
+  suffix: PersonalItem
+  #Intentionally no sound on land component to prevent sound stacking 
+  components:
+  - type: Sprite  
+    sprite: _Moffstation/PersonalItems/Items/Silrin/Tribulation/ominousbell.rsi
+    state: icon
+  - type: Item
+    sprite: _Moffstation/PersonalItems/Items/Silrin/Tribulation/ominousbell.rsi
+  - type: EmitSoundOnUse 
+    sound: &toll
+      path: "/Audio/_Moffstation/PersonalItems/Items/Silrin/Tribulation/toll1.ogg"
+  - type: EmitSoundOnActivate
+    sound: *toll
+  - type: MeleeWeapon
+    wideAnimationRotation: 0
+    soundHit: *toll
+    damage:
+      types:
+        Blunt: 0
+  - type: UseDelay
+    delay: 7.0 #high delay to prevent sound stacking as the audio files can be long
+
+- type: loadout
+  id: *id
+  storage:
+    back:
+    - *id
+  effects:
+  - !type:PersonalItemLoadoutEffect
+    character:
+    - Tribulation
