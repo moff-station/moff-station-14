@@ -233,6 +233,11 @@
     - WirelessCameraHandheld # MOFFSTATION CHANGE - Adds wireless handheld camera
     - LawProgrammer # Moffstation - Cyborg Programming
   - type: EmagLatheRecipes
+    # Moff start - remove shuttle weapons
+    emagStaticPacks:
+    - MoffSecurityExplosivesStatic
+    - MoffSyndicateExplosivesStatic
+    # Moff end
     emagDynamicPacks:
     - SecurityAmmo
     - SecurityExplosives
@@ -416,6 +421,7 @@
     - SecurityAmmoStatic
     - SecurityWeaponsStatic
     - SecurityModularHudModulesStatic # Moffstation - Modular Eyewear
+    - MoffSecurityExplosivesStatic # Moff - Remove shuttle weapons
     dynamicPacks:
     - SalvageSecurityBoards
     - SalvageSecurityWeapons
@@ -428,6 +434,7 @@
   - type: EmagLatheRecipes
     emagStaticPacks:
     - SyndicateAmmoStatic
+    - MoffSyndicateExplosivesStatic # Moff
   - type: MaterialStorage
     whitelist: *StandardMaterialWhitelist
   - type: OreSiloClient

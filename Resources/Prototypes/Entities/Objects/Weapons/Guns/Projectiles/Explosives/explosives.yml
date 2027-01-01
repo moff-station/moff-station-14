@@ -94,6 +94,11 @@
   - type: SpawnOnTrigger
     proto: GrenadeFlashEffect
   - type: DeleteOnTrigger
+  # Moff Start - Add flash sfx
+  - type: EmitSoundOnTrigger
+    sound: /Audio/Effects/flash_bang.ogg
+    positional: true
+  # Moff End
 
 - type: entity
   parent: BaseBulletTrigger

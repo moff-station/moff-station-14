@@ -186,3 +186,22 @@
   - type: Construction
     graph: RebarCrossbow
     node: rebarCrossbow
+
+- type: entity
+  parent: [ BaseSecurityContraband, WeaponLauncherChinaLake ]
+  id: MoffWeaponLauncherSecurityLauncher
+  name: NanoTrasen crowd dispersal tool
+  description: PLOOP, NanoTrasen edition!
+  components:
+  - type: Sprite
+    sprite: _Moffstation/Objects/Weapons/Guns/Launchers/nt-grenade-launcher.rsi
+  - type: Item
+    size: Huge
+    shape:
+    - 0,0,5,3
+  - type: Clothing
+    sprite: _Moffstation/Objects/Weapons/Guns/Launchers/nt-grenade-launcher.rsi
+  - type: AmmoCounter
+  - type: BallisticAmmoProvider
+    capacity: 1
+    proto: MoffGrenadeTearGas
