@@ -1,13 +1,11 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
-using Content.Server._Harmony.BloodBrothers.EntitySystems;
-using Content.Server._Harmony.GameTicking.Rules.Components;
-using Content.Server._Harmony.Roles;
+using Content.Server._Moffstation.BloodBound.EntitySystems;
+using Content.Server._Moffstation.GameTicking.Rules.Components;
+using Content.Server._Moffstation.Roles;
 using Content.Server._Moffstation.Station;
 using Content.Shared._Moffstation.Extensions;
 using Content.Server.Administration.Logs;
-using Content.Server.Antag;
-using Content.Server.GameTicking.Rules;
 using Content.Server.Mind;
 using Content.Server.Objectives;
 using Content.Server.Objectives.Components;
@@ -16,7 +14,7 @@ using Content.Server.Popups;
 using Content.Server.Preferences.Managers;
 using Content.Server.Roles;
 using Content.Server.Stunnable;
-using Content.Shared._Harmony.BloodBrothers.Components;
+using Content.Shared._Moffstation.BloodBound.Components;
 using Content.Shared.Antag;
 using Content.Shared.Database;
 using Content.Shared.GameTicking.Components;
@@ -30,16 +28,15 @@ using Content.Shared.NPC.Systems;
 using Content.Shared.Popups;
 using Content.Shared.Roles;
 using Content.Shared.Roles.Components;
-using Content.Shared.Codewords;
 using Content.Shared.Zombies;
 using Robust.Server.Player;
 using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 
-namespace Content.Server._Harmony.GameTicking.Rules;
+namespace Content.Server._Moffstation.GameTicking.Rules;
 
-public sealed partial class BloodBrotherRuleSystem : GameRuleSystem<BloodBrotherRuleComponent>
+public sealed partial class BloodBoundRuleSystem : GameRuleSystem<BloodBoundRuleComponent>
 {
     [Dependency] private IAdminLogManager _adminLogManager = default!;
     [Dependency] private IEntityManager _entityManager = default!;
@@ -55,29 +52,29 @@ public sealed partial class BloodBrotherRuleSystem : GameRuleSystem<BloodBrother
     [Dependency] private RoleSystem _roleSystem = default!;
     [Dependency] private StunSystem _stunSystem = default!;
     [Dependency] private TargetObjectiveSystem _targetObjectiveSystem = default!;
-    [Dependency] private ServerBloodBrotherSystem _bloodBrother = default!;
+    [Dependency] private ServerBloodBoundSystem _bloodBound = default!;
     [Dependency] private MoffProfileSpawnedSystem _moffProfileSpawned = default!;
 
-    [Dependency] private EntityQuery<BloodBrotherComponent> _bloodBrotherQuery;
+    [Dependency] private EntityQuery<BloodBoundComponent> _bloodBoundQuery;
     [Dependency] private EntityQuery<TargetObjectiveComponent> _targetObjectiveQuery;
     [Dependency] private EntityQuery<ZombieComponent> _zombieQuery;
 
     private static readonly ProtoId<RoleTypePrototype>[] ImmuneRoleTypes =
         {"SoloAntagonist", "TeamAntagonist"}; // Traitors and Nukies and other team antags
 
-    private static readonly ProtoId<AntagPrototype> RequiredAntagPreference = "BloodBrotherConvertible";
+    private static readonly ProtoId<AntagPrototype> RequiredAntagPreference = "BloodBoundConvertible";
 
-    private static readonly LocId FailedNoMind = "blood-brother-convert-failed-no-mind";
-    private static readonly LocId FailedAlreadyBrother = "blood-brother-convert-failed-already-brother";
-    private static readonly LocId FailedHasBrother = "blood-brother-convert-failed-has-brother";
-    private static readonly LocId FailedTarget = "blood-brother-convert-failed-target";
-    private static readonly LocId FailedZombie = "blood-brother-convert-failed-zombie";
-    private static readonly LocId FailedShielded = "blood-brother-convert-failed-shielded";
-    private static readonly LocId FailedDead = "blood-brother-convert-failed-dead";
-    private static readonly LocId FailedPreference = "blood-brother-convert-failed-preference";
+    private static readonly LocId FailedNoMind = "moff-blood-bound-convert-failed-no-mind";
+    private static readonly LocId FailedAlreadyBound = "moff-blood-bound-convert-failed-already-bound";
+    private static readonly LocId FailedHasBound = "moff-blood-bound-convert-failed-has-bound";
+    private static readonly LocId FailedTarget = "moff-blood-bound-convert-failed-target";
+    private static readonly LocId FailedZombie = "moff-blood-bound-convert-failed-zombie";
+    private static readonly LocId FailedShielded = "moff-blood-bound-convert-failed-shielded";
+    private static readonly LocId FailedDead = "moff-blood-bound-convert-failed-dead";
+    private static readonly LocId FailedPreference = "moff-blood-bound-convert-failed-preference";
 
     protected override void ActiveTick(EntityUid uid,
-        BloodBrotherRuleComponent component,
+        BloodBoundRuleComponent component,
         GameRuleComponent gameRule,
         float frameTime)
     {
@@ -88,10 +85,10 @@ public sealed partial class BloodBrotherRuleSystem : GameRuleSystem<BloodBrother
 
         component.NextConvertibleUpdate = Timing.CurTime + component.ConvertibleUpdateInterval;
 
-        // Check if any blood brothers can even convert in the first place.
+        // Check if any blood bounds can even convert in the first place.
         // If they can't then don't bother running the expensive ass check on everyone in the round
         var anyCanConvert = false;
-        foreach (var initial in EntityQueryEnumerator<InitialBloodBrotherComponent>())
+        foreach (var initial in EntityQueryEnumerator<InitialBloodBoundComponent>())
         {
             if (!CanConvert(initial.AsNullable(), out _))
                 continue;
@@ -102,57 +99,57 @@ public sealed partial class BloodBrotherRuleSystem : GameRuleSystem<BloodBrother
 
         if (!anyCanConvert)
         {
-            _bloodBrother.ClearConvertible();
+            _bloodBound.ClearConvertible();
             return;
         }
 
         // This checks over every player in the round to see if they can be converted.
         foreach (var target in EntityQueryEnumerator<HumanoidProfileComponent>())
         {
-            _bloodBrother.SetConvertible(target, CanBeConverted(target, out _));
+            _bloodBound.SetConvertible(target, CanBeConverted(target, out _));
         }
     }
 
-    protected override void Ended(Entity<BloodBrotherRuleComponent> rule, ref GameRuleEndedEvent args)
+    protected override void Ended(Entity<BloodBoundRuleComponent> rule, ref GameRuleEndedEvent args)
     {
         base.Ended(rule, ref args);
 
-        _bloodBrother.ClearConvertible();
+        _bloodBound.ClearConvertible();
     }
 
     [SubscribeLocalEvent]
-    private void OnObjectivesTextPrepend(Entity<BloodBrotherRuleComponent> entity, ref ObjectivesTextPrependEvent args)
+    private void OnObjectivesTextPrepend(Entity<BloodBoundRuleComponent> entity, ref ObjectivesTextPrependEvent args)
     {
         var antags = _antagSystem.GetAntagIdentifiers(entity.Owner);
 
         foreach (var (mind, sessionData, name) in antags)
         {
-            if (!_roleSystem.MindHasRole<BloodBrotherRoleComponent>(mind, out var role))
+            if (!_roleSystem.MindHasRole<BloodBoundRoleComponent>(mind, out var role))
                 continue;
 
-            var brotherRole = role.Value.Comp2;
+            var boundRole = role.Value.Comp2;
 
-            if (brotherRole.Brother == null)
+            if (boundRole.Bound == null)
                 continue;
 
-            if (!_mindSystem.TryGetMind(brotherRole.Brother.Value, out _, out var brotherMind)
-                || brotherMind.UserId == null)
+            if (!_mindSystem.TryGetMind(boundRole.Bound.Value, out _, out var boundMind)
+                || boundMind.UserId == null)
             {
-                args.Text += "\n" + Loc.GetString("blood-brother-round-end-no-mind",
+                args.Text += "\n" + Loc.GetString("moff-blood-bound-round-end-no-mind",
                     ("name", name),
                     ("username", sessionData.UserName),
-                    ("brotherName", MetaData(role.Value).EntityName));
+                    ("boundName", MetaData(role.Value).EntityName));
 
                 continue;
             }
 
-            var brotherUsername = _playerManager.GetPlayerData(brotherMind.UserId.Value).UserName;
+            var boundUsername = _playerManager.GetPlayerData(boundMind.UserId.Value).UserName;
 
-            args.Text += "\n" + Loc.GetString("blood-brother-round-end",
+            args.Text += "\n" + Loc.GetString("moff-blood-bound-round-end",
                 ("name", name),
                 ("username", sessionData.UserName),
-                ("brotherName", MetaData(brotherRole.Brother.Value).EntityName),
-                ("brotherUsername", (brotherUsername)));
+                ("boundName", MetaData(boundRole.Bound.Value).EntityName),
+                ("boundUsername", (boundUsername)));
         }
     }
 
@@ -160,11 +157,11 @@ public sealed partial class BloodBrotherRuleSystem : GameRuleSystem<BloodBrother
     /// Converts someone to blood bound
     /// </summary>
     [SubscribeLocalEvent]
-    private void OnBloodBrotherConvert(Entity<InitialBloodBrotherComponent> entity,
-        ref BloodBrotherConvertActionEvent args)
+    private void OnBloodBoundConvert(Entity<InitialBloodBoundComponent> entity,
+        ref BloodBoundConvertActionEvent args)
     {
         // Check if convertible
-        if (!TryComp<BloodBrotherComponent>(entity, out var originalComponent))
+        if (!TryComp<BloodBoundComponent>(entity, out var originalComponent))
             return;
 
         if (!CanConvert(entity.AsNullable(), args.Target, out var failureMessage))
@@ -188,29 +185,29 @@ public sealed partial class BloodBrotherRuleSystem : GameRuleSystem<BloodBrother
         // Actual conversion logic
         var convertedComp = CopyComp(entity, args.Target, originalComponent);
 
-        _npcFactionSystem.AddFaction(args.Target, entity.Comp.BloodBrotherFaction);
+        _npcFactionSystem.AddFaction(args.Target, entity.Comp.BloodBoundFaction);
 
         _adminLogManager.Add(LogType.Mind,
             LogImpact.Medium,
-            $"{ToPrettyString(entity)} converted {ToPrettyString(args.Target)} into their Blood Brother");
+            $"{ToPrettyString(entity)} converted {ToPrettyString(args.Target)} into their Blood Bound");
 
-        originalComponent.Brother = args.Target;
-        if (_roleSystem.MindHasRole<BloodBrotherRoleComponent>(mindId, out var role))
-            role.Value.Comp2.Brother = args.Target;
+        originalComponent.Bound = args.Target;
+        if (_roleSystem.MindHasRole<BloodBoundRoleComponent>(mindId, out var role))
+            role.Value.Comp2.Bound = args.Target;
 
-        if (!_roleSystem.MindHasRole(targetMindId, out Entity<MindRoleComponent, BloodBrotherRoleComponent>? targetRole))
+        if (!_roleSystem.MindHasRole(targetMindId, out Entity<MindRoleComponent, BloodBoundRoleComponent>? targetRole))
         {
-            _roleSystem.MindAddRole(targetMindId, entity.Comp.BloodBrotherMindRole, targetMind);
+            _roleSystem.MindAddRole(targetMindId, entity.Comp.BloodBoundMindRole, targetMind);
             _roleSystem.MindHasRole(targetMindId, out targetRole);
         }
 
-        DebugTools.AssertNotNull(targetRole, "Blood brother role was null after assigning it.");
+        DebugTools.AssertNotNull(targetRole, "Blood bound role was null after assigning it.");
 
-        convertedComp.Brother = entity;
-        targetRole!.Value.Comp2.Brother = entity;
+        convertedComp.Bound = entity;
+        targetRole!.Value.Comp2.Bound = entity;
 
         if (!_objectivesSystem.TryCreateObjective((targetMindId, targetMind),
-                entity.Comp.ConvertedBrotherObjective,
+                entity.Comp.ConvertedBoundObjective,
                 out var newObjective))
             return;
 
@@ -238,7 +235,7 @@ public sealed partial class BloodBrotherRuleSystem : GameRuleSystem<BloodBrother
             _stunSystem.TryAddParalyzeDuration(args.Target, entity.Comp.ConvertStunTime.Value);
 
         // Cleanup the data
-        RemCompDeferred<InitialBloodBrotherComponent>(entity);
+        RemCompDeferred<InitialBloodBoundComponent>(entity);
 
         Dirty(entity, originalComponent);
         Dirty(args.Target, convertedComp);
@@ -246,7 +243,7 @@ public sealed partial class BloodBrotherRuleSystem : GameRuleSystem<BloodBrother
 
     /// Checks whether a blood bound is capable of converting anyone at all.
     public bool CanConvert(
-        Entity<InitialBloodBrotherComponent?> entity,
+        Entity<InitialBloodBoundComponent?> entity,
         [NotNullWhen(false)] out string? errorMessage)
     {
         errorMessage = null;
@@ -257,10 +254,10 @@ public sealed partial class BloodBrotherRuleSystem : GameRuleSystem<BloodBrother
             return false;
         }
 
-        if (!_bloodBrotherQuery.TryComp(entity.Owner, out var converterBBComp) || converterBBComp.Brother != null)
+        if (!_bloodBoundQuery.TryComp(entity.Owner, out var converterBBComp) || converterBBComp.Bound != null)
         {
-            Log.Error($"{ToPrettyString(entity.Owner)} tried to convert but was missing a {nameof(BloodBrotherComponent)} or already had a brother.");
-            errorMessage = FailedHasBrother;
+            Log.Error($"{ToPrettyString(entity.Owner)} tried to convert but was missing a {nameof(BloodBoundComponent)} or already had a bound.");
+            errorMessage = FailedHasBound;
             return false;
         }
 
@@ -269,7 +266,7 @@ public sealed partial class BloodBrotherRuleSystem : GameRuleSystem<BloodBrother
 
     /// Checks whether a blood bound can convert a specific target.
     public bool CanConvert(
-        Entity<InitialBloodBrotherComponent?> entity,
+        Entity<InitialBloodBoundComponent?> entity,
         EntityUid target,
         [NotNullWhen(false)] out string? errorMessage)
     {
@@ -294,9 +291,9 @@ public sealed partial class BloodBrotherRuleSystem : GameRuleSystem<BloodBrother
     {
         errorMessage = null;
 
-        if (_bloodBrotherQuery.HasComp(target))
+        if (_bloodBoundQuery.HasComp(target))
         {
-            errorMessage = FailedAlreadyBrother;
+            errorMessage = FailedAlreadyBound;
             return false;
         }
 

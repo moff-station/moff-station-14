@@ -7,23 +7,66 @@
     RobDepartmentObjective: 1
     InfiltrateThiefObjective: 1
 
-# Blood brother Moffstation objectives
+# Blood Bound
 - type: weightedRandom
-  id: BloodBrotherObjectiveGroupSocial
+  id: BloodBoundObjectiveGroups
   weights:
-    BloodBrotherLeaveCallingCardObjective: 0.2
+    BloodBoundObjectiveGroupState: 0.25
+    BloodBoundObjectiveGroupSteal: 0.1
+    BloodBoundObjectiveGroupKill: 1
+    BloodBoundObjectiveGroupSocial: 0.5
+    BloodBoundObjectiveGroupSabotage: 0.5
+    BloodBoundObjectiveGroupOther: 0.5
 
 - type: weightedRandom
-  id: BloodBrotherObjectiveGroupSabotage
+  id: BloodBoundObjectiveGroupState
   weights:
-    BloodBrotherDisruptDepartmentObjective: 1
-    BloodBrotherSabotageObjective: 0.5
+    # Blood bound are expected to be usually trying to be stealthy, so low DAGD chance.
+    BloodBoundEscapeShuttleObjective: 0.90
+    BloodBoundDieObjective: 0.01
 
 - type: weightedRandom
-  id: BloodBrotherObjectiveGroupOther
+  id: BloodBoundObjectiveGroupSteal
   weights:
-    BloodBrotherTrashRoomObjective: 1
-    BloodBrotherClaimLocationObjective: 1
+    BloodBoundCaptainIDStealObjective: 0.5
+    BloodBoundCMOHyposprayStealObjective: 1
+    BloodBoundCMOCrewMonitorStealObjective: 1
+    BloodBoundRDHardsuitStealObjective: 1
+    BloodBoundNukeDiskStealObjective: 0.25
+    BloodBoundMagbootsStealObjective: 1
+    BloodBoundCorgiMeatStealObjective: 1
+    BloodBoundClipboardStealObjective: 1
+    BloodBoundCaptainGunStealObjective: 0.5
+    BloodBoundCaptainJetpackStealObjective: 0.5
+    BloodBoundHandTeleporterStealObjective: 0.5
+    BloodBoundEnergyMagnumStealObjective: 0.5
+    BloodBoundStealEverythingObjective: 0.2
+    BloodBoundStealMoneyObjective: 1
+
+- type: weightedRandom
+  id: BloodBoundObjectiveGroupKill
+  weights:
+    BloodBoundKillRandomPersonObjective: 0.85
+    BloodBoundKillRandomHeadObjective: 0.25
+    BloodBoundTeachLessonObjective: 1
+    BloodBoundKillStationAiObjective: 0.125
+
+- type: weightedRandom
+  id: BloodBoundObjectiveGroupSocial
+  weights:
+    BloodBoundLeaveCallingCardObjective: 0.2
+
+- type: weightedRandom
+  id: BloodBoundObjectiveGroupSabotage
+  weights:
+    BloodBoundDisruptDepartmentObjective: 1
+    BloodBoundSabotageObjective: 0.5
+
+- type: weightedRandom
+  id: BloodBoundObjectiveGroupOther
+  weights:
+    BloodBoundTrashRoomObjective: 1
+    BloodBoundClaimLocationObjective: 1
 
 # Traitors
 - type: weightedRandom

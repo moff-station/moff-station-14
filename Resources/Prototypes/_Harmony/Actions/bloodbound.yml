@@ -1,5 +1,5 @@
 - type: entity
-  id: ActionBloodBrotherConvert
+  id: ActionBloodBoundConvert # Moff - rename to Blood Bound
   name: Convert
   description: Convert a crewmember to your blood oath.
   components:
@@ -9,7 +9,7 @@
     repeat: false
     deselectOnMiss: false
   - type: EntityTargetAction
-    event: !type:BloodBrotherConvertActionEvent
+    event: !type:BloodBoundConvertActionEvent # Moff - rename to Blood Bound
     whitelist:
       components:
       - HumanoidProfile

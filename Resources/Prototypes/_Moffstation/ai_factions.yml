@@ -1,4 +1,16 @@
 - type: npcFaction
+  id: BloodBound
+  hostile:
+  - NanoTrasen
+  - Zombie
+  - SimpleHostile
+  - Dragon
+  - AllHostile
+  - Wizard
+  - Xenoborg
+  - Pirate
+
+- type: npcFaction
   id: Pirate
   hostile:
   - NanoTrasen
@@ -17,7 +29,7 @@
   id: FeralSlime
   hostile:
   - AllHostile
-  - BloodBrother
+  - BloodBound
   - Dragon
   - NanoTrasen
   - PetsNT
@@ -33,7 +45,7 @@
 - type: npcFaction
   id: MoffNarsianDemon
   friendly:
-  - BloodBrother
+  - BloodBound
   hostile:
   - AllHostile
   - Dragon

@@ -1,0 +1,154 @@
+- type: entity
+  abstract: true
+  parent: BaseObjective
+  id: BaseBloodBoundObjective
+  components:
+  - type: Objective
+    issuer: BloodOath
+  - type: RoleRequirement
+    roles:
+    - BloodBoundRole
+
+# Converted blood bound
+- type: entity
+  parent: [BaseBloodBoundObjective, BaseTargetObjective]
+  id: BloodBoundConvertedObjective
+  name: Help your blood bound.
+  description: Assist your blood bound in completing all of their objectives no matter the cost.
+  components:
+  - type: Objective
+    difficulty: 0 # never given randomly anyways
+    issuer: BloodOath
+    icon:
+      sprite: /Textures/Interface/Alerts/bleed.rsi
+      state: bleed10
+  - type: TargetObjective
+    title: objective-condition-blood-bound-progress-title
+  - type: HelpProgressCondition
+
+# state
+- type: entity
+  parent: [BaseBloodBoundObjective, EscapeShuttleObjective]
+  id: BloodBoundEscapeShuttleObjective
+
+- type: entity
+  parent: [BaseBloodBoundObjective, DieObjective]
+  id: BloodBoundDieObjective
+
+# kill
+- type: entity
+  parent: [BaseBloodBoundObjective, KillRandomPersonObjective]
+  id: BloodBoundKillRandomPersonObjective
+
+- type: entity
+  parent: [BaseBloodBoundObjective, KillRandomHeadObjective]
+  id: BloodBoundKillRandomHeadObjective
+
+# steal
+## cmo
+- type: entity
+  parent: [BaseBloodBoundObjective, CMOHyposprayStealObjective]
+  id: BloodBoundCMOHyposprayStealObjective
+
+- type: entity
+  parent: [BaseBloodBoundObjective, CMOCrewMonitorStealObjective]
+  id: BloodBoundCMOCrewMonitorStealObjective
+
+## rd
+- type: entity
+  parent: [BaseBloodBoundObjective, RDHardsuitStealObjective]
+  id: BloodBoundRDHardsuitStealObjective
+
+- type: entity
+  parent: [BaseBloodBoundObjective, HandTeleporterStealObjective]
+  id: BloodBoundHandTeleporterStealObjective
+
+## hos
+- type: entity
+  parent: [BaseBloodBoundObjective, EnergyMagnumStealObjective]
+  id: BloodBoundEnergyMagnumStealObjective
+
+## ce
+- type: entity
+  parent: [BaseBloodBoundObjective, MagbootsStealObjective]
+  id: BloodBoundMagbootsStealObjective
+
+## qm
+- type: entity
+  parent: [BaseBloodBoundObjective, ClipboardStealObjective]
+  id: BloodBoundClipboardStealObjective
+
+## hop
+- type: entity
+  parent: [BaseBloodBoundObjective, CorgiMeatStealObjective]
+  id: BloodBoundCorgiMeatStealObjective
+
+## cap
+- type: entity
+  parent: [BaseBloodBoundObjective, CaptainIDStealObjective]
+  id: BloodBoundCaptainIDStealObjective
+
+- type: entity
+  parent: [BaseBloodBoundObjective, CaptainJetpackStealObjective]
+  id: BloodBoundCaptainJetpackStealObjective
+
+- type: entity
+  parent: [BaseBloodBoundObjective, CaptainGunStealObjective]
+  id: BloodBoundCaptainGunStealObjective
+
+- type: entity
+  parent: [BaseBloodBoundObjective, NukeDiskStealObjective]
+  id: BloodBoundNukeDiskStealObjective
+
+
+# Open-ended blood bound objectives
+- type: entity
+  parent: [BaseBloodBoundObjective, DisruptDepartmentObjective]
+  id: BloodBoundDisruptDepartmentObjective
+
+- type: entity
+  parent: [BaseBloodBoundObjective, TrashRoomObjective]
+  id: BloodBoundTrashRoomObjective
+
+- type: entity
+  parent: [BaseBloodBoundObjective, ClaimLocationObjective]
+  id: BloodBoundClaimLocationObjective
+  description: Establish this room as a base the blood oath.
+  components:
+  - type: LocationObjective
+    title: objective-condition-bb-claim-room
+
+- type: entity
+  parent: [BaseBloodBoundObjective, RobDepartmentObjective]
+  id: BloodBoundRobDepartmentObjective
+
+- type: entity
+  parent: [BaseBloodBoundObjective, SabotageObjective]
+  id: BloodBoundSabotageObjective
+
+- type: entity
+  parent: [BaseBloodBoundObjective, StealEverythingObjective]
+  id: BloodBoundStealEverythingObjective
+
+- type: entity
+  parent: [BaseBloodBoundObjective, StealMoneyObjective]
+  id: BloodBoundStealMoneyObjective
+
+- type: entity
+  parent: [BaseBloodBoundObjective, TeachLessonObjective]
+  id: BloodBoundTeachLessonObjective
+
+- type: entity
+  parent: [BaseBloodBoundObjective, LeaveCallingCardObjective]
+  id: BloodBoundLeaveCallingCardObjective
+  components:
+  - type: Objective
+    difficulty: 0.2
+    icon:
+      sprite: Objects/Misc/bureaucracy.rsi
+      state: paper_receipt_horizontal
+    unique: true # only one person needs to really send a message.
+
+- type: entity
+  parent: [BaseBloodBoundObjective, KillStationAiObjective]
+  id: BloodBoundKillStationAiObjective
