@@ -222,6 +222,11 @@
   physicalDesc: reagent-physical-desc-pungent
   flavor: bitter
   color: "#77b58e"
+  # Moffstation start - More refreshing drinks for birds, and ice is now cold!
+  metamorphicSprite:
+    sprite: Objects/Consumable/Drinks/ammoniaglass.rsi
+    state: icon_empty
+  # Moffstation end
   boilingPoint: -33.0
   meltingPoint: -77.7
   plantMetabolism:
@@ -325,6 +330,11 @@
   physicalDesc: reagent-physical-desc-strong-smelling
   flavor: bitter
   color: "#a1000b"
+  # Moffstation start - More refreshing drinks for birds, and ice is now cold!
+  metamorphicSprite:
+    sprite: Objects/Consumable/Drinks/diethylamineglass.rsi
+    state: icon_empty
+  # Moffstation end
   boilingPoint: 55.5
   meltingPoint: -50.0
   plantMetabolism:
@@ -343,17 +353,11 @@
     # Moffstation start - Allow avali to drink ammonia
     Digestion:
       metabolites:
-        Ethanol: 0.4
+        Ethanol: 0.6
       effects:
       - !type:Satiate
         satiationType: Thirst
         factor: 2
-        conditions:
-        - !type:MetabolizerTypeCondition
-          type: [ Avali ]
-      - !type:AdjustReagent
-        reagent: Ethanol
-        amount: 0.2
         conditions:
         - !type:MetabolizerTypeCondition
           type: [ Avali ]
@@ -369,4 +373,4 @@
         # Moffstation end
         damage:
           types:
-            Caustic: 1
+            Caustic: 1.5 # Moffstation - Diethylamine is half ethanol, drinking it would be even worse than ammonia

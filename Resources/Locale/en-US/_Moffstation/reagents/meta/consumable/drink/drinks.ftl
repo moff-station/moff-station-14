@@ -54,3 +54,12 @@ reagent-desc-uprooting =  A complete breakfast in pudding form, created for a ce
 
 reagent-name-wizard-ale = Wizard Ale
 reagent-desc-wizard-ale = Brewed on a secret mountaintop by an eccentric wizard and their army of little owls, with hops harvested from the distant prairies.
+
+reagent-name-avalon-vice = Avalon Vice
+reagent-desc-avalon-vice = Made as a cultural fusion of the tropical and arctic, this frozen drink mixes two strong flavors into a refreshment not quite recommended for water-based patrons.
+
+reagent-name-lunar-snowfall = Lunar Snowfall
+reagent-desc-lunar-snowfall = Originally concieved during an extended trip off-world, a mound of icecream drenched in ammonia served as a way to remind many feathered spacers of their home.
+
+reagent-name-nexus-punch = Nexus Punch
+reagent-desc-nexus-punch = A strong smelling drink with a potent fruity flavor, topped with berries. The two glowsticks placed within the glass serve as a cheap and inclusive alternative to AR projection.

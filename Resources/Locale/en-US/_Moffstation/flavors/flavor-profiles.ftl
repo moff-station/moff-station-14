@@ -16,4 +16,6 @@ flavor-complex-russian-mothroach = like winter in Naples
 flavor-complex-solar-hurricane = like fruity pool water
 flavor-complex-uprooting = like bittersweet soil
 flavor-complex-wizard-ale = powerful and muscular
-flavor-complex-glass = like shards of glass
+flavor-complex-avalon-vice = refreshingly bitter
+flavor-complex-lunar-snowfall = like flight during a blizzard
+flavor-complex-nexus-punch = like fruity-flavored fertilizer 
