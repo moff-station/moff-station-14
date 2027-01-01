@@ -16,7 +16,7 @@
   id: NukeopsMedic
   name: roles-antag-nuclear-operative-agent-name
   antagonist: true
-  setPreference: true
+  # setPreference: true # Moff - Disable Gorkie corpsman
   objective: roles-antag-nuclear-operative-agent-objective
   requirements:
   - !type:OverallPlaytimeRequirement
@@ -38,9 +38,9 @@
   requirements:
   - !type:OverallPlaytimeRequirement
     time: 5h
-  - !type:DepartmentTimeRequirement
-    department: Security
-    time: 5h
+  #- !type:DepartmentTimeRequirement
+  #  department: Security
+  #  time: 5h
   # should be changed to nukie playtime when thats tracked (wyci)
   guides: [ NuclearOperatives ]
   tags:
@@ -90,7 +90,6 @@
   startingGear: SyndicateOperativeMedicFull
   roleLoadout:
   - RoleSurvivalNukie
-  - JobNukeopsMedic # Moffstation - Enable custom nukie name/loadout
   components:
   - type: RandomMetadata
     nameSegments:
