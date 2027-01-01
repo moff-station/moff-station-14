@@ -1,4 +1,5 @@
 using System.Diagnostics.CodeAnalysis;
+using Content.Shared._ST.Interaction;
 using Content.Shared.Database;
 
 namespace Content.Shared.Containers.ItemSlots;
@@ -113,6 +114,11 @@ public sealed partial class ItemSlotsSystem
 
         if (user != null)
             _handsSystem.PickupOrDrop(user.Value, item.Value);
+
+        // Moff Start - particles
+        if (user != null)
+            _interaction.DoContactInteraction(user.Value, uid, item, true, interactionParticleType: StellarInteractionParticleType.InHand);
+        // Moff end
 
         return true;
     }

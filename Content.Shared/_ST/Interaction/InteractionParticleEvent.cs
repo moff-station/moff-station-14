@@ -33,5 +33,6 @@ public enum StellarInteractionParticleType
 {
     Use,
     InHand,
+    InHandAndTarget,
 }
 // Moff end
