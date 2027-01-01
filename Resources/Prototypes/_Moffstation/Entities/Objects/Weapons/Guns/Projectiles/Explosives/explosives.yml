@@ -2,12 +2,12 @@
   parent: BaseBulletTrigger
   id: MoffBulletGrenadeTearGas
   categories: [ HideSpawnMenu ]
-  name: cleanade grenade round
+  name: tear gas grenade round
   components:
   - type: Sprite
-    sprite: Objects/Weapons/Guns/Projectiles/projectiles2.rsi
+    sprite: _Moffstation/Objects/Weapons/Guns/Projectiles/projectiles2.rsi
     layers:
-    - state: cleanade
+    - state: tear_gas
   - type: SmokeOnTrigger
     duration: 3.5
     spreadAmount: 30
