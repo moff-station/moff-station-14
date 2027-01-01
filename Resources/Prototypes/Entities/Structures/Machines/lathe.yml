@@ -293,9 +293,11 @@
     - CameraBoards
     - MechBoards
     - ShuttleBoards
-  - type: EmagLatheRecipes
-    emagDynamicPacks:
-    - SecurityBoards
+  # Moff start - Remove shuttle weapons
+  # - type: EmagLatheRecipes
+  #   emagDynamicPacks:
+  #   - SecurityBoards
+  # Moff end
   - type: MaterialStorage
     whitelist: *StandardMaterialWhitelist
   - type: OreSiloClient
@@ -423,10 +425,10 @@
     - SecurityModularHudModulesStatic # Moffstation - Modular Eyewear
     - MoffSecurityExplosivesStatic # Moff - Remove shuttle weapons
     dynamicPacks:
-    - SalvageSecurityBoards
+    # - SalvageSecurityBoards # Moff - Remove shuttle weapons
     - SalvageSecurityWeapons
     - SecurityEquipment
-    - SecurityBoards
+    # - SecurityBoards # Moff - Remove shuttle weapons
     - SecurityExplosives
     - SecurityAmmo
     - SecurityWeapons
