@@ -1,0 +1,16 @@
+﻿- type: entity
+  parent: MarkerBase
+  id: MoffSpawnPointSecurityTechfab
+  name: security techfab spawner
+  components:
+  - type: EntityTableSpawner
+    table: !type:AllSelector
+      children:
+      - id: SecurityTechFab
+      - id: MoffWeaponLauncherSecurityLauncher
+  - type: Sprite
+    sprite: Markers/jobs.rsi
+    layers:
+    - state: green
+    - sprite: Structures/Machines/techfab.rsi
+      state: icon

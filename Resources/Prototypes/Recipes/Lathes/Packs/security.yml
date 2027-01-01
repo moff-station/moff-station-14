@@ -73,19 +73,23 @@
   - ClothingBackpackElectropack
   - HoloprojectorSecurity
   - PortableRecharger
-  - PowerCageHigh
-  - PowerCageMedium
-  - PowerCageSmall
+  # Moff start - Remove shuttle weapons
+  # - PowerCageHigh
+  # - PowerCageMedium
+  # - PowerCageSmall
+  # Moff end
   - TelescopicShield
   - ClothingBackpackHarmpack
 
-- type: latheRecipePack
-  id: SecurityBoards
-  recipes:
-  - ShuttleGunDusterCircuitboard
-  - ShuttleGunFriendshipCircuitboard
-  - ShuttleGunPerforatorCircuitboard
-  - ShuttleGunSvalinnMachineGunCircuitboard
+# Moff Start - Remove shuttle weapons
+# - type: latheRecipePack
+  # id: SecurityBoards
+  # recipes:
+  # - ShuttleGunDusterCircuitboard
+  # - ShuttleGunFriendshipCircuitboard
+  # - ShuttleGunPerforatorCircuitboard
+  # - ShuttleGunSvalinnMachineGunCircuitboard
+# Moff End
 
 - type: latheRecipePack
   parent:
@@ -95,10 +99,12 @@
   - CableDetStack1
   - EmptyDetonator
   - ExplosivePayload
-  - GrenadeBlast
-  - GrenadeEMP
-  - GrenadeFlash
-  - MagazineGrenadeEmpty
+  # Moff Start - Moved to static packs
+  # - GrenadeBlast
+  # - GrenadeEMP
+  # - GrenadeFlash
+  # - MagazineGrenadeEmpty
+  # Moff End
 
 # Shared between secfab and emagged protolathe
 - type: latheRecipePack

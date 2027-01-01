@@ -1,0 +1,17 @@
+﻿- type: entity
+  parent: BaseGrenade
+  id: MoffGrenadeTearGas
+  name: tear gas grenade round
+  description: A grenade round containing tear gas, for when the protest is just a little too peaceful.
+  components:
+  - type: CartridgeAmmo
+    proto: MoffBulletGrenadeTearGas
+  - type: Sprite
+    sprite: _Moffstation/Objects/Weapons/Guns/Ammunition/Explosives/explosives.rsi
+    layers:
+    - state: teargas
+      map: [ "enum.AmmoVisualLayers.Base" ]
+  - type: Appearance
+  - type: SpentAmmoVisuals
+    state: frag
+    suffix: false
